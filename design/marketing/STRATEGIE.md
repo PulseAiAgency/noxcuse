@@ -248,13 +248,13 @@ Légende : « La 5e notif m'a achevé 💀 » Hashtags : #salledesport #motivati
 Série : même format, autres soirées (« dimanche 19 h 30, il te manque 1 séance », « lundi, "je reprends" », « le pote qui part sans toi »).
 Sources : `video-lock/index.html`, sons `python3 scripts/mix_lock.py audio` (depuis `scripts/`).
 
-## Vidéo 18 — « On cherche 20 personnes » (`noxcuse-20-personnes.mp4`, 17,6 s) — l'opération codes
+## Vidéo 18 — « On cherche 20 personnes » (`noxcuse-20-personnes.mp4`, 19,2 s) — l'opération codes
 
 Mécanique : un casting, pas un cadeau. « On cherche 20 personnes qui ont lâché la salle » : on se sent visé, on veut être choisi. Le spectateur commente « JE REPRENDS » ; on répond aux 20 choisis avec un code d'offre (1 mois). Le commentaire est une promesse publique, et « dans 30 jours, on montre qui a tenu » annonce la vidéo suivante (série de suivi). Ton d'entreprise : « on », jamais « je ». Pas de mention de prélèvement dans la vidéo : elle est dans l'app, avant la saisie du code.
 1. « On cherche / 20 / personnes » (tampons) « qui ont lâché la salle. »
 2. L'écran verrouillé : Sam : salle ce soir ? → Alex te spot → « Toute ta team a fait sa séance. Sauf toi. »
 3. L'affiche SKIP + « L'app qui ne te laisse plus skip. »
-4. « On leur offre 1 mois. Pour revenir. Avec leurs potes. »
+4. « On leur offre 1 mois de NOXCUSE. » + ce que c'est : « Ta team voit si tu vas à la salle. Tes potes te relancent. Tu skip ? Ta team reçoit ta carte. Pour toi et tes potes, jusqu'à 4. »
 5. « Pour être choisi : Commente JE REPRENDS. On choisit les 20 dans les commentaires. » + un commentaire qui apparaît.
 6. « Dans 30 jours, on montre qui a tenu. Ta promesse sera publique. » NOXCUSE.
 Légende : « 20 places. On choisit dans les commentaires. Écris JE REPRENDS 👇 » Hashtags : #salledesport #motivation #gymtok #muscu

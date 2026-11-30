@@ -58,9 +58,13 @@
   </div>
   <!-- 3. The gift -->
   <div class="scene" id="gift">
-    <div class="abs huge" id="g1" style="top:470px;font-size:120px;letter-spacing:-3px;white-space:nowrap">On leur offre</div>
-    <div class="abs huge" id="g2" style="top:600px;font-size:230px;color:#FF6A3D">1 mois.</div>
-    <div class="abs line" id="g3" style="top:880px">Pour revenir. Avec leurs potes.<br><span style="color:#A3A4A9">Jusqu’à 4 par team.</span></div>
+    <div class="abs huge" id="g1" style="top:420px;font-size:100px;letter-spacing:-3px;white-space:nowrap">On leur offre</div>
+    <div class="abs huge" id="g2" style="top:520px;font-size:200px;color:#FF6A3D;white-space:nowrap">1 mois</div>
+    <div class="abs huge" id="g2b" style="top:710px;font-size:100px;letter-spacing:-3px;white-space:nowrap">de NOXCUSE<span class="o">.</span></div>
+    <div class="abs line" id="g3" style="top:880px;font-size:46px">→ Ta team voit si tu vas à la salle.</div>
+    <div class="abs line" id="g4" style="top:960px;font-size:46px">→ Tes potes te relancent.</div>
+    <div class="abs line" id="g5" style="top:1040px;font-size:46px">→ Tu skip ? Ta team reçoit ta carte.</div>
+    <div class="abs line" id="g6" style="top:1150px;font-size:42px;color:#A3A4A9">Pour toi et tes potes, jusqu’à 4.</div>
   </div>
   <!-- 4. The rule: comment -->
   <div class="scene" id="rule">
@@ -93,9 +97,9 @@
   const drop = (id, t, a) => { const p = seg(t, a, a + 0.3); $(id).style.opacity = clamp(p * 3); $(id).style.transform = `translateY(${(1 - back(p)) * -260}px)`; };
 
   // Cuts (seconds). Every hit lands on a cut or a stamp.
-  const SC = [['s0', 0, 2.6], ['lock', 2.6, 5.2], ['paper', 5.2, 7.4], ['gift', 7.4, 10.0], ['rule', 10.0, 14.2], ['end', 14.2, 17.6]];
-  window.DURATION = 17.6;
-  window.HITS = { s0: [0.1, 0.45, 0.75], lock: [2.75, 3.45, 4.15], paper: [5.3, 5.6], gift: [7.5, 7.85], rule: [10.4, 10.8, 11.9], end: [14.3, 14.55, 14.8] };
+  const SC = [['s0', 0, 2.6], ['lock', 2.6, 5.2], ['paper', 5.2, 7.4], ['gift', 7.4, 11.6], ['rule', 11.6, 15.8], ['end', 15.8, 19.2]];
+  window.DURATION = 19.2;
+  window.HITS = { s0: [0.1, 0.45, 0.75], lock: [2.75, 3.45, 4.15], paper: [5.3, 5.6], gift: [7.5, 7.85, 8.15], rule: [12.0, 12.4, 13.5], end: [15.9, 16.15, 16.4] };
   const BEATS = Object.values(window.HITS).flat();
 
   window.render = (t) => {
@@ -122,14 +126,14 @@
       $('canap').style.opacity = c; $('canap').style.transform = `translateY(${(1 - easeOut(c)) * 300 - bob}px)`;
       rise('p1', t, 6.3);
     }
-    if (t >= 7.4 && t < 10.2) { slam('g1', t, 7.5); slam('g2', t, 7.85); rise('g3', t, 8.5); }
-    if (t >= 10.0 && t < 14.4) {
-      rise('r1', t, 10.1); slam('r2', t, 10.4); slam('r3', t, 10.8, -3); rise('r4', t, 11.3);
-      const c = seg(t, 11.9, 12.25); $('c1').style.opacity = c; $('c1').style.transform = `translateY(${(1 - back(c)) * 160}px)`;
+    if (t >= 7.4 && t < 11.8) { slam('g1', t, 7.5); slam('g2', t, 7.85); slam('g2b', t, 8.15); rise('g3', t, 8.7); rise('g4', t, 9.3); rise('g5', t, 9.9); rise('g6', t, 10.6); }
+    if (t >= 11.6 && t < 16) {
+      rise('r1', t, 11.7); slam('r2', t, 12); slam('r3', t, 12.4, -3); rise('r4', t, 12.9);
+      const c = seg(t, 13.5, 13.85); $('c1').style.opacity = c; $('c1').style.transform = `translateY(${(1 - back(c)) * 160}px)`;
       // The stamp keeps pulsing: this is the call to action.
-      if (t > 11.2) $('r3').style.transform += ` scale(${1 + 0.03 * Math.sin((t - 11.2) * 7)})`;
+      if (t > 12.8) $('r3').style.transform += ` scale(${1 + 0.03 * Math.sin((t - 12.8) * 7)})`;
     }
-    if (t >= 14.2) { slam('e1', t, 14.3); slam('e2', t, 14.55); slam('e5', t, 14.8); rise('e3', t, 15.4); rise('e4', t, 16.0); }
+    if (t >= 15.8) { slam('e1', t, 15.9); slam('e2', t, 16.15); slam('e5', t, 16.4); rise('e3', t, 17); rise('e4', t, 17.6); }
 
     $('cam').style.transform = `translate(${sh}px, ${sh * 0.4}px) scale(${1 + punch})`;
     $('flash').style.opacity = flash;
