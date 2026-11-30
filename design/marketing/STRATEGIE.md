@@ -238,3 +238,12 @@ Opération codes offerts (30/11/2026) : le spectateur commente sa pire excuse, t
 
 Codes : App Store Connect → Abonnements → Annuel → Codes d'offre → codes à usage unique, 1 mois gratuit, nouveaux et anciens abonnés. Réponse type à un commentaire : « Validé 😂 Ton code : XXXX → dans l'app, écran d'abonnement, "J'ai un code" (1 mois offert, puis prélèvement auto sauf résiliation) ». Le bouton « J'ai un code » arrive avec la 1.0.2 ; avant, utiliser le lien `https://apps.apple.com/redeem?ctx=offercodes&id=6833982038&code=XXXX`.
 Sources : `video-code/index.html`, `scripts/edit_code.sh`, sons `python3 scripts/mix_code.py audio` (depuis `scripts/`). Étiquette IA (plan Kling).
+
+## Vidéo 17 — « Écran verrouillé » (`noxcuse-ecran-verrouille.mp4`, 16,4 s) — le format à décliner
+
+Pas de personnage, pas de pub : l'écran verrouillé de ton téléphone un jeudi soir, vu depuis le canapé (fond flou tiré du plan Kling). Accroche « T'avais promis à tes potes : « ce soir, salle. » », puis seulement des notifs, l'heure qui avance :
+18:02 Sam : salle ce soir 19 h ? → 18:47 Alex : je pars. T'es où ? → 19:15 Sam vient de charger 20 kg → 19:32 Alex te spot → 20:41 (orange, le téléphone tremble) « Toute ta team a fait sa séance. Sauf toi. » → 21:30 Lou : encore le canap ? → dimanche 20:00, l'affiche SKIP s'écrase → « Tes potes, eux, y sont allés. » NOXCUSE.
+Pourquoi : format natif (tout le monde reconnaît son écran verrouillé), tension qui monte jusqu'au bout (rétention), culpabilité sans un mot sur le corps, l'app est montrée sans être vendue. Aucune mention de prix ou de prélèvement dans la vidéo : c'est dans l'app.
+Légende : « La 5e notif m'a achevé 💀 » Hashtags : #salledesport #motivation #gymtok #muscu
+Série : même format, autres soirées (« dimanche 19 h 30, il te manque 1 séance », « lundi, "je reprends" », « le pote qui part sans toi »).
+Sources : `video-lock/index.html`, sons `python3 scripts/mix_lock.py audio` (depuis `scripts/`).

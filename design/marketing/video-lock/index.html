@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>NOXCUSE · vidéo « Écran verrouillé »</title>
+<style>
+  @font-face { font-family: Black; src: url(Archivo-Black.ttf); }
+  @font-face { font-family: Wide; src: url(Archivo-ExpandedExtraBold.ttf); }
+  @font-face { font-family: Semi; src: url(Archivo-SemiBold.ttf); }
+  @font-face { font-family: Med; src: url(Archivo-Medium.ttf); }
+  html, body { margin: 0; background: #000; }
+  /* A phone's lock screen, seen from the couch. Kept inside TikTok's safe area:
+     below its top bar (380 px), above the caption (bottom 350 px), left of its buttons. */
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000 url(wall.jpg) center / cover; color: #F5F5F0; font-family: Semi, sans-serif; }
+  #cam { position: absolute; inset: 0; transform-origin: 50% 40%; }
+  .abs { position: absolute; }
+  #date { left: 0; right: 0; top: 400px; text-align: center; font-family: Semi; font-size: 40px; color: rgba(245,245,240,.85); }
+  #clock { left: 0; right: 0; top: 440px; text-align: center; font-family: Wide; font-size: 190px; letter-spacing: -6px; line-height: 1; }
+  #stack { left: 50px; right: 50px; top: 700px; height: 820px; }
+  .n { position: absolute; left: 0; right: 0; min-height: 162px; border-radius: 40px; background: rgba(62,63,70,.82); display: flex; align-items: center; gap: 24px; padding: 22px 30px; box-sizing: border-box; box-shadow: 0 18px 50px rgba(0,0,0,.35); transform-origin: top center; }
+  .n img { width: 86px; height: 86px; border-radius: 20px; flex: none; }
+  .n .h { display: flex; justify-content: space-between; font-family: Semi; font-size: 31px; color: rgba(245,245,240,.6); }
+  .n .h b { color: #F5F5F0; font-weight: normal; }
+  .n .b { font-family: Semi; font-size: 42px; line-height: 1.22; margin-top: 4px; }
+  .n.hot { background: rgba(255,106,61,.95); color: #0E0E0F; }
+  .n.hot .h, .n.hot .h b { color: rgba(14,14,15,.75); }
+  #hook { left: 60px; right: 150px; top: 760px; }
+  #hook span { display: inline-block; white-space: nowrap; background: #F5F5F0; color: #0E0E0F; font-family: Black; font-size: 64px; line-height: 1.12; border-radius: 22px; padding: 14px 26px; margin-bottom: 12px; }
+  #skip { inset: 0; background: #ECECE8; color: #0E0E0F; opacity: 0; }
+  .sk { left: 70px; font-family: Black; font-size: 400px; line-height: .82; letter-spacing: -22px; transform-origin: left center; }
+  #skipLine { left: 80px; right: 150px; top: 1240px; font-family: Wide; font-size: 54px; line-height: 1.12; text-transform: uppercase; }
+  #out { inset: 0; background: #111214; opacity: 0; }
+  .big { left: 80px; right: 150px; font-family: Black; font-size: 108px; line-height: .98; letter-spacing: -2px; }
+  #flash { inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <div class="abs" id="date">jeudi 4 décembre</div>
+  <div class="abs" id="clock">18:02</div>
+  <div class="abs" id="stack"></div>
+  <div class="abs" id="hook"><span>T’avais promis</span><br><span>à tes potes :</span><br><span style="background:#FF6A3D">« ce soir, salle. »</span></div>
+  <div class="abs" id="skip">
+    <div class="abs" style="right:80px;top:410px;font-family:Black;font-size:46px;letter-spacing:-2px">NOXCUSE<span style="color:#FF6A3D">.</span></div>
+    <div class="abs sk" id="sk1" style="top:470px">SK</div>
+    <div class="abs sk" id="sk2" style="top:800px">IP</div>
+    <img class="abs" id="canap" src="canap-smug.svg" style="left:560px;top:930px;width:330px">
+    <div class="abs" id="skipLine">Toi, tu as choisi le canap’.<br><span style="font-family:Semi;font-size:38px;text-transform:none;color:#555">Envoyé à toute ta team. Dimanche, 20:00.</span></div>
+  </div>
+  <div class="abs" id="out">
+    <div class="abs big" id="o1" style="top:640px">Tes potes, eux,</div>
+    <div class="abs big" id="o2" style="top:760px;color:#FF6A3D">y sont allés.</div>
+    <div class="abs" id="o3" style="left:80px;top:1080px;font-family:Black;font-size:72px;letter-spacing:-2px">NOXCUSE<span style="color:#FF6A3D">.</span></div>
+  </div>
+  <div class="abs" id="flash"></div>
+</div></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const back = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const stamp = (t, a) => { const p = seg(t, a, a + 0.22); return { o: clamp(p * 3), s: 1 + (1 - easeOut(p)) * 1.4 }; };
+  const shake = (t, a, d = 0.35, amp = 14) => { const p = seg(t, a, a + d); return p > 0 && p < 1 ? Math.sin(p * 44) * amp * (1 - p) : 0; };
+
+  // [time it lands, clock, sender, body, hot]: the evening, told only by notifications.
+  const N = [
+    [2.3, '18:02', 'Les Guerriers', 'Sam : salle ce soir 19 h ? 💪', false],
+    [3.9, '18:47', 'Les Guerriers', 'Alex : je pars. T’es où ?', false],
+    [5.4, '19:15', 'NOXCUSE', 'Sam vient de charger 20 kg 💪', false],
+    [6.9, '19:32', 'NOXCUSE', 'Alex te spot : bouge à la salle !', false],
+    [8.4, '20:41', 'NOXCUSE', 'Toute ta team a fait sa séance. Sauf toi.', true],
+    [9.9, '21:30', 'Les Guerriers', 'Lou : encore le canap ? 😂', false],
+  ];
+  window.NOTIFS = N.map((n) => n[0]);
+  const H = 180; // card height + gap
+  $('stack').innerHTML = N.map(([, , who, body, hot], i) =>
+    `<div class="n${hot ? ' hot' : ''}" id="n${i}"><img src="icon.png"><div style="flex:1"><div class="h"><b>${who}</b><span>maintenant</span></div><div class="b">${body}</div></div></div>`).join('');
+
+  const SKIP = 11.6, OUT = 14.2;
+  window.DURATION = 16.4;
+  window.TIMES = { SKIP, OUT };
+
+  window.render = (t) => {
+    // Clock: the latest notification's time, then Sunday 20:00 for the card.
+    let clock = '18:02';
+    for (const n of N) if (t >= n[0]) clock = n[1];
+    if (t >= SKIP - 0.5) { clock = '20:00'; $('date').textContent = 'dimanche 7 décembre'; } else $('date').textContent = 'jeudi 4 décembre';
+    $('clock').textContent = clock;
+
+    // Hook over the lock screen, then gone when the first notification lands.
+    const hk = 1 - seg(t, 2.0, 2.3);
+    $('hook').style.opacity = hk * seg(t, 0.05, 0.3);
+    $('hook').style.transform = `scale(${1 + (1 - easeOut(seg(t, 0.05, 0.3))) * 0.15})`;
+
+    // Newest on top; older ones slide down; only the 4 newest stay readable.
+    let landed = N.filter((n) => t >= n[0]).length;
+    N.forEach(([at], i) => {
+      const el = $('n' + i);
+      if (t < at) { el.style.opacity = 0; return; }
+      const p = seg(t, at, at + 0.32);
+      const above = N.filter((m, j) => j > i && t >= m[0]).length; // newer cards pushed this one down
+      const slide = N.filter((m, j) => j > i && t >= m[0]).reduce((s, m) => s + easeOut(seg(t, m[0], m[0] + 0.32)), 0);
+      const y = slide * H;
+      const dim = above >= 4 ? 0 : above === 3 ? 0.45 : 1;
+      el.style.opacity = clamp(p * 3) * dim * (1 - seg(t, SKIP - 0.5, SKIP - 0.2));
+      el.style.transform = `translateY(${y + (1 - back(p)) * -120}px) scale(${1 - Math.min(above, 3) * 0.015 + (1 - easeOut(p)) * 0.06})`;
+      el.style.zIndex = String(10 + i);
+    });
+
+    // Every buzz shakes the phone a little; the "sauf toi" one shakes it hard.
+    let sh = 0, flash = 0;
+    N.forEach(([at, , , , hot]) => { sh += shake(t, at, 0.4, hot ? 22 : 8); if (hot && t >= at && t < at + 0.06) flash = 0.18; });
+    // The SKIP card stamps over everything.
+    const sp = seg(t, SKIP - 0.2, SKIP);
+    $('skip').style.opacity = sp * (1 - seg(t, OUT, OUT + 0.2));
+    const a = stamp(t, SKIP), b = stamp(t, SKIP + 0.35);
+    $('sk1').style.opacity = a.o; $('sk1').style.transform = `scale(${a.s})`;
+    $('sk2').style.opacity = b.o; $('sk2').style.transform = `scale(${b.s})`;
+    sh += shake(t, SKIP, 0.35, 20) + shake(t, SKIP + 0.35, 0.35, 20);
+    if (t >= SKIP && t < SKIP + 0.06) flash = 0.25;
+    const c = seg(t, SKIP + 0.8, SKIP + 1.1), bob = t > SKIP + 1.1 ? Math.abs(Math.sin((t - SKIP) * 9)) * 14 : 0;
+    $('canap').style.opacity = c; $('canap').style.transform = `translateY(${(1 - easeOut(c)) * 300 - bob}px)`;
+    const l = seg(t, SKIP + 1.2, SKIP + 1.5); $('skipLine').style.opacity = l; $('skipLine').style.transform = `translateY(${(1 - easeOut(l)) * 40}px)`;
+
+    // Out: the punch, on black.
+    $('out').style.opacity = seg(t, OUT, OUT + 0.2);
+    const o1 = stamp(t, OUT + 0.1), o2 = stamp(t, OUT + 0.55);
+    $('o1').style.opacity = o1.o; $('o1').style.transform = `scale(${o1.s})`; $('o1').style.transformOrigin = 'left center';
+    $('o2').style.opacity = o2.o; $('o2').style.transform = `scale(${o2.s})`; $('o2').style.transformOrigin = 'left center';
+    const o3 = seg(t, OUT + 1.1, OUT + 1.4); $('o3').style.opacity = o3;
+
+    // Slow push-in on the whole phone as the evening goes on.
+    const zoom = 1 + 0.04 * seg(t, 0, SKIP);
+    $('cam').style.transform = `translate(${sh}px, ${sh * 0.4}px) scale(${zoom})`;
+    $('flash').style.opacity = flash;
+  };
+  window.render(0);
+</script>
+</body>
+</html>
