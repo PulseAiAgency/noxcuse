@@ -1,4 +1,4 @@
-"""Soundtrack of « 100 comptes offerts » (noxcuse-100-comptes.mp4), sound effects only.
+"""Soundtrack of « On cherche 20 personnes » (noxcuse-20-personnes.mp4), sound effects only.
 Every stamp hits a thud; the lock screen buzzes; the comment pops.
 Usage: python3 mix_offre.py <audio_dir>"""
 import sys

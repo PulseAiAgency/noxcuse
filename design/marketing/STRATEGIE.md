@@ -248,16 +248,17 @@ Légende : « La 5e notif m'a achevé 💀 » Hashtags : #salledesport #motivati
 Série : même format, autres soirées (« dimanche 19 h 30, il te manque 1 séance », « lundi, "je reprends" », « le pote qui part sans toi »).
 Sources : `video-lock/index.html`, sons `python3 scripts/mix_lock.py audio` (depuis `scripts/`).
 
-## Vidéo 18 — « 100 comptes offerts » (`noxcuse-100-comptes.mp4`, 17,6 s) — l'opération codes
+## Vidéo 18 — « On cherche 20 personnes » (`noxcuse-20-personnes.mp4`, 17,6 s) — l'opération codes
 
-Mécanique : le spectateur commente « JE REPRENDS » ; tu réponds avec un code d'offre (1 mois). Le commentaire est à la fois l'inscription et une promesse publique (l'esprit NOXCUSE), et chaque réponse relance la vidéo. Pas de mention de prélèvement dans la vidéo : elle est dans l'app, avant la saisie du code.
-1. « 100 / comptes / offerts. » (tampons) « Pour ceux qui ont lâché la salle. »
+Mécanique : un casting, pas un cadeau. « On cherche 20 personnes qui ont lâché la salle » : on se sent visé, on veut être choisi. Le spectateur commente « JE REPRENDS » ; on répond aux 20 choisis avec un code d'offre (1 mois). Le commentaire est une promesse publique, et « dans 30 jours, on montre qui a tenu » annonce la vidéo suivante (série de suivi). Ton d'entreprise : « on », jamais « je ». Pas de mention de prélèvement dans la vidéo : elle est dans l'app, avant la saisie du code.
+1. « On cherche / 20 / personnes » (tampons) « qui ont lâché la salle. »
 2. L'écran verrouillé : Sam : salle ce soir ? → Alex te spot → « Toute ta team a fait sa séance. Sauf toi. »
 3. L'affiche SKIP + « L'app qui ne te laisse plus skip. »
-4. « Je t'offre 1 mois. Et à tes potes aussi. »
-5. « Pour l'avoir : Commente JE REPRENDS. Je te réponds avec ton code. » + un commentaire qui apparaît.
-6. « Ton commentaire, c'est une promesse. Tout le monde saura si tu tiens. » NOXCUSE.
-Légende : « 100 codes. Premier arrivé, premier servi. Commente JE REPRENDS 👇 » Hashtags : #salledesport #motivation #gymtok #muscu
-Réponse à chaque commentaire : « Promesse notée 🤝 Ton code : XXXXXXXX → app NOXCUSE, écran d'abonnement, « J'ai un code ». Rendez-vous dimanche. »
-Avant la 1.0.2 (pas de bouton) : lien `https://apps.apple.com/redeem?ctx=offercodes&id=6833982038&code=XXXX`. Créer 100 codes à usage unique (Annuel, 1 mois gratuit). Épingler un commentaire « Codes restants : 100 » et le mettre à jour : la rareté visible relance les commentaires.
+4. « On leur offre 1 mois. Pour revenir. Avec leurs potes. »
+5. « Pour être choisi : Commente JE REPRENDS. On choisit les 20 dans les commentaires. » + un commentaire qui apparaît.
+6. « Dans 30 jours, on montre qui a tenu. Ta promesse sera publique. » NOXCUSE.
+Légende : « 20 places. On choisit dans les commentaires. Écris JE REPRENDS 👇 » Hashtags : #salledesport #motivation #gymtok #muscu
+Réponse aux 20 choisis : « Choisi 🤝 Ton code : XXXXXXXX → app NOXCUSE, écran d'abonnement, « J'ai un code ». On se revoit dans 30 jours. » Épingler « Places restantes : 20 » et le mettre à jour.
+Avant la 1.0.2 (pas de bouton) : lien `https://apps.apple.com/redeem?ctx=offercodes&id=6833982038&code=XXXX`. Créer 20 codes à usage unique (Annuel, 1 mois gratuit).
+Suite à prévoir (J+30) : « On avait choisi 20 personnes. Voilà qui a tenu. » (barres, séries, cartes SKIP, avec leur accord).
 Sources : `video-offre/index.html`, sons `python3 scripts/mix_offre.py audio` (depuis `scripts/`).
