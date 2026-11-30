@@ -247,3 +247,17 @@ Pourquoi : format natif (tout le monde reconnaît son écran verrouillé), tensi
 Légende : « La 5e notif m'a achevé 💀 » Hashtags : #salledesport #motivation #gymtok #muscu
 Série : même format, autres soirées (« dimanche 19 h 30, il te manque 1 séance », « lundi, "je reprends" », « le pote qui part sans toi »).
 Sources : `video-lock/index.html`, sons `python3 scripts/mix_lock.py audio` (depuis `scripts/`).
+
+## Vidéo 18 — « 100 comptes offerts » (`noxcuse-100-comptes.mp4`, 17,6 s) — l'opération codes
+
+Mécanique : le spectateur commente « JE REPRENDS » ; tu réponds avec un code d'offre (1 mois). Le commentaire est à la fois l'inscription et une promesse publique (l'esprit NOXCUSE), et chaque réponse relance la vidéo. Pas de mention de prélèvement dans la vidéo : elle est dans l'app, avant la saisie du code.
+1. « 100 / comptes / offerts. » (tampons) « Pour ceux qui ont lâché la salle. »
+2. L'écran verrouillé : Sam : salle ce soir ? → Alex te spot → « Toute ta team a fait sa séance. Sauf toi. »
+3. L'affiche SKIP + « L'app qui ne te laisse plus skip. »
+4. « Je t'offre 1 mois. Et à tes potes aussi. »
+5. « Pour l'avoir : Commente JE REPRENDS. Je te réponds avec ton code. » + un commentaire qui apparaît.
+6. « Ton commentaire, c'est une promesse. Tout le monde saura si tu tiens. » NOXCUSE.
+Légende : « 100 codes. Premier arrivé, premier servi. Commente JE REPRENDS 👇 » Hashtags : #salledesport #motivation #gymtok #muscu
+Réponse à chaque commentaire : « Promesse notée 🤝 Ton code : XXXXXXXX → app NOXCUSE, écran d'abonnement, « J'ai un code ». Rendez-vous dimanche. »
+Avant la 1.0.2 (pas de bouton) : lien `https://apps.apple.com/redeem?ctx=offercodes&id=6833982038&code=XXXX`. Créer 100 codes à usage unique (Annuel, 1 mois gratuit). Épingler un commentaire « Codes restants : 100 » et le mettre à jour : la rareté visible relance les commentaires.
+Sources : `video-offre/index.html`, sons `python3 scripts/mix_offre.py audio` (depuis `scripts/`).

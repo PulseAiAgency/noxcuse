@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>NOXCUSE · vidéo « 100 comptes offerts »</title>
+<style>
+  @font-face { font-family: Black; src: url(Archivo-Black.ttf); }
+  @font-face { font-family: Wide; src: url(Archivo-ExpandedExtraBold.ttf); }
+  @font-face { font-family: Semi; src: url(Archivo-SemiBold.ttf); }
+  html, body { margin: 0; background: #000; }
+  /* Safe area: below TikTok's top bar (380 px), above the caption (bottom 350 px), left of its buttons. */
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #111214; color: #F5F5F0; font-family: Semi, sans-serif; }
+  #cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+  .abs { position: absolute; }
+  .scene { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+  .o { color: #FF6A3D; }
+  .huge { left: 70px; right: 150px; font-family: Black; line-height: .9; letter-spacing: -6px; transform-origin: left center; }
+  .line { left: 80px; right: 150px; font-family: Semi; font-size: 56px; line-height: 1.2; }
+  #lock { background: #000 url(wall.jpg) center / cover; }
+  #clock { left: 0; right: 0; top: 420px; text-align: center; font-family: Wide; font-size: 170px; letter-spacing: -6px; }
+  .n { left: 50px; right: 50px; min-height: 162px; border-radius: 40px; background: rgba(62,63,70,.86); display: flex; align-items: center; gap: 24px; padding: 22px 30px; box-sizing: border-box; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .n img { width: 86px; height: 86px; border-radius: 20px; }
+  .n .h { font-size: 31px; color: rgba(245,245,240,.6); }
+  .n .b { font-size: 42px; line-height: 1.22; margin-top: 4px; }
+  .n.hot { background: rgba(255,106,61,.96); color: #0E0E0F; }
+  .n.hot .h { color: rgba(14,14,15,.75); }
+  #paper { background: #ECECE8; color: #0E0E0F; }
+  .sk { left: 70px; font-family: Black; font-size: 400px; line-height: .82; letter-spacing: -22px; transform-origin: left center; }
+  .stampBox { display: inline-block; border: 12px solid #FF6A3D; color: #FF6A3D; border-radius: 26px; padding: 0 30px; font-family: Black; line-height: 1.1; }
+  .comment { left: 70px; right: 150px; background: #F5F5F0; color: #0E0E0F; border-radius: 34px; padding: 26px 32px; display: flex; gap: 22px; align-items: center; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  .comment .av { width: 84px; height: 84px; border-radius: 42px; flex: none; display: flex; align-items: center; justify-content: center; font-family: Black; font-size: 40px; }
+  .comment .who { font-family: Semi; font-size: 30px; color: #6B6C71; }
+  .comment .txt { font-family: Black; font-size: 50px; letter-spacing: -1px; }
+  #flash { inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <!-- 1. The offer, stamped -->
+  <div class="scene" id="s0">
+    <div class="abs huge" id="h1" style="top:430px;font-size:300px;color:#FF6A3D">100</div>
+    <div class="abs huge" id="h2" style="top:690px;font-size:150px">comptes</div>
+    <div class="abs huge" id="h3" style="top:830px;font-size:150px">offerts.</div>
+    <div class="abs line" id="h4" style="top:1060px">Pour ceux qui ont lâché la salle.</div>
+  </div>
+  <!-- 2. What it is: your evening, on your lock screen -->
+  <div class="scene" id="lock">
+    <div class="abs" id="clock">20:41</div>
+    <div class="abs n" id="l1" style="top:700px"><img src="icon.png"><div><div class="h">Les Guerriers</div><div class="b">Sam : salle ce soir ? 💪</div></div></div>
+    <div class="abs n" id="l2" style="top:880px"><img src="icon.png"><div><div class="h">NOXCUSE</div><div class="b">Alex te spot : bouge à la salle !</div></div></div>
+    <div class="abs n hot" id="l3" style="top:1060px"><img src="icon.png"><div><div class="h">NOXCUSE</div><div class="b">Toute ta team a fait sa séance. Sauf toi.</div></div></div>
+  </div>
+  <div class="scene" id="paper">
+    <div class="abs sk" id="sk1" style="top:460px">SK</div>
+    <div class="abs sk" id="sk2" style="top:790px">IP</div>
+    <img class="abs" id="canap" src="canap-smug.svg" style="left:560px;top:920px;width:330px">
+    <div class="abs line" id="p1" style="top:1260px;font-family:Wide;font-size:50px;text-transform:uppercase">L’app qui ne te laisse<br>plus skip.</div>
+  </div>
+  <!-- 3. The gift -->
+  <div class="scene" id="gift">
+    <div class="abs huge" id="g1" style="top:470px;font-size:150px">Je t’offre</div>
+    <div class="abs huge" id="g2" style="top:620px;font-size:230px;color:#FF6A3D">1 mois.</div>
+    <div class="abs line" id="g3" style="top:900px">Et à tes potes aussi.<br><span style="color:#A3A4A9">Jusqu’à 4 dans ta team.</span></div>
+  </div>
+  <!-- 4. The rule: comment -->
+  <div class="scene" id="rule">
+    <div class="abs line" id="r1" style="top:450px;font-family:Wide;font-size:52px;letter-spacing:2px;color:#A3A4A9">POUR L’AVOIR</div>
+    <div class="abs huge" id="r2" style="top:540px;font-size:140px">Commente</div>
+    <div class="abs" id="r3" style="left:70px;top:720px"><span class="stampBox" style="font-size:118px">JE REPRENDS</span></div>
+    <div class="abs line" id="r4" style="top:930px">Je te réponds avec ton code.</div>
+    <div class="abs comment" id="c1" style="top:1110px"><div class="av" style="background:#FF6A3D">J</div><div><div class="who">jules_92 · à l’instant</div><div class="txt">JE REPRENDS 💪</div></div></div>
+  </div>
+  <!-- 5. The twist: a public promise -->
+  <div class="scene" id="end">
+    <div class="abs huge" id="e1" style="top:480px;font-size:80px;letter-spacing:-2px;white-space:nowrap">Ton commentaire,</div>
+    <div class="abs huge" id="e2" style="top:575px;font-size:80px;letter-spacing:-2px;white-space:nowrap">c’est une</div>
+    <div class="abs huge" id="e5" style="top:690px;font-size:170px;color:#FF6A3D">promesse.</div>
+    <div class="abs line" id="e3" style="top:920px">Tout le monde saura si tu tiens.</div>
+    <div class="abs" id="e4" style="left:80px;top:1130px;font-family:Black;font-size:72px;letter-spacing:-2px">NOXCUSE<span class="o">.</span></div>
+  </div>
+  <div class="abs" id="flash"></div>
+</div></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const back = (x) => { const c = 1.8; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const stamp = (t, a) => { const p = seg(t, a, a + 0.2); return { o: clamp(p * 3), s: 1 + (1 - easeOut(p)) * 1.4 }; };
+  const shake = (t, a, d = 0.3, amp = 16) => { const p = seg(t, a, a + d); return p > 0 && p < 1 ? Math.sin(p * 44) * amp * (1 - p) : 0; };
+  const slam = (id, t, a, rot = 0) => { const s = stamp(t, a); $(id).style.opacity = s.o; $(id).style.transform = `rotate(${rot}deg) scale(${s.s})`; };
+  const rise = (id, t, a) => { const p = seg(t, a, a + 0.3); $(id).style.opacity = p; $(id).style.transform = `translateY(${(1 - easeOut(p)) * 40}px)`; };
+  const drop = (id, t, a) => { const p = seg(t, a, a + 0.3); $(id).style.opacity = clamp(p * 3); $(id).style.transform = `translateY(${(1 - back(p)) * -260}px)`; };
+
+  // Cuts (seconds). Every hit lands on a cut or a stamp.
+  const SC = [['s0', 0, 2.6], ['lock', 2.6, 5.2], ['paper', 5.2, 7.4], ['gift', 7.4, 10.0], ['rule', 10.0, 14.2], ['end', 14.2, 17.6]];
+  window.DURATION = 17.6;
+  window.HITS = { s0: [0.1, 0.45, 0.75], lock: [2.75, 3.45, 4.15], paper: [5.3, 5.6], gift: [7.5, 7.85], rule: [10.4, 10.8, 11.9], end: [14.3, 14.55, 14.8] };
+  const BEATS = Object.values(window.HITS).flat();
+
+  window.render = (t) => {
+    SC.forEach(([id, a, b], i) => {
+      const el = $(id);
+      el.style.visibility = t >= a && t < b + 0.15 ? 'visible' : 'hidden';
+      el.style.zIndex = String(i + 1);
+      if (i > 0) { const p = seg(t, a, a + 0.16); el.style.transform = `translateY(${(1 - easeOut(p)) * 1920}px)`; }
+    });
+    let flash = 0;
+    let punch = 0;
+    for (const b of BEATS) { const p = seg(t, b, b + 0.18); if (p > 0 && p < 1) punch += 0.035 * (1 - p); if (t >= b && t < b + 0.05) flash = Math.max(flash, 0.12); }
+    const sh = BEATS.reduce((s, b) => s + shake(t, b, 0.22, 9), 0);
+
+    if (t < 2.8) { slam('h1', t, 0.1); slam('h2', t, 0.45); slam('h3', t, 0.75); rise('h4', t, 1.2); }
+    if (t >= 2.6 && t < 5.4) {
+      $('clock').textContent = t < 3.45 ? '18:02' : t < 4.15 ? '19:32' : '20:41';
+      drop('l1', t, 2.75); drop('l2', t, 3.45); drop('l3', t, 4.15);
+      $('l3').style.transform += ` translateX(${shake(t, 4.15, 0.5, 20)}px)`;
+    }
+    if (t >= 5.2 && t < 7.6) {
+      slam('sk1', t, 5.3); slam('sk2', t, 5.6);
+      const c = seg(t, 5.9, 6.15), bob = t > 6.15 ? Math.abs(Math.sin((t - 5.9) * 9)) * 14 : 0;
+      $('canap').style.opacity = c; $('canap').style.transform = `translateY(${(1 - easeOut(c)) * 300 - bob}px)`;
+      rise('p1', t, 6.3);
+    }
+    if (t >= 7.4 && t < 10.2) { slam('g1', t, 7.5); slam('g2', t, 7.85); rise('g3', t, 8.5); }
+    if (t >= 10.0 && t < 14.4) {
+      rise('r1', t, 10.1); slam('r2', t, 10.4); slam('r3', t, 10.8, -3); rise('r4', t, 11.3);
+      const c = seg(t, 11.9, 12.25); $('c1').style.opacity = c; $('c1').style.transform = `translateY(${(1 - back(c)) * 160}px)`;
+      // The stamp keeps pulsing: this is the call to action.
+      if (t > 11.2) $('r3').style.transform += ` scale(${1 + 0.03 * Math.sin((t - 11.2) * 7)})`;
+    }
+    if (t >= 14.2) { slam('e1', t, 14.3); slam('e2', t, 14.55); slam('e5', t, 14.8); rise('e3', t, 15.4); rise('e4', t, 16.0); }
+
+    $('cam').style.transform = `translate(${sh}px, ${sh * 0.4}px) scale(${1 + punch})`;
+    $('flash').style.opacity = flash;
+  };
+  window.render(0);
+</script>
+</body>
+</html>
