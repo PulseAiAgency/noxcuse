@@ -226,3 +226,15 @@ Nouvel axe (28/11/2026) : la culpabilité de sauter la salle, puis la sortie ave
 
 Légende TikTok : « T'en es à combien de "lundi je reprends" ? 👇 (NOXCUSE, lien en bio) » Hashtags : #salledesport #motivation #gymtok #muscu
 Sources : `video-douleur/index.html`, `scripts/edit_douleur.sh`, sons `python3 scripts/mix_douleur.py audio` (depuis `scripts/`). Étiquette « Contenu généré par l'IA » à activer (plans Kling).
+
+## Vidéo 16 — « Commente ta pire excuse, 1 mois offert » (`noxcuse-code-offert.mp4`, 20 s)
+
+Opération codes offerts (30/11/2026) : le spectateur commente sa pire excuse, tu lui réponds avec un code d'offre (1 mois). Chaque réponse relance la vidéo.
+1. Le canapé (plan Kling) : « JE T'OFFRE 1 MOIS / POUR TE REMETTRE / À LA SALLE. »
+2. « À une condition : ta pire excuse. » + « Il pleut. » « J'ai mal au dos. » « Lundi. »
+3. (orange) « Commente-la. Je te réponds avec un code : 1 mois de NOXCUSE offert. Ton code couvre aussi tes potes. »
+4. « À SAVOIR » : 1 mois gratuit, puis prélèvement automatique sauf résiliation 24 h avant la fin ; l'app prévient 3 jours avant ; codes en nombre limité (affiché 4,6 s pour être lisible : pas de mauvaise surprise ni de demande de remboursement).
+5. Le Canap' : « Ta pire excuse. En commentaire. » NOXCUSE.
+
+Codes : App Store Connect → Abonnements → Annuel → Codes d'offre → codes à usage unique, 1 mois gratuit, nouveaux et anciens abonnés. Réponse type à un commentaire : « Validé 😂 Ton code : XXXX → dans l'app, écran d'abonnement, "J'ai un code" (1 mois offert, puis prélèvement auto sauf résiliation) ». Le bouton « J'ai un code » arrive avec la 1.0.2 ; avant, utiliser le lien `https://apps.apple.com/redeem?ctx=offercodes&id=6833982038&code=XXXX`.
+Sources : `video-code/index.html`, `scripts/edit_code.sh`, sons `python3 scripts/mix_code.py audio` (depuis `scripts/`). Étiquette IA (plan Kling).
