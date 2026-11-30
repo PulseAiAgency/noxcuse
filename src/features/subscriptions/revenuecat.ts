@@ -169,6 +169,44 @@ export async function restore(userId: string): Promise<boolean> {
   return isProActive(await Purchases.restorePurchases());
 }
 
+/** Store page where Android players type a promo code (Google Play has no in-app sheet). */
+export const PLAY_REDEEM_URL = 'https://play.google.com/redeem';
+
+/**
+ * Opens the store's own sheet to type an offer code (iOS), or the Play Store redeem page.
+ * The redemption itself happens in the store: the paywall watches CustomerInfo for the result.
+ */
+export async function redeemOfferCode(userId: string): Promise<void> {
+  if (Platform.OS !== 'ios') {
+    await Linking.openURL(PLAY_REDEEM_URL);
+    return;
+  }
+  if (!(await ensureRevenueCat(userId))) throw new Error('payments_unavailable');
+  await Purchases.presentCodeRedemptionSheet();
+}
+
+/** Free offer still running: when it ends and whether it renews into a paid plan. */
+export function proRenewal(info: CustomerInfo): { expiresAt: number | null; willRenew: boolean } {
+  const pro = info.entitlements.active[PRO_ENTITLEMENT];
+  const expiresAt = pro?.expirationDate ? Date.parse(pro.expirationDate) : null;
+  return {
+    expiresAt: Number.isFinite(expiresAt) ? expiresAt : null,
+    willRenew: Boolean(pro?.willRenew),
+  };
+}
+
+/** Calls back on every CustomerInfo change (an offer code redeemed in the store sheet). */
+export function watchCustomerInfo(onChange: (info: CustomerInfo) => void): () => void {
+  try {
+    Purchases.addCustomerInfoUpdateListener(onChange);
+    return () => {
+      Purchases.removeCustomerInfoUpdateListener(onChange);
+    };
+  } catch {
+    return () => undefined;
+  }
+}
+
 /** Opens the store's subscription management page. */
 /** The store's own subscription pages (fallback when the SDK cannot open its sheet). */
 export const STORE_SUBSCRIPTIONS_URL = {

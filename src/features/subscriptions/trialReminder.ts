@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications';
 
 import { APP_NAME } from '../../../content/brand';
-import { trialReminderDay } from '@/domain/paywall';
+import { OFFER_REMINDER_DAYS_BEFORE, trialReminderDay } from '@/domain/paywall';
 
 /** Notifications allowed on this phone (the trial timeline only promises a notif if so). */
 export async function canNotify(): Promise<boolean> {
@@ -31,5 +31,25 @@ export async function scheduleTrialReminder(days: number, now = Date.now()): Pro
       type: Notifications.SchedulableTriggerInputTypes.DATE,
       date: new Date(now + day * 86_400_000),
     },
+  }).catch(() => undefined);
+}
+
+const OFFER_REMINDER_ID = 'offer-end';
+
+/**
+ * Local reminder before a free offer code ends and the first payment is taken. One at a time
+ * (a new code replaces the previous reminder). Never throws.
+ */
+export async function scheduleOfferReminder(at: number): Promise<void> {
+  if (!(await canNotify())) return;
+  await Notifications.cancelScheduledNotificationAsync(OFFER_REMINDER_ID).catch(() => undefined);
+  await Notifications.scheduleNotificationAsync({
+    identifier: OFFER_REMINDER_ID,
+    content: {
+      title: APP_NAME,
+      body: `Ton accès offert se termine dans ${OFFER_REMINDER_DAYS_BEFORE} jours. Ensuite, l’abonnement est prélevé automatiquement. Pour arrêter : Réglages → Abonnement.`,
+      data: { type: 'trial_reminder' },
+    },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(at) },
   }).catch(() => undefined);
 }

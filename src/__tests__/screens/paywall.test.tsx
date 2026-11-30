@@ -1,10 +1,12 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
+import { Alert } from 'react-native';
 
 import PaywallScreen from '@/app/paywall';
 
 const mockBuy = jest.fn();
 const mockRestore = jest.fn();
+const mockRedeem = jest.fn();
 
 const option = (
   key: string,
@@ -51,6 +53,8 @@ jest.mock('@/features/subscriptions/api', () => ({
   }),
   usePurchase: () => ({ mutateAsync: mockBuy, isPending: false }),
   useRestore: () => ({ mutateAsync: mockRestore, isPending: false }),
+  useRedeemOfferCode: () => ({ mutateAsync: mockRedeem, isPending: false }),
+  useOfferCodeWatcher: () => undefined,
 }));
 jest.mock('@/features/teams/api', () => ({
   useMyTeams: () => ({ data: [{ id: 'team-1', name: 'Les Déchaînés' }] }),
@@ -138,5 +142,20 @@ describe('paywall', () => {
     await render(<PaywallScreen />);
     await fireEvent.press(screen.getByRole('link', { name: 'Fermer' }));
     expect(router.back).toHaveBeenCalled();
+  });
+
+  it('"J\'ai un code" says the free period turns into a paid subscription before opening the sheet', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+    await render(<PaywallScreen />);
+    await fireEvent.press(screen.getByRole('link', { name: "J'ai un code" }));
+    expect(alert).toHaveBeenCalledTimes(1);
+    const [, notice, buttons] = alert.mock.calls[0];
+    expect(notice).toMatch(/prélevé automatiquement/);
+    expect(mockRedeem).not.toHaveBeenCalled();
+    await (buttons as { text: string; onPress?: () => Promise<void> }[])
+      .find((b) => b.text === 'Entrer mon code')
+      ?.onPress?.();
+    expect(mockRedeem).toHaveBeenCalled();
+    alert.mockRestore();
   });
 });

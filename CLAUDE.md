@@ -553,6 +553,11 @@ Commence maintenant par la phase 1. Avant d'écrire du code, résume-moi en 10 l
 - Fiche App Store : nom « NOXCUSE : Défi musculation », sous-titre « Motivation salle de sport » (pour ne pas exclure les joueurs seuls).
 - Pas encore vu sur téléphone : à vérifier dans la 1.0.1. Étape suivante possible : « Trouve ton binôme » (association avec un inconnu, demande modération et blocage).
 
+### Codes offerts « J'ai un code » (30/11/2026, arrive avec la 1.0.2)
+- Écran de paiement : lien « J'ai un code » → avertissement avant la saisie (`OFFER_CODE_NOTICE` : accès offert pendant la durée du code, puis prélèvement automatique sauf résiliation 24 h avant la fin) → fenêtre Apple de saisie (`Purchases.presentCodeRedemptionSheet`) ; Android : page `play.google.com/redeem`. Dès que le store débloque Pro, l'app entre et programme un rappel local 3 jours avant le premier prélèvement (`offerReminderDate`, seulement si l'accès se renouvelle et dure moins de 45 jours).
+- CGU (app + site) : paragraphe « Codes offerts ». Tests : domaine (`offerCode.test.ts`) + écran de paiement.
+- Les codes eux-mêmes se créent dans App Store Connect (Abonnements → Annuel → Codes d'offre). Usage marketing : « Commente ta pire excuse, je te réponds avec 1 mois offert » (`design/marketing/STRATEGIE.md`).
+
 ### Version 1.0.1 (à construire de ton côté)
 - Contient : langue de l'app en français (la fiche affichait « EN »), cartes SKIP qui ne grossissent plus avec la taille de texte, chrono qui s'arrête quand le serveur refuse la séance, plan de la semaine, fil du Canap', réactions, mode solo.
 - Commandes (dans `C:\Users\marbo\AppNoskip\noskip`) : `git pull` puis `eas build --platform ios --profile production --auto-submit`, puis nouvelle version 1.0.1 dans App Store Connect avec les captures v2 (`design/marketing/store-screens/v2/`).

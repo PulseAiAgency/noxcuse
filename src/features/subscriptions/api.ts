@@ -4,15 +4,24 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useUserId } from '@/features/auth/AuthProvider';
 import { db } from '@/lib/supabase';
 
+import { useEffect } from 'react';
+
+import { offerReminderDate } from '@/domain/paywall';
+
 import {
+  isProActive,
   loadPlans,
   manageSubscription,
   type PlanOption,
+  proRenewal,
   purchase,
+  redeemOfferCode,
   restore,
   revenueCatHasPro,
   revenueCatKey,
+  watchCustomerInfo,
 } from './revenuecat';
+import { scheduleOfferReminder } from './trialReminder';
 
 export type Entitlement = {
   active: boolean;
@@ -121,6 +130,32 @@ export function useRestore() {
   const uid = useUserId();
   const refresh = useRefreshAccess();
   return useMutation({ mutationFn: () => restore(uid), onSuccess: refresh });
+}
+
+/** Opens the store's offer code sheet ("J'ai un code"). */
+export function useRedeemOfferCode() {
+  const uid = useUserId();
+  return useMutation({ mutationFn: () => redeemOfferCode(uid) });
+}
+
+/**
+ * While `watching` (the player opened the code sheet), waits for the store to unlock Pro, then
+ * schedules the reminder before the first payment and refreshes access.
+ */
+export function useOfferCodeWatcher(watching: boolean, onUnlocked: () => void) {
+  const refresh = useRefreshAccess();
+  useEffect(() => {
+    if (!watching) return;
+    return watchCustomerInfo((info) => {
+      if (!isProActive(info)) return;
+      const { expiresAt, willRenew } = proRenewal(info);
+      const at = offerReminderDate(expiresAt, willRenew, Date.now());
+      if (at !== null) void scheduleOfferReminder(at);
+      refresh();
+      onUnlocked();
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [watching]);
 }
 
 /** "Gérer mon abonnement": the store's page for this player's subscription. */

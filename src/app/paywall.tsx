@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -12,7 +12,13 @@ import { PressableScale } from '@/components/ui/PressableScale';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { formatKg } from '@/domain/bar';
-import { crewLine, ctaLabel, renewalNotice, trialTimeline } from '@/domain/paywall';
+import {
+  crewLine,
+  ctaLabel,
+  OFFER_CODE_NOTICE,
+  renewalNotice,
+  trialTimeline,
+} from '@/domain/paywall';
 import { useProfile } from '@/features/profile/api';
 import { canNotify, scheduleTrialReminder } from '@/features/subscriptions/trialReminder';
 import {
@@ -20,7 +26,9 @@ import {
   setDevProBypass,
   useHasPro,
   usePlans,
+  useOfferCodeWatcher,
   usePurchase,
+  useRedeemOfferCode,
   useRestore,
 } from '@/features/subscriptions/api';
 import { useMyTeams, useTeamBoard } from '@/features/teams/api';
@@ -50,6 +58,10 @@ export default function PaywallScreen() {
   const canClose = useHasPro().data === true && router.canGoBack();
   const buy = usePurchase();
   const restore = useRestore();
+  const redeem = useRedeemOfferCode();
+  const [redeeming, setRedeeming] = useState(false);
+  // The store unlocks Pro after the code sheet: then straight into the app.
+  useOfferCodeWatcher(redeeming, () => router.replace('/'));
   const [selected, setSelected] = useState<'annual' | 'weekly' | 'team'>('annual');
   const [showFriends, setShowFriends] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -92,6 +104,25 @@ export default function PaywallScreen() {
     } catch (err) {
       setMessage(toUserMessage(err));
     }
+  }
+
+  // Before the code sheet: say plainly that the free period turns into a paid subscription.
+  function onRedeem() {
+    setMessage(null);
+    Alert.alert('Tu as un code ?', OFFER_CODE_NOTICE, [
+      { text: 'Annuler', style: 'cancel' },
+      {
+        text: 'Entrer mon code',
+        onPress: async () => {
+          setRedeeming(true);
+          try {
+            await redeem.mutateAsync();
+          } catch (err) {
+            setMessage(toUserMessage(err));
+          }
+        },
+      },
+    ]);
   }
 
   async function devContinue() {
@@ -294,6 +325,7 @@ export default function PaywallScreen() {
           </Text>
           <View style={styles.links}>
             <LinkButton label="Restaurer mes achats" onPress={onRestore} />
+            <LinkButton label="J'ai un code" onPress={onRedeem} />
             <LinkButton label="CGU" onPress={() => router.push('/terms')} />
             <LinkButton label="Confidentialité" onPress={() => router.push('/privacy')} />
           </View>

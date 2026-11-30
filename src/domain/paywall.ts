@@ -130,3 +130,28 @@ export function trialTimeline(
     },
   ];
 }
+
+/** Shown before the code sheet opens: what a free offer code turns into, so nobody is surprised. */
+export const OFFER_CODE_NOTICE =
+  'Ton code t’offre l’abonnement gratuitement pendant la durée indiquée (par exemple 1 mois). ' +
+  'Ensuite, l’abonnement est prélevé automatiquement au prix affiché, sauf si tu le résilies ' +
+  'au moins 24 h avant la fin, depuis les réglages de ton compte Apple. On te prévient 3 jours avant.';
+
+/** Days before the end of a free offer when the reminder goes out. */
+export const OFFER_REMINDER_DAYS_BEFORE = 3;
+
+/**
+ * When to remind a player whose free offer ends at `expiresAt` (ms). Only for an access that
+ * renews (otherwise nothing will be charged) and short enough to be an offer, not a paid year.
+ */
+export function offerReminderDate(
+  expiresAt: number | null,
+  willRenew: boolean,
+  now: number,
+): number | null {
+  if (expiresAt === null || !willRenew) return null;
+  const left = expiresAt - now;
+  if (left > 45 * 86_400_000) return null;
+  const at = expiresAt - OFFER_REMINDER_DAYS_BEFORE * 86_400_000;
+  return at > now ? at : null;
+}
