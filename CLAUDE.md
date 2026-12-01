@@ -554,6 +554,7 @@ Commence maintenant par la phase 1. Avant d'écrire du code, résume-moi en 10 l
 - Pas encore vu sur téléphone : à vérifier dans la 1.0.1. Étape suivante possible : « Trouve ton binôme » (association avec un inconnu, demande modération et blocage).
 
 ### Codes offerts « J'ai un code » (30/11/2026, arrive avec la 1.0.2)
+- Version passée à 1.0.2 dans `app.config.ts` (01/12/2026) : contient aussi le bouton du chat rétabli en solo.
 - Écran de paiement : lien « J'ai un code » → avertissement avant la saisie (`OFFER_CODE_NOTICE` : accès offert pendant la durée du code, puis prélèvement automatique sauf résiliation 24 h avant la fin) → fenêtre Apple de saisie (`Purchases.presentCodeRedemptionSheet`) ; Android : page `play.google.com/redeem`. Dès que le store débloque Pro, l'app entre et programme un rappel local 3 jours avant le premier prélèvement (`offerReminderDate`, seulement si l'accès se renouvelle et dure moins de 45 jours).
 - CGU (app + site) : paragraphe « Codes offerts ». Tests : domaine (`offerCode.test.ts`) + écran de paiement.
 - Les codes eux-mêmes se créent dans App Store Connect (Abonnements → Annuel → Codes d'offre). Usage marketing : « Commente ta pire excuse, je te réponds avec 1 mois offert » (`design/marketing/STRATEGIE.md`).
