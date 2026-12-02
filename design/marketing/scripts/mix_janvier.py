@@ -1,5 +1,5 @@
 """Soundtrack of « Le toi du 1er janvier » (noxcuse-1er-janvier.mp4): message pops, typing that
-stops, the turn stamped, the team's notifications, then the answer.
+stops, the turn stamped, the team's notifications, the answer, then the offer (20 free months).
 Usage: python3 mix_janvier.py <audio_dir>"""
 import sys
 
@@ -7,7 +7,7 @@ from sfx import Mix, pop, tick
 
 THREAD = (0.5, 1.7, 3.0, 4.2, 5.4, 6.6, 7.9)
 ANSWER = (19.0, 19.9, 20.9, 22.0)
-m = Mix(27.2, sys.argv[1])
+m = Mix(33.0, sys.argv[1])
 thud = m.file("thud.wav")
 
 m.at(0.15, pop(380), 0.5)                               # hook
@@ -24,4 +24,9 @@ for i, t in enumerate(ANSWER):
     m.at(t, pop(520 + i * 60), 0.7)
 m.at(23.6, thud, 0.9); m.at(24.0, thud, 1.0)
 m.at(24.8, m.chime, 0.6)
+# The offer: « On offre 20 accès », then « Commente JE REPRENDS »
+m.at(27.2, thud, 0.8); m.at(27.6, thud, 1.1)
+m.at(28.4, pop(560), 0.6); m.at(28.7, pop(600), 0.4)
+m.at(29.6, thud, 0.8); m.at(30.0, thud, 1.1)
+m.at(30.8, m.chime, 0.6)
 m.write("sfx-janvier.wav")

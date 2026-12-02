@@ -79,6 +79,16 @@
     <div class="abs" id="o3" style="left:80px;top:1000px;font-family:Black;font-size:76px;letter-spacing:-2px">NOXCUSE<span class="o">.</span></div>
     <div class="abs line" id="o4" style="top:1110px;font-size:44px;color:#A3A4A9">La muscu entre potes. Sans excuse.</div>
   </div>
+  <!-- 6. The offer: 20 free months for the comments -->
+  <div class="scene" id="offer">
+    <div class="abs huge" id="f1" style="top:500px;font-size:100px">On offre</div>
+    <div class="abs huge" id="f2" style="top:610px;font-size:165px;color:#FF6A3D;white-space:nowrap">20 accès</div>
+    <div class="abs line" id="f3" style="top:850px;font-family:Black;font-size:54px;white-space:nowrap">1 mois de NOXCUSE <span class="o">offert</span>.</div>
+    <div class="abs line" id="f4" style="top:930px;font-size:42px;color:#A3A4A9">Ta team, ta barre, chaque séance à la salle de sport validée.</div>
+    <div class="abs huge" id="f5" style="top:1110px;font-size:80px">Commente</div>
+    <div class="abs" id="f6" style="left:70px;top:1210px;transform-origin:left center"><span style="display:inline-block;background:#FF6A3D;color:#0E0E0F;font-family:Black;font-size:104px;letter-spacing:-2px;border-radius:24px;padding:10px 30px">JE REPRENDS</span></div>
+    <div class="abs line" id="f7" style="top:1400px;font-size:40px;color:#A3A4A9">On choisit les 20 dans les commentaires 👇</div>
+  </div>
 </div></div>
 <script>
   const $ = (id) => document.getElementById(id);
@@ -111,8 +121,8 @@
   const H = THREAD.map((_, i) => $('r' + i).querySelector('.msg').offsetHeight + ($('r' + i).querySelector('.date') ? 46 : 0) + 22);
 
   // Scenes
-  const SC = [['chat', 0, 12.4], ['turn', 12.4, 15.6], ['lock', 15.6, 18.8], ['answer', 18.8, 23.4], ['out', 23.4, 27.2]];
-  window.DURATION = 27.2;
+  const SC = [['chat', 0, 12.4], ['turn', 12.4, 15.6], ['lock', 15.6, 18.8], ['answer', 18.8, 23.4], ['out', 23.4, 27.0], ['offer', 27.0, 33.0]];
+  window.DURATION = 33.0;
   const TYPE_A = 8.9, TYPE_B = 10.6; // you start typing… then give up
   window.TIMES = { TYPE_A, TYPE_B };
 
@@ -170,7 +180,15 @@
     if (t >= 18.8 && t < 23.7) {
       pop($('a0'), t, 19.0); pop($('a1'), t, 19.9); pop($('a2'), t, 20.9); pop($('a3'), t, 22.0);
     }
-    if (t >= 23.4) { slam('o1', t, 23.6); slam('o2', t, 24.0); rise('o3', t, 24.8); rise('o4', t, 25.3); }
+    if (t >= 27.0) {
+      slam('f1', t, 27.2); slam('f2', t, 27.6); sh += shake(t, 27.6, 0.3, 16);
+      rise('f3', t, 28.4); rise('f4', t, 28.7);
+      slam('f5', t, 29.6); slam('f6', t, 30.0); sh += shake(t, 30.0, 0.3, 14);
+      const pulse = t > 30.4 ? 1 + Math.sin((t - 30.4) * 6) * 0.025 : 1;
+      if (t > 30.4) $('f6').style.transform = `scale(${pulse})`;
+      rise('f7', t, 30.8);
+    }
+    if (t >= 23.4 && t < 27.3) { slam('o1', t, 23.6); slam('o2', t, 24.0); rise('o3', t, 24.8); rise('o4', t, 25.3); }
 
     $('cam').style.transform = `translate(${sh}px, ${sh * 0.4}px) scale(${1 + 0.03 * seg(t, 0, 12.4)})`;
   };
