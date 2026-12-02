@@ -262,3 +262,9 @@ Réponse aux 20 choisis : « Choisi 🤝 Ton code : XXXXXXXX → app NOXCUSE, é
 Avant la 1.0.2 (pas de bouton) : lien `https://apps.apple.com/redeem?ctx=offercodes&id=6833982038&code=XXXX`. Créer 20 codes à usage unique (Annuel, 1 mois gratuit).
 Suite à prévoir (J+30) : « On avait choisi 20 personnes. Voilà qui a tenu. » (barres, séries, cartes SKIP, avec leur accord).
 Sources : `video-offre/index.html`, sons `python3 scripts/mix_offre.py audio` (depuis `scripts/`).
+
+## Vidéo 19 — « Le toi du 1er janvier t'a écrit » (`noxcuse-1er-janvier.mp4`, 27,2 s) — émotion et culpabilité, à poster en décembre
+Une conversation avec soi-même : la personne du 1er janvier (« Salle de sport 3 fois par semaine 💪 », « J'ai pris l'abonnement. 12 mois. ») écrit de moins en moins souvent, jusqu'à « Il reste 29 jours. T'avais promis. ». On commence à répondre, puis on s'arrête (« Vu »). « Tu lui as menti combien de fois ? » Bascule : « Le problème, c'est pas ta motivation. T'étais seul. » Écran verrouillé avec les notifs de la team, puis la vraie réponse : « J'y suis retourné·e. Avec mes potes. » → « Enfin. ❤️ ». Fin : « Ne lui mens pas une 2e année. NOXCUSE. »
+Pourquoi : la culpabilité vise la promesse non tenue (jamais le corps), et le moment (fin d'année, résolutions) la rend personnelle. Se repartage facilement (« c'est moi »). À reposter fin décembre et le 2 janvier.
+Légende TikTok : « Le toi du 1er janvier attend toujours ta réponse. Tu lui dis quoi ? 👇 » Hashtags : #salledesport #motivation #muscu #resolution2027
+Sources : `video-janvier/index.html`, sons `python3 mix_janvier.py ../audio` (depuis `scripts/`).

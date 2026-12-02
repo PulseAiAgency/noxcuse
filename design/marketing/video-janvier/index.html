@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>NOXCUSE · vidéo « Le toi du 1er janvier »</title>
+<style>
+  @font-face { font-family: Black; src: url(Archivo-Black.ttf); }
+  @font-face { font-family: Wide; src: url(Archivo-ExpandedExtraBold.ttf); }
+  @font-face { font-family: Semi; src: url(Archivo-SemiBold.ttf); }
+  @font-face { font-family: Med; src: url(Archivo-Medium.ttf); }
+  html, body { margin: 0; background: #000; }
+  /* Safe area: below TikTok's top bar (380 px), above the caption (bottom 350 px), left of its buttons. */
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0B0B0C; color: #F5F5F0; font-family: Semi, sans-serif; }
+  #cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+  .abs { position: absolute; }
+  .scene { position: absolute; inset: 0; visibility: hidden; overflow: hidden; background: #0B0B0C; }
+  .o { color: #FF6A3D; }
+  /* The chat with yourself */
+  #head { left: 0; right: 0; top: 390px; height: 130px; display: flex; align-items: center; gap: 24px; padding: 0 60px; box-sizing: border-box; border-bottom: 2px solid #1E1F23; }
+  #head .av { width: 92px; height: 92px; border-radius: 46px; background: #2E2F35; display: flex; align-items: center; justify-content: center; font-family: Black; font-size: 42px; color: #A3A4A9; }
+  #head .name { font-family: Wide; font-size: 38px; }
+  #head .sub { font-family: Semi; font-size: 28px; color: #7C7E84; margin-top: 2px; }
+  #thread { left: 0; right: 0; top: 540px; height: 1010px; overflow: hidden; }
+  .row { position: absolute; left: 0; right: 0; }
+  .date { left: 0; right: 0; text-align: center; font-family: Semi; font-size: 27px; color: #6B6C71; }
+  .msg { position: absolute; max-width: 700px; padding: 22px 30px; font-family: Semi; font-size: 42px; line-height: 1.22; border-radius: 38px; }
+  .them { left: 60px; background: #26272C; border-bottom-left-radius: 10px; }
+  .me { right: 150px; background: #FF6A3D; color: #0E0E0F; border-bottom-right-radius: 10px; }
+  .typing { left: auto; right: 150px; background: #3A2A24; display: flex; gap: 12px; padding: 26px 32px; border-radius: 38px; }
+  .typing i { width: 16px; height: 16px; border-radius: 8px; background: #FF6A3D; display: block; }
+  .seen { position: absolute; left: 70px; font-family: Semi; font-size: 26px; color: #6B6C71; }
+  .cap { left: 60px; right: 150px; }
+  .cap span { display: inline-block; background: #F5F5F0; color: #0E0E0F; font-family: Black; font-size: 60px; line-height: 1.12; border-radius: 20px; padding: 12px 24px; margin-bottom: 10px; }
+  .huge { left: 70px; right: 150px; font-family: Black; line-height: .95; letter-spacing: -3px; transform-origin: left center; }
+  .line { left: 80px; right: 150px; font-family: Semi; font-size: 52px; line-height: 1.22; }
+  #lock { background: #000 url(wall.jpg) center / cover; }
+  .n { left: 50px; right: 50px; min-height: 160px; border-radius: 40px; background: rgba(62,63,70,.86); display: flex; align-items: center; gap: 24px; padding: 22px 30px; box-sizing: border-box; }
+  .n img { width: 86px; height: 86px; border-radius: 20px; }
+  .n .h { font-size: 31px; color: rgba(245,245,240,.6); }
+  .n .b { font-size: 42px; line-height: 1.22; margin-top: 4px; }
+  .n.hot { background: rgba(255,106,61,.96); color: #0E0E0F; }
+  .n.hot .h { color: rgba(14,14,15,.75); }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <!-- 1. The chat with the you of January 1st -->
+  <div class="scene" id="chat">
+    <div class="abs" id="head"><div class="av">M</div><div><div class="name">Moi · 1er janvier</div><div class="sub" id="sub">il y a 11 mois</div></div></div>
+    <div class="abs" id="thread"></div>
+    <div class="abs cap" id="hook" style="top:1150px"><span>Le toi du 1er janvier</span><br><span style="background:#FF6A3D">t’a écrit.</span></div>
+    <div class="abs cap" id="guilt" style="top:1180px"><span>Tu lui as menti</span><br><span style="background:#FF6A3D">combien de fois ?</span></div>
+  </div>
+  <!-- 2. The turn -->
+  <div class="scene" id="turn">
+    <div class="abs huge" id="t1" style="top:560px;font-size:96px">Le problème,</div>
+    <div class="abs huge" id="t2" style="top:660px;font-size:96px">c’est pas ta motivation.</div>
+    <div class="abs huge" id="t3" style="top:900px;font-size:120px;color:#FF6A3D">T’étais seul.</div>
+  </div>
+  <!-- 3. What changes: the team, on your lock screen -->
+  <div class="scene" id="lock">
+    <div class="abs" id="clock" style="left:0;right:0;top:420px;text-align:center;font-family:Wide;font-size:170px;letter-spacing:-6px">18:02</div>
+    <div class="abs n" id="l1" style="top:700px"><img src="icon.png"><div><div class="h">Les Guerriers</div><div class="b">Sam : muscu ce soir ? 💪</div></div></div>
+    <div class="abs n" id="l2" style="top:880px"><img src="icon.png"><div><div class="h">NOXCUSE</div><div class="b">Alex vient de charger 20 kg 💪</div></div></div>
+    <div class="abs n hot" id="l3" style="top:1060px"><img src="icon.png"><div><div class="h">NOXCUSE</div><div class="b">3 semaines d’affilée. Toute la team a tenu. 🔥</div></div></div>
+  </div>
+  <!-- 4. The answer, at last -->
+  <div class="scene" id="answer">
+    <div class="abs" style="left:0;right:0;top:390px;height:130px;display:flex;align-items:center;gap:24px;padding:0 60px;box-sizing:border-box;border-bottom:2px solid #1E1F23"><div style="width:92px;height:92px;border-radius:46px;background:#2E2F35;display:flex;align-items:center;justify-content:center;font-family:Black;font-size:42px;color:#A3A4A9">M</div><div><div style="font-family:Wide;font-size:38px">Moi · 1er janvier</div><div style="font-family:Semi;font-size:28px;color:#7C7E84">aujourd’hui</div></div></div>
+    <div class="abs msg them" id="a0" style="top:600px">T’avais promis.</div>
+    <div class="abs msg me" id="a1" style="top:760px">J’y suis retourné·e. Avec mes potes.</div>
+    <div class="abs msg me" id="a2" style="top:920px">Et cette fois, je lâche pas.</div>
+    <div class="abs msg them" id="a3" style="top:1090px">Enfin. ❤️</div>
+  </div>
+  <!-- 5. Out -->
+  <div class="scene" id="out">
+    <div class="abs huge" id="o1" style="top:600px;font-size:100px">Ne lui mens pas</div>
+    <div class="abs huge" id="o2" style="top:710px;font-size:140px;color:#FF6A3D">une 2e année.</div>
+    <div class="abs" id="o3" style="left:80px;top:1000px;font-family:Black;font-size:76px;letter-spacing:-2px">NOXCUSE<span class="o">.</span></div>
+    <div class="abs line" id="o4" style="top:1110px;font-size:44px;color:#A3A4A9">La muscu entre potes. Sans excuse.</div>
+  </div>
+</div></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const back = (x) => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const stamp = (t, a) => { const p = seg(t, a, a + 0.24); return { o: clamp(p * 3), s: 1 + (1 - easeOut(p)) * 0.5 }; };
+  const shake = (t, a, d = 0.3, amp = 12) => { const p = seg(t, a, a + d); return p > 0 && p < 1 ? Math.sin(p * 44) * amp * (1 - p) : 0; };
+  const pop = (el, t, a) => { const p = seg(t, a, a + 0.28); el.style.opacity = clamp(p * 3); el.style.transform = `scale(${Math.max(0.01, back(p))})`; };
+  const slam = (id, t, a) => { const s = stamp(t, a); $(id).style.opacity = s.o; $(id).style.transform = `scale(${s.s})`; };
+  const rise = (id, t, a) => { const p = seg(t, a, a + 0.35); $(id).style.opacity = p; $(id).style.transform = `translateY(${(1 - easeOut(p)) * 30}px)`; };
+
+  // The year, message by message: [time, date label, text]. Gaps grow as the promise fades.
+  const THREAD = [
+    [0.5, '1 janv. · 00:12', 'Cette année c’est la bonne. Salle de sport 3 fois par semaine 💪'],
+    [1.7, null, 'J’ai pris l’abonnement. 12 mois. Pas le choix.'],
+    [3.0, '15 janv.', 'Semaine 2 ✅ trop fier·e'],
+    [4.2, '3 févr.', 'Raté 2 séances. Pas grave, lundi je reprends.'],
+    [5.4, '14 mars', 'Tu y vas toujours ?'],
+    [6.6, '2 juin', 'Tu me réponds plus.'],
+    [7.9, 'Aujourd’hui', 'Il reste 29 jours. T’avais promis.'],
+  ];
+  window.THREAD = THREAD.map((m) => m[0]);
+  $('thread').innerHTML = THREAD.map(([, d, txt], i) =>
+    `<div class="row" id="r${i}">${d ? `<div class="abs date" style="top:0">${d}</div>` : ''}<div class="msg them" style="top:${d ? 46 : 0}px">${txt}</div></div>`).join('') +
+    '<div class="row" id="ty"><div class="msg typing" style="top:0"><i></i><i></i><i></i></div></div>' +
+    '<div class="row" id="seen"><div class="seen" style="top:0">Vu · aujourd’hui</div></div>';
+  // Heights measured once, then the thread scrolls like a real chat (newest at the bottom).
+  const H = THREAD.map((_, i) => $('r' + i).querySelector('.msg').offsetHeight + ($('r' + i).querySelector('.date') ? 46 : 0) + 22);
+
+  // Scenes
+  const SC = [['chat', 0, 12.4], ['turn', 12.4, 15.6], ['lock', 15.6, 18.8], ['answer', 18.8, 23.4], ['out', 23.4, 27.2]];
+  window.DURATION = 27.2;
+  const TYPE_A = 8.9, TYPE_B = 10.6; // you start typing… then give up
+  window.TIMES = { TYPE_A, TYPE_B };
+
+  window.render = (t) => {
+    SC.forEach(([id, a, b], i) => {
+      const el = $(id);
+      el.style.visibility = t >= a && t < b + 0.25 ? 'visible' : 'hidden';
+      el.style.zIndex = String(i + 1);
+      if (i > 0) { const p = seg(t, a, a + 0.25); el.style.opacity = p; }
+    });
+    let sh = 0;
+
+    if (t < 12.7) {
+      // Messages land one by one; the thread scrolls up to keep the newest above the captions.
+      const bottom = 560; // thread-space y of the newest message's bottom, above the captions
+      let y = 0;
+      const ys = H.map((h) => { const v = y; y += h; return v; });
+      const landed = THREAD.filter((m) => t >= m[0]).length;
+      const total = landed ? ys[landed - 1] + H[landed - 1] : 0;
+      // Smooth scroll toward the latest message.
+      let scroll = 0;
+      THREAD.forEach((m, i) => { const p = easeOut(seg(t, m[0], m[0] + 0.35)); scroll += p * H[i]; });
+      const off = Math.max(0, scroll - bottom);
+      THREAD.forEach((m, i) => {
+        const row = $('r' + i);
+        row.style.top = `${ys[i] - off}px`;
+        pop(row.querySelector('.msg'), t, m[0]);
+        const d = row.querySelector('.date'); if (d) d.style.opacity = seg(t, m[0] - 0.1, m[0] + 0.1);
+        const top = ys[i] - off;
+        row.style.opacity = top < -60 ? 0 : top < 40 ? 0.5 : 1;
+      });
+      $('sub').textContent = t < 7.9 ? 'il y a 11 mois' : 'en ligne';
+      // You start typing an answer… and stop.
+      const ty = $('ty');
+      ty.style.top = `${total - off + 10}px`;
+      const typing = t >= TYPE_A && t < TYPE_B;
+      ty.style.opacity = typing ? 1 : 0;
+      [...ty.querySelectorAll('i')].forEach((d, k) => { d.style.transform = `translateY(${Math.sin(t * 9 - k) * 6}px)`; });
+      $('seen').style.top = `${total - off + 10}px`;
+      $('seen').style.opacity = seg(t, TYPE_B + 0.1, TYPE_B + 0.4);
+      // Captions: the hook, then the guilt question.
+      const hk = seg(t, 0.15, 0.45) * (1 - seg(t, 2.6, 2.9));
+      $('hook').style.opacity = hk; $('hook').style.transform = `scale(${1 + (1 - easeOut(seg(t, 0.15, 0.45))) * 0.12})`;
+      const g = seg(t, TYPE_B + 0.5, TYPE_B + 0.8);
+      $('guilt').style.opacity = g; $('guilt').style.transform = `scale(${1 + (1 - easeOut(g)) * 0.12})`;
+      sh += shake(t, 7.9, 0.4, 10);
+    }
+    if (t >= 12.4 && t < 15.9) { slam('t1', t, 12.6); slam('t2', t, 13.0); slam('t3', t, 13.9); sh += shake(t, 13.9, 0.3, 16); }
+    if (t >= 15.6 && t < 19.1) {
+      $('clock').textContent = t < 16.6 ? '18:02' : t < 17.5 ? '19:15' : '20:41';
+      [['l1', 15.8], ['l2', 16.6], ['l3', 17.5]].forEach(([id, a]) => {
+        const p = seg(t, a, a + 0.3); $(id).style.opacity = clamp(p * 3); $(id).style.transform = `translateY(${(1 - back(p)) * -240}px)`;
+      });
+    }
+    if (t >= 18.8 && t < 23.7) {
+      pop($('a0'), t, 19.0); pop($('a1'), t, 19.9); pop($('a2'), t, 20.9); pop($('a3'), t, 22.0);
+    }
+    if (t >= 23.4) { slam('o1', t, 23.6); slam('o2', t, 24.0); rise('o3', t, 24.8); rise('o4', t, 25.3); }
+
+    $('cam').style.transform = `translate(${sh}px, ${sh * 0.4}px) scale(${1 + 0.03 * seg(t, 0, 12.4)})`;
+  };
+  window.render(0);
+</script>
+</body>
+</html>
