@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>NOXCUSE · vidéo « Le groupe de la salle » (20 accès offerts)</title>
+<style>
+  /* Native look on purpose: a screen recording of a group chat, system font, no brand, no stamps. */
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0E0E10; color: #F2F2F4; font-family: Inter, sans-serif; }
+  .abs { position: absolute; }
+  #status { left: 0; right: 0; top: 0; height: 120px; display: flex; justify-content: space-between; align-items: center; padding: 30px 80px 0; box-sizing: border-box; font-weight: 600; font-size: 40px; }
+  #head { left: 0; right: 0; top: 120px; height: 190px; background: #17171A; border-bottom: 1px solid #26262B; display: flex; align-items: center; gap: 26px; padding: 0 40px; box-sizing: border-box; }
+  #head .back { font-size: 64px; color: #FF6A3D; font-weight: 400; }
+  #head .gav { width: 110px; height: 110px; border-radius: 55px; background: #2A2A30; display: flex; align-items: center; justify-content: center; font-size: 56px; }
+  #head .gname { font-weight: 700; font-size: 44px; }
+  #head .gsub { font-size: 32px; color: #8E8E96; margin-top: 4px; }
+  #feed { left: 0; right: 0; top: 310px; bottom: 0; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 310px, #000 380px); }
+  #col { position: absolute; left: 0; right: 0; top: 0; padding-top: 330px; }
+  .r { position: relative; padding: 0 40px; margin-top: 14px; }
+  .d { text-align: center; margin: 34px 0 10px; }
+  .d span { display: inline-block; background: #222226; color: #A0A0A8; font-size: 30px; font-weight: 600; border-radius: 22px; padding: 8px 22px; }
+  .b { display: inline-block; max-width: 720px; padding: 18px 28px 20px; border-radius: 34px; font-size: 46px; line-height: 1.22; background: #26262B; }
+  .b .n { display: block; font-size: 32px; font-weight: 700; margin-bottom: 4px; }
+  .me { text-align: right; }
+  .me .b { background: #FF6A3D; color: #121212; text-align: left; }
+  .sys { text-align: center; }
+  .sys span { display: inline-block; color: #D0D0D6; font-size: 38px; line-height: 1.3; background: #1B1B1F; border-radius: 22px; padding: 12px 26px; max-width: 820px; }
+  /* TikTok-style caption: white, bold, dark outline. */
+  #cap { left: 40px; right: 120px; top: 400px; text-align: center; z-index: 5; }
+  #cap span { display: inline; background: #fff; color: #111; font-weight: 700; font-size: 52px; line-height: 1.5; padding: 6px 16px; border-radius: 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="abs" id="status"><span>19:42</span><span>●●●● 5G 78%</span></div>
+  <div class="abs" id="head"><span class="back">‹</span><div class="gav" id="gav">💪</div><div><div class="gname" id="gname">Salle 3x/semaine 💪</div><div class="gsub">Karim, Lucas, Sam, Toi</div></div></div>
+  <div class="abs" id="feed"><div id="col"></div></div>
+  <div class="abs" id="cap"><span id="capt">le groupe de la salle de sport avec mes potes, 1 mois plus tard</span></div>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const C = { Karim: '#FF8A5C', Sam: '#F2C14E', Lucas: '#9FD3A7' };
+  // [time, kind, who, text]. kind: d = date, m = message, s = system line.
+  const MSGS = [
+    [0.3, 'd', '', '6 janvier'],
+    [0.6, 'm', 'Karim', 'Lundi 18h salle de sport. Personne ne lâche 💪'],
+    [1.4, 'm', 'Sam', 'GOOO'],
+    [1.9, 'm', 'Lucas', 'on est des machines'],
+    [2.6, 'm', 'me', '3 fois par semaine jusqu’à l’été 🔥'],
+    [3.6, 'd', '', '13 janvier'],
+    [3.9, 'm', 'Karim', 'ce soir ?'],
+    [4.8, 'm', 'Sam', 'j’ai encore des courbatures de lundi dernier'],
+    [5.9, 'm', 'Lucas', 'moi j’ai piscine. enfin pas vraiment'],
+    [7.0, 'd', '', '27 janvier'],
+    [7.3, 'm', 'Karim', 'les gars ?'],
+    [8.2, 'm', 'me', 'il pleut'],
+    [8.9, 'm', 'Karim', 'la salle est À L’INTÉRIEUR'],
+    [10.0, 'd', '', '10 février'],
+    [10.3, 'm', 'Sam', 'et si on prenait une app qui balance à tout le groupe quand quelqu’un skip la salle ?'],
+    [12.0, 'm', 'Lucas', 'non'],
+    [12.5, 'm', 'me', 'trop dangereux'],
+    [13.2, 'm', 'Karim', 'on serait OBLIGÉS d’y aller 😭'],
+    [14.5, 's', '', 'Lucas a renommé le groupe « Brunch du dimanche 🥞 »'],
+    [15.6, 'm', 'Lucas', 'enfin un groupe à mon niveau'],
+    [17.0, 'd', '', 'Aujourd’hui'],
+    [17.3, 'm', 'me', 'bon. ils offrent 20 accès d’1 mois à leur app'],
+    [18.6, 'm', 'me', 'faut juste commenter JE REPRENDS sous leur vidéo'],
+    [20.0, 'm', 'Karim', 'l’app qui balance ceux qui skip la salle ?'],
+    [21.0, 'm', 'me', 'oui'],
+    [21.6, 'm', 'Sam', 'je commente.'],
+    [22.2, 'm', 'Karim', 'moi aussi'],
+    [23.0, 'm', 'Lucas', '…bon ok moi aussi 😭'],
+    [24.2, 's', '', 'Sam a renommé le groupe « Salle 3x/semaine 💪 (pour de vrai) »'],
+  ];
+  window.MSGS = MSGS.map((m) => [m[0], m[1], m[2]]);
+  window.DURATION = 27.5;
+  const RENAME2 = 24.2, OFFER = 17.3;
+  const RENAME = 14.5;
+  $('col').innerHTML = MSGS.map(([, k, who, txt], i) => {
+    if (k === 'd') return `<div class="r d" id="m${i}"><span>${txt}</span></div>`;
+    if (k === 's') return `<div class="r sys" id="m${i}"><span>${txt}</span></div>`;
+    if (who === 'me') return `<div class="r me" id="m${i}"><div class="b">${txt}</div></div>`;
+    return `<div class="r" id="m${i}"><div class="b"><span class="n" style="color:${C[who]}">${who}</span>${txt}</div></div>`;
+  }).join('');
+  // Every row is laid out once; the feed scrolls so the newest row sits at the bottom, like a real chat.
+  const rows = MSGS.map((_, i) => $('m' + i));
+  const tops = rows.map((r) => r.offsetTop), hs = rows.map((r) => r.offsetHeight);
+  const VIEW = 1920 - 310 - 380; // keep the newest message above TikTok's caption zone
+
+  window.render = (t) => {
+    let target = 0;
+    MSGS.forEach(([a], i) => {
+      const p = easeOut(seg(t, a, a + 0.22));
+      const bottom = tops[i] + hs[i] + 20;
+      target = Math.max(target, (bottom - VIEW) * (t >= a ? p : 0) + (t >= a ? 0 : 0));
+      const r = rows[i];
+      r.style.opacity = t >= a ? clamp(seg(t, a, a + 0.12) * 1) : 0;
+      r.style.transform = `translateY(${(1 - p) * 24}px)`;
+    });
+    // Smooth scroll: interpolate between the previous and the latest bottoms.
+    let off = 0;
+    MSGS.forEach(([a], i) => {
+      if (t < a) return;
+      const p = easeOut(seg(t, a, a + 0.25));
+      const prev = i > 0 ? Math.max(0, tops[i - 1] + hs[i - 1] + 20 - VIEW) : 0;
+      const cur = Math.max(0, tops[i] + hs[i] + 20 - VIEW);
+      off = prev + (cur - prev) * p;
+    });
+    $('col').style.transform = `translateY(${-off}px)`;
+    const renamed = t >= RENAME && t < RENAME2;
+    $('gname').textContent = t >= RENAME2 ? 'Salle 3x/semaine 💪 (pour de vrai)' : renamed ? 'Brunch du dimanche 🥞' : 'Salle 3x/semaine 💪';
+    $('gav').textContent = renamed ? '🥞' : '💪';
+    // From the offer on, the caption becomes the call to comment.
+    $('capt').innerHTML = t >= RENAME2 + 0.6 ? 'commente JE REPRENDS 👇<br>on choisit 20 personnes' : t >= OFFER ? '20 accès offerts à NOXCUSE<br>commente JE REPRENDS 👇' : 'le groupe de la salle de sport avec mes potes, 1 mois plus tard';
+    // The caption stays for the whole video, like a native TikTok text.
+    $('cap').style.opacity = 1;
+  };
+  window.render(0);
+</script>
+</body>
+</html>

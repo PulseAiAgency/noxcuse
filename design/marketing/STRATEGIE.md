@@ -283,3 +283,8 @@ Fausse capture d'écran d'une conversation de groupe « Salle 3x/semaine 💪 »
 Légende TikTok : « Tag ton groupe qui a tenu 1 semaine 😭 (l'app qui balance ceux qui skip existe vraiment : NOXCUSE, lien en bio) » Hashtags : #salledesport #muscu #gymtok #potes
 Commentaire à épingler : « Pour ceux qui demandent : l'app s'appelle NOXCUSE 😅 Elle voit quand t'es à la salle et prévient ton groupe si tu skip. »
 Sources : `video-groupe/index.html`, sons `python3 mix_groupe.py ../audio` (depuis `scripts/`).
+
+## Vidéo 22 — « Le groupe de la salle » version 20 codes (`noxcuse-groupe-code.mp4`, 27,5 s)
+Même conversation que la vidéo 21, avec une suite « Aujourd'hui » : « bon. ils offrent 20 accès d'1 mois à leur app », « faut juste commenter JE REPRENDS sous leur vidéo », « l'app qui balance ceux qui skip la salle ? » « oui » « je commente. » « moi aussi » « …bon ok moi aussi 😭 », puis le groupe redevient « Salle 3x/semaine 💪 (pour de vrai) ». Texte en haut : « 20 accès offerts à NOXCUSE / commente JE REPRENDS 👇 », puis « on choisit 20 personnes ». Le geste demandé (commenter) est joué par le groupe lui-même : on commente comme les potes de la vidéo, et on tague les siens.
+Légende TikTok : « 20 accès d'1 mois offerts. Commente JE REPRENDS et tag ton groupe 👇 » Hashtags : #salledesport #muscu #gymtok #potes
+Sources : `video-groupe-code/index.html`, sons `python3 mix_groupe.py ../audio --code` (depuis `scripts/`).
