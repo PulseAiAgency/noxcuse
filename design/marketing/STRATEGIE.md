@@ -274,3 +274,12 @@ Sources : `video-janvier/index.html`, sons `python3 mix_janvier.py ../audio` (de
 Pourquoi : commenter n'est plus « réclamer un cadeau » mais **signer un engagement public**, ce qui donne envie d'écrire sa propre version (« JE REPRENDS demain », « avec mon frère »…) : commentaires plus longs et plus variés, meilleurs pour l'algorithme. Répondre à un maximum de commentaires dans la première heure.
 Légende TikTok : « 20 accès offerts. Signe en commentaire 👇 » Hashtags : #salledesport #motivation #muscu #gymtok
 Sources : `video-contrat/index.html`, sons `python3 mix_contrat.py ../audio` (depuis `scripts/`).
+
+## Changement de cap (03/12/2026) : des vidéos « natives », plus des pubs
+Constat : les vidéos en texte animé (tampons, logo, « commente ») ont environ 0,5 % de j'aime et aucun commentaire, quel que soit le texte : elles sont reconnues comme des pubs en une demi-seconde. Un concours (codes offerts) ne marche qu'avec un public qui aime déjà le compte. Nouvelle règle : la vidéo doit ressembler à un contenu qu'on partage entre potes (capture de conversation, note, mème), faire dire « c'est trop nous », et ne parler de l'app qu'en clin d'œil ou dans la légende. Ajouter un son tendance dans TikTok au moment de publier. Les codes offerts reviennent en commentaire épinglé sous une vidéo qui marche.
+
+## Vidéo 21 — « Le groupe de la salle, 1 mois plus tard » (`noxcuse-groupe-salle.mp4`, 18 s)
+Fausse capture d'écran d'une conversation de groupe « Salle 3x/semaine 💪 » (Karim, Lucas, Sam, toi) : motivation du 6 janvier → courbatures et « piscine » → « il pleut » / « la salle est À L'INTÉRIEUR » → « et si on prenait une app qui balance à tout le groupe quand quelqu'un skip la salle ? » « non » « trop dangereux » « on serait OBLIGÉS d'y aller 😭 » → le groupe est renommé « Brunch du dimanche 🥞 ». Aucun logo : l'app est le clin d'œil (« l'app existe »).
+Légende TikTok : « Tag ton groupe qui a tenu 1 semaine 😭 (l'app qui balance ceux qui skip existe vraiment : NOXCUSE, lien en bio) » Hashtags : #salledesport #muscu #gymtok #potes
+Commentaire à épingler : « Pour ceux qui demandent : l'app s'appelle NOXCUSE 😅 Elle voit quand t'es à la salle et prévient ton groupe si tu skip. »
+Sources : `video-groupe/index.html`, sons `python3 mix_groupe.py ../audio` (depuis `scripts/`).
