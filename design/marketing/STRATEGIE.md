@@ -268,3 +268,9 @@ Une conversation avec soi-même : la personne du 1er janvier (« Salle de sport 
 Pourquoi : la culpabilité vise la promesse non tenue (jamais le corps), et le moment (fin d'année, résolutions) la rend personnelle. Se repartage facilement (« c'est moi »). À reposter fin décembre et le 2 janvier.
 Légende TikTok : « Le toi du 1er janvier attend toujours ta réponse. 20 accès offerts : commente JE REPRENDS 👇 » Hashtags : #salledesport #motivation #muscu #resolution2027
 Sources : `video-janvier/index.html`, sons `python3 mix_janvier.py ../audio` (depuis `scripts/`).
+
+## Vidéo 20 — « Le contrat » (`noxcuse-contrat.mp4`, 25 s) — l'opération 20 codes, version « engagement »
+« On offre 20 accès à notre app pour tenir la salle de sport. Une seule condition. » → un contrat sur le papier des cartes SKIP se tape ligne par ligne (« Moi, ____, je reprends la salle de sport. 3 séances par semaine. Pas d'excuse. Pas de « lundi ». Si je skip, ma team le saura. »), la signature est tamponnée « en commentaire », le Canap' ricane. Des commentaires « JE REPRENDS… » arrivent, puis ce que gagnent les 20 choisis (1 mois offert : l'app voit quand t'es à la salle, la team voit chaque séance et chaque skip, le Canap' chambre). Fin : « Signe en commentaire : JE REPRENDS. On choisit les 20 parmi les signatures. »
+Pourquoi : commenter n'est plus « réclamer un cadeau » mais **signer un engagement public**, ce qui donne envie d'écrire sa propre version (« JE REPRENDS demain », « avec mon frère »…) : commentaires plus longs et plus variés, meilleurs pour l'algorithme. Répondre à un maximum de commentaires dans la première heure.
+Légende TikTok : « 20 accès offerts. Signe en commentaire 👇 » Hashtags : #salledesport #motivation #muscu #gymtok
+Sources : `video-contrat/index.html`, sons `python3 mix_contrat.py ../audio` (depuis `scripts/`).

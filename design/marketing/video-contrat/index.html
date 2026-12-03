@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>NOXCUSE · vidéo « Le contrat » (20 accès offerts)</title>
+<style>
+  @font-face { font-family: Black; src: url(Archivo-Black.ttf); }
+  @font-face { font-family: Wide; src: url(Archivo-ExpandedExtraBold.ttf); }
+  @font-face { font-family: Semi; src: url(Archivo-SemiBold.ttf); }
+  html, body { margin: 0; background: #000; }
+  /* Safe area: below TikTok's top bar (380 px), above the caption (bottom 350 px), left of its buttons (150 px). */
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0B0B0C; color: #F5F5F0; font-family: Semi, sans-serif; }
+  #cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+  .abs { position: absolute; }
+  .o { color: #FF6A3D; }
+  .scene { position: absolute; inset: 0; visibility: hidden; overflow: hidden; background: #0B0B0C; }
+  .huge { left: 70px; right: 150px; font-family: Black; line-height: .95; letter-spacing: -3px; transform-origin: left center; }
+  .line { left: 80px; right: 150px; font-family: Semi; font-size: 48px; line-height: 1.22; }
+  /* The contract: same paper as the SKIP poster */
+  #contract { background: #ECECE8; color: #0E0E0F; }
+  .cl { left: 80px; right: 150px; font-family: Semi; font-size: 50px; line-height: 1.2; white-space: nowrap; }
+  .blank { display: inline-block; width: 380px; border-bottom: 5px solid #0E0E0F; transform: translateY(-8px); }
+  #sigbox { left: 80px; width: 560px; top: 1290px; height: 170px; border: 4px dashed #0E0E0F; border-radius: 22px; }
+  #stampSig { left: 110px; top: 1330px; transform-origin: center; }
+  #stampSig span { display: inline-block; background: #FF6A3D; color: #0E0E0F; font-family: Black; font-size: 58px; letter-spacing: -1px; border-radius: 16px; padding: 10px 26px; white-space: nowrap; }
+  .comment { left: 70px; right: 150px; background: #F5F5F0; color: #0E0E0F; border-radius: 34px; padding: 22px 30px; display: flex; gap: 22px; align-items: center; box-sizing: border-box; transform-origin: left center; }
+  .comment .av { width: 80px; height: 80px; border-radius: 40px; flex: none; display: flex; align-items: center; justify-content: center; font-family: Black; font-size: 38px; color: #0E0E0F; }
+  .comment .who { font-family: Semi; font-size: 28px; color: #6B6C71; }
+  .comment .txt { font-family: Black; font-size: 42px; letter-spacing: -1px; line-height: 1.1; }
+  .item { left: 80px; right: 150px; font-family: Semi; font-size: 46px; line-height: 1.2; padding-left: 50px; }
+  .item:before { content: ''; position: absolute; left: 0; top: 26px; width: 28px; height: 8px; border-radius: 4px; background: #FF6A3D; }
+  .cta { display: inline-block; background: #FF6A3D; color: #0E0E0F; font-family: Black; font-size: 108px; letter-spacing: -2px; border-radius: 24px; padding: 10px 30px; white-space: nowrap; }
+  #flash { inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <!-- 1. Hook -->
+  <div class="scene" id="hook">
+    <div class="abs huge" id="h1" style="top:520px;font-size:96px">On offre</div>
+    <div class="abs huge" id="h2" style="top:620px;font-size:165px;color:#FF6A3D;white-space:nowrap">20 accès</div>
+    <div class="abs line" id="h3" style="top:820px;font-size:50px">à notre app pour tenir la salle de sport.</div>
+    <div class="abs huge" id="h4" style="top:1060px;font-size:82px">Une seule condition.</div>
+  </div>
+  <!-- 2. The contract -->
+  <div class="scene" id="contract">
+    <div class="abs huge" id="k0" style="top:420px;font-size:150px;letter-spacing:-6px">CONTRAT</div>
+    <div class="abs line" id="k0b" style="top:570px;font-size:36px;color:#555">Entre toi et ta salle de sport.</div>
+    <div class="abs cl" id="k1" style="top:680px" data-t="Moi, |, "></div>
+    <div class="abs cl" id="k2" style="top:770px" data-t="je reprends la salle de sport."></div>
+    <div class="abs cl" id="k3" style="top:860px" data-t="3 séances par semaine."></div>
+    <div class="abs cl" id="k4" style="top:950px" data-t="Pas d’excuse. Pas de « lundi »."></div>
+    <div class="abs cl" id="k5" style="top:1040px;font-family:Black" data-t="Si je skip, ma team le saura."></div>
+    <div class="abs line" id="k6" style="top:1220px;font-size:36px;color:#555">Signature :</div>
+    <div class="abs" id="sigbox"></div>
+    <div class="abs" id="stampSig"><span>en commentaire</span></div>
+    <img class="abs" id="canap" src="canap-smug.svg" style="left:700px;top:1290px;width:210px">
+  </div>
+  <!-- 3. The signatures -->
+  <div class="scene" id="sigs">
+    <div class="abs huge" id="s0" style="top:410px;font-size:72px">Ils ont signé :</div>
+    <div class="abs comment" id="c0" style="top:540px"><div class="av" style="background:#FF6A3D">J</div><div><div class="who">jules_92 · à l’instant</div><div class="txt">JE REPRENDS 💪</div></div></div>
+    <div class="abs comment" id="c1" style="top:740px"><div class="av" style="background:#B9BBC0">S</div><div><div class="who">sarah.lft · à l’instant</div><div class="txt">JE REPRENDS. Pour de vrai cette fois.</div></div></div>
+    <div class="abs comment" id="c2" style="top:960px"><div class="av" style="background:#D9DADD">M</div><div><div class="who">mehdi_tt · à l’instant</div><div class="txt">JE REPRENDS. Mon abonnement me remercie.</div></div></div>
+    <div class="abs comment" id="c3" style="top:1180px"><div class="av" style="background:#9A9CA1">I</div><div><div class="who">ines.r · à l’instant</div><div class="txt">JE REPRENDS lundi… non. DEMAIN.</div></div></div>
+    <div class="abs comment" id="c4" style="top:1400px"><div class="av" style="background:#FF6A3D">T</div><div><div class="who">tom_bzh · à l’instant</div><div class="txt">JE REPRENDS avec mon frère 👊</div></div></div>
+  </div>
+  <!-- 4. What the 20 get -->
+  <div class="scene" id="get">
+    <div class="abs huge" id="g0" style="top:470px;font-size:80px">Les 20 choisis :</div>
+    <div class="abs huge" id="g1" style="top:580px;font-size:72px;letter-spacing:-2px;white-space:nowrap">1 mois de NOXCUSE <span class="o">offert</span>.</div>
+    <div class="abs item" id="g2" style="top:780px">L’app voit quand t’es à la salle de sport.</div>
+    <div class="abs item" id="g3" style="top:920px">Ta team voit chaque séance. Et chaque skip.</div>
+    <div class="abs item" id="g4" style="top:1060px">Si tu lâches, le Canap’ te chambre devant tout le monde.</div>
+  </div>
+  <!-- 5. CTA -->
+  <div class="scene" id="cta">
+    <div class="abs huge" id="t0" style="top:500px;font-size:92px">Signe en<br>commentaire :</div>
+    <div class="abs" id="t1" style="left:60px;top:740px;transform-origin:left center"><span class="cta">JE REPRENDS</span></div>
+    <div class="abs line" id="t2" style="top:940px;font-size:42px;color:#A3A4A9">On choisit les 20 parmi les signatures 👇</div>
+    <div class="abs" id="t3" style="left:80px;top:1180px;font-family:Black;font-size:70px;letter-spacing:-2px">NOXCUSE<span class="o">.</span></div>
+    <div class="abs line" id="t4" style="top:1270px;font-size:40px;color:#A3A4A9">Seul, on lâche. Avec ses potes, on y va.</div>
+  </div>
+  <div class="abs" id="flash"></div>
+</div></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const back = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const stampP = (t, a) => { const p = seg(t, a, a + 0.22); return { o: clamp(p * 3), s: 1 + (1 - easeOut(p)) * 0.6 }; };
+  const shake = (t, a, d = 0.3, amp = 12) => { const p = seg(t, a, a + d); return p > 0 && p < 1 ? Math.sin(p * 44) * amp * (1 - p) : 0; };
+  const slam = (id, t, a) => { const s = stampP(t, a); $(id).style.opacity = s.o; $(id).style.transform = `scale(${s.s})`; };
+  const rise = (id, t, a) => { const p = seg(t, a, a + 0.35); $(id).style.opacity = p; $(id).style.transform = `translateY(${(1 - easeOut(p)) * 30}px)`; };
+  const popIn = (id, t, a) => { const p = seg(t, a, a + 0.3); $(id).style.opacity = clamp(p * 3); $(id).style.transform = `scale(${Math.max(0.01, back(p))})`; };
+
+  // Contract lines typed letter by letter; "|" marks the blank where your name goes.
+  const TYPE = [['k1', 4.2, 0.5], ['k2', 5.0, 0.8], ['k3', 6.1, 0.6], ['k4', 7.0, 0.8], ['k5', 8.1, 0.8]];
+  window.TYPE = TYPE.map(([, a, d]) => [a, d]);
+  const typeLine = (id, t, a, d) => {
+    const el = $(id), txt = el.dataset.t, n = Math.floor(txt.length * seg(t, a, a + d));
+    const shown = txt.slice(0, n);
+    el.innerHTML = shown.replace('|', '<span class="blank"></span>');
+  };
+
+  const SC = [['hook', 0, 3.4], ['contract', 3.4, 11.6], ['sigs', 11.6, 15.6], ['get', 15.6, 19.8], ['cta', 19.8, 25.0]];
+  window.DURATION = 25.0;
+  window.SIGN = 9.9;
+  window.COMMENTS = [11.9, 12.5, 13.1, 13.7, 14.3];
+
+  window.render = (t) => {
+    SC.forEach(([id, a, b], i) => {
+      const el = $(id);
+      el.style.visibility = t >= a && t < b + 0.2 ? 'visible' : 'hidden';
+      el.style.zIndex = String(i + 1);
+      if (i > 0) el.style.opacity = seg(t, a, a + 0.2);
+    });
+    let sh = 0, flash = 0;
+
+    if (t < 3.6) {
+      slam('h1', t, 0.1); slam('h2', t, 0.45); sh += shake(t, 0.45, 0.3, 16);
+      rise('h3', t, 1.0); slam('h4', t, 2.0); sh += shake(t, 2.0, 0.3, 12);
+    }
+    if (t >= 3.4 && t < 11.8) {
+      slam('k0', t, 3.5); rise('k0b', t, 3.8);
+      TYPE.forEach(([id, a, d]) => typeLine(id, t, a, d));
+      rise('k6', t, 9.1);
+      const b = seg(t, 9.2, 9.5); $('sigbox').style.opacity = b;
+      // The signature: stamped, slightly tilted.
+      const s = stampP(t, window.SIGN);
+      $('stampSig').style.opacity = s.o;
+      $('stampSig').style.transform = `rotate(-4deg) scale(${1 + (s.s - 1) * 1.6})`;
+      sh += shake(t, window.SIGN, 0.35, 18);
+      if (t >= window.SIGN && t < window.SIGN + 0.05) flash = 0.2;
+      const c = seg(t, 8.4, 8.8), bob = t > 8.8 ? Math.abs(Math.sin((t - 8.8) * 8)) * 10 : 0;
+      $('canap').style.opacity = c; $('canap').style.transform = `translateY(${(1 - easeOut(c)) * 260 - bob}px)`;
+    }
+    if (t >= 11.6 && t < 15.8) {
+      slam('s0', t, 11.65);
+      window.COMMENTS.forEach((a, i) => { popIn('c' + i, t, a); });
+    }
+    if (t >= 15.6 && t < 20.0) {
+      slam('g0', t, 15.75); slam('g1', t, 16.2); sh += shake(t, 16.2, 0.3, 12);
+      rise('g2', t, 17.0); rise('g3', t, 17.7); rise('g4', t, 18.4);
+    }
+    if (t >= 19.8) {
+      slam('t0', t, 20.0);
+      const s = stampP(t, 20.45);
+      const pulse = t > 20.8 ? 1 + Math.sin((t - 20.8) * 6) * 0.03 : 1;
+      $('t1').style.opacity = s.o; $('t1').style.transform = `scale(${s.s * pulse})`;
+      sh += shake(t, 20.45, 0.35, 18);
+      rise('t2', t, 21.2); rise('t3', t, 22.0); rise('t4', t, 22.4);
+    }
+    $('cam').style.transform = `translate(${sh}px, ${sh * 0.4}px)`;
+    $('flash').style.opacity = flash;
+  };
+  window.render(0);
+</script>
+</body>
+</html>
