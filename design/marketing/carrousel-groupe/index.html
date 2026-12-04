@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>NOXCUSE · carrousel « Le groupe de la salle » (20 accès offerts)</title>
+<style>
+  /* Native look: screenshots of a group chat, system font. Slide = #f=tiktok|insta&n=1..7.
+     TikTok 1080x1920: text clear of the bottom 380 px and the right 150 px. Instagram 1080x1350. */
+  html, body { margin: 0; background: #000; }
+  #s { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0E0E10; color: #F2F2F4; font-family: Inter, sans-serif; }
+  #s.insta { height: 1350px; }
+  .abs { position: absolute; }
+  #status { left: 0; right: 0; top: 0; height: 110px; display: flex; justify-content: space-between; align-items: center; padding: 26px 80px 0; box-sizing: border-box; font-weight: 600; font-size: 40px; }
+  #head { left: 0; right: 0; top: 110px; height: 180px; background: #17171A; border-bottom: 1px solid #26262B; display: flex; align-items: center; gap: 26px; padding: 0 40px; box-sizing: border-box; }
+  #head .back { font-size: 64px; color: #FF6A3D; }
+  #head .gav { width: 104px; height: 104px; border-radius: 52px; background: #2A2A30; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+  #head .gname { font-weight: 700; font-size: 44px; }
+  #head .gsub { font-size: 32px; color: #8E8E96; margin-top: 4px; }
+  #feed { left: 0; right: 0; bottom: 380px; padding: 0 40px; }
+  .insta #feed { bottom: 40px; }
+  .r { margin-top: 14px; }
+  .d { text-align: center; margin: 30px 0 8px; }
+  .d span { display: inline-block; background: #222226; color: #A0A0A8; font-size: 30px; font-weight: 600; border-radius: 22px; padding: 8px 22px; }
+  .b { display: inline-block; max-width: 760px; padding: 18px 28px 20px; border-radius: 34px; font-size: 52px; line-height: 1.22; background: #26262B; }
+  .b .n { display: block; font-size: 34px; font-weight: 700; margin-bottom: 4px; }
+  .me { text-align: right; }
+  .me .b { background: #FF6A3D; color: #121212; text-align: left; }
+  .sys { text-align: center; }
+  .sys span { display: inline-block; color: #D0D0D6; font-size: 38px; line-height: 1.3; background: #1B1B1F; border-radius: 22px; padding: 12px 26px; max-width: 860px; }
+  #cap { left: 40px; right: 40px; top: 305px; text-align: center; }
+  .insta #cap span { font-size: 46px; }
+  .tiktok #cap { right: 150px; left: 40px; top: 400px; }
+  .tiktok #cap span { font-size: 50px; }
+  #cap span { display: inline; background: #fff; color: #111; font-weight: 700; font-size: 54px; line-height: 1.5; padding: 6px 16px; border-radius: 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  /* Last slide: a note, like the Notes app */
+  #note { inset: 0; background: #1C1C1E; display: none; padding: 140px 80px 0; box-sizing: border-box; }
+  #s.notes #note { display: block; }
+  #s.notes #status, #s.notes #head, #s.notes #feed, #s.notes #cap { display: none; }
+  #note .top { color: #FF6A3D; font-size: 40px; font-weight: 600; margin-bottom: 50px; }
+  #note h1 { font-size: 76px; line-height: 1.1; margin: 0 0 40px; font-weight: 800; }
+  #note p { font-size: 48px; line-height: 1.32; margin: 0 0 30px; color: #E6E6EA; }
+  #note .k { color: #FF6A3D; font-weight: 800; }
+  #note .small { font-size: 38px; color: #9A9AA2; margin-top: 50px; }
+  .tiktok #note { padding-right: 150px; padding-top: 360px; }
+</style>
+</head>
+<body>
+<div id="s">
+  <div class="abs" id="status"><span>19:42</span><span>●●●● 5G 78%</span></div>
+  <div class="abs" id="head"><span class="back">‹</span><div class="gav" id="gav">💪</div><div><div class="gname" id="gname"></div><div class="gsub">Karim, Lucas, Sam, Toi</div></div></div>
+  <div class="abs" id="feed"></div>
+  <div class="abs" id="cap"></div>
+  <div class="abs" id="note">
+    <div class="top">‹ Notes</div>
+    <h1>20 accès offerts à NOXCUSE 🎁</h1>
+    <p>1. Commente <span class="k">JE REPRENDS</span></p>
+    <p>2. Tag ton groupe de la salle (celui qui est devenu « brunch »)</p>
+    <p>3. On choisit 20 personnes et on te répond avec ton code : 1 mois offert</p>
+    <p class="small">NOXCUSE : l’app qui voit quand t’es à la salle de sport et prévient ton groupe quand tu skip.</p>
+  </div>
+</div>
+<script>
+  const P = new URLSearchParams(location.hash.slice(1));
+  const F = P.get('f') || 'tiktok', N = Number(P.get('n') || 1);
+  const C = { Karim: '#FF8A5C', Sam: '#F2C14E', Lucas: '#9FD3A7' };
+  const SLIDES = {
+    1: { g: 'Salle 3x/semaine 💪', cap: 'le groupe de la salle de sport avec mes potes, 1 mois plus tard 👉', m: [
+      ['d', '6 janvier'], ['Karim', 'Lundi 18h salle de sport. Personne ne lâche 💪'], ['Sam', 'GOOO'], ['Lucas', 'on est des machines'], ['me', '3 fois par semaine jusqu’à l’été 🔥']] },
+    2: { g: 'Salle 3x/semaine 💪', m: [
+      ['d', '13 janvier'], ['Karim', 'ce soir ?'], ['Sam', 'j’ai encore des courbatures de lundi dernier'], ['Lucas', 'moi j’ai piscine. enfin pas vraiment']] },
+    3: { g: 'Salle 3x/semaine 💪', m: [
+      ['d', '27 janvier'], ['Karim', 'les gars ?'], ['me', 'il pleut'], ['Karim', 'la salle est À L’INTÉRIEUR']] },
+    4: { g: 'Salle 3x/semaine 💪', m: [
+      ['d', '10 février'], ['Sam', 'et si on prenait une app qui balance à tout le groupe quand quelqu’un skip la salle ?'], ['Lucas', 'non'], ['me', 'trop dangereux'], ['Karim', 'on serait OBLIGÉS d’y aller 😭']] },
+    5: { g: 'Brunch du dimanche 🥞', av: '🥞', m: [
+      ['s', 'Lucas a renommé le groupe « Brunch du dimanche 🥞 »'], ['Lucas', 'enfin un groupe à mon niveau'], ['Sam', 'je ramène les croissants']] },
+    6: { g: 'Salle 3x/semaine 💪 (pour de vrai)', m: [
+      ['d', 'Aujourd’hui'], ['me', 'ils offrent 20 accès d’1 mois à l’app qui balance ceux qui skip. faut juste commenter JE REPRENDS'], ['Sam', 'je commente.'], ['Karim', 'moi aussi'], ['Lucas', '…bon ok moi aussi 😭'], ['s', 'Sam a renommé le groupe « Salle 3x/semaine 💪 (pour de vrai) »']] },
+  };
+  const s = document.getElementById('s');
+  s.className = F + (N === 7 ? ' notes' : '');
+  const sl = SLIDES[N];
+  if (sl) {
+    document.getElementById('gname').textContent = sl.g;
+    document.getElementById('gav').textContent = sl.av || '💪';
+    document.getElementById('cap').innerHTML = sl.cap ? `<span>${sl.cap}</span>` : '';
+    document.getElementById('feed').innerHTML = sl.m.map(([who, txt]) => {
+      if (who === 'd') return `<div class="r d"><span>${txt}</span></div>`;
+      if (who === 's') return `<div class="r sys"><span>${txt}</span></div>`;
+      if (who === 'me') return `<div class="r me"><div class="b">${txt}</div></div>`;
+      return `<div class="r"><div class="b"><span class="n" style="color:${C[who]}">${who}</span>${txt}</div></div>`;
+    }).join('');
+  }
+</script>
+</body>
+</html>
