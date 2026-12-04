@@ -297,3 +297,9 @@ Rendu : `node shots.cjs carrousel-groupe carrousel-groupe/out` (Playwright, une 
 Changement complet de style (fond orange, carte papier, grille de bingo) : 24 excuses + case offerte « LUNDI JE REPRENDS ». Image 2 : « T'AS EU COMBIEN ? » (0-3 Machine, 4-9 Ça tangue, 10-17 Membre VIP du canap', 18+ T'ES le canap') + l'offre : « Plus de 10 ? On offre 20 accès d'1 mois à NOXCUSE. Commente ton score + JE REPRENDS, tag ton pote qui fait pareil. »
 Pourquoi : le bingo fait commenter par nature (chacun donne son score, tague le pote « qui les a toutes »), se sauvegarde et se partage. L'offre arrive après, sur l'image 2.
 Rendu : `node bingo/render.cjs bingo bingo/out`. Zips : `bingo/noxcuse-bingo-{tiktok,insta}.zip`.
+
+## Vidéo 23 — « Team matin ou team soir ? » (`noxcuse-matin-ou-soir.mp4`, 10 s en boucle) — bataille de commentaires
+Écran coupé en deux (MATIN orange / SOIR noir, VS), vanne pour chaque camp (« J'ai fini ma séance avant que tu te lèves. » / « J'irai après le taf. (spoiler : non) »), « Écris MATIN ou SOIR en commentaire 👇 », « La team avec le plus de com gagne 20 accès d'1 mois à NOXCUSE 🎁 », barres au coude-à-coude.
+Le « hack » : un commentaire d'un seul mot (zéro effort), deux camps qui se battent (chaque commentaire en appelle un autre : on tague ses potes pour faire gagner sa team), un lot pour la team gagnante, et 10 s qui bouclent (vidéo revue plusieurs fois = poussée par TikTok). Répondre aux commentaires avec des vidéos (« score à mi-temps : MATIN 31, SOIR 28 ») relance la bataille.
+Tirage : compter les MATIN / SOIR après 72 h, puis choisir 20 personnes de la team gagnante (code + réponse). Annoncer le résultat dans une vidéo de réponse.
+Sources : `video-matin-soir/index.html`, sons `python3 mix_matin_soir.py ../audio` (depuis `scripts/`).

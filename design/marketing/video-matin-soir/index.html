@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>NOXCUSE · vidéo « Team matin ou team soir ? » (bataille de commentaires)</title>
+<style>
+  /* A 10 s loop. Safe area: below TikTok's top bar (380 px), above the caption (bottom 380 px), left of its buttons (150 px). */
+  @font-face { font-family: Black; src: url(Archivo-Black.ttf); }
+  @font-face { font-family: Wide; src: url(Archivo-ExpandedExtraBold.ttf); }
+  @font-face { font-family: Semi; src: url(Archivo-SemiBold.ttf); }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Semi, sans-serif; }
+  #cam { position: absolute; inset: 0; }
+  .abs { position: absolute; }
+  #top { left: 0; right: 0; top: 0; height: 960px; background: #FF6A3D; color: #0E0E0F; }
+  #bot { left: 0; right: 0; top: 960px; height: 960px; background: #0E0E0F; color: #F5F5F0; }
+  .team { left: 70px; font-family: Black; font-size: 190px; line-height: .9; letter-spacing: -8px; white-space: nowrap; transform-origin: left center; }
+  .roast { left: 80px; right: 330px; font-family: Semi; font-size: 50px; line-height: 1.2; }
+  .bar { left: 80px; width: 640px; height: 34px; border-radius: 17px; }
+  .bar i { display: block; height: 100%; border-radius: 17px; }
+  #vs { left: 760px; top: 870px; width: 180px; height: 180px; border-radius: 90px; background: #F5F5F0; color: #0E0E0F; display: flex; align-items: center; justify-content: center; font-family: Wide; font-size: 70px; letter-spacing: -2px; z-index: 5; box-shadow: 0 0 0 10px #0E0E0F; }
+  .band { left: 60px; right: 150px; z-index: 6; }
+  .band span { color: #0E0E0F; display: inline-block; font-family: Black; font-size: 64px; line-height: 1.1; letter-spacing: -1px; border-radius: 18px; padding: 12px 24px; margin-bottom: 8px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <div class="abs" id="top">
+    <div class="abs band" id="hook" style="top:400px"><span style="background:#0E0E0F;color:#F5F5F0">Salle de sport :</span><br><span style="background:#F5F5F0">t’es team quoi ?</span></div>
+    <div class="abs band" id="ask" style="top:400px"><span style="background:#0E0E0F;color:#F5F5F0">Écris MATIN ou SOIR</span><br><span style="background:#F5F5F0">en commentaire 👇</span></div>
+    <div class="abs team" id="tm" style="top:640px">MATIN</div>
+    <div class="abs roast" id="r1" style="top:830px">« J’ai fini ma séance avant que tu te lèves. »</div>
+    <div class="abs bar" id="b1" style="top:850px;background:rgba(14,14,15,.18)"><i style="background:#0E0E0F"></i></div>
+  </div>
+  <div class="abs" id="bot">
+    <div class="abs team" id="ts" style="top:150px">SOIR</div>
+    <div class="abs roast" id="r2" style="top:340px">« J’irai après le taf. »<br><span style="color:#FF6A3D">(spoiler : non)</span></div>
+    <div class="abs bar" id="b2" style="top:360px;background:rgba(245,245,240,.15)"><i style="background:#FF6A3D"></i></div>
+    <div class="abs band" id="prize" style="top:420px;right:150px"><span style="background:#FF6A3D;color:#0E0E0F;font-size:56px">La team avec le plus de com</span><br><span style="background:#F5F5F0;font-size:56px">gagne 20 accès d’1 mois</span><br><span style="background:#F5F5F0;font-size:56px">à NOXCUSE 🎁</span></div>
+  </div>
+  <div class="abs" id="vs">VS</div>
+</div></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const stamp = (t, a) => { const p = seg(t, a, a + 0.2); return { o: clamp(p * 3), s: 1 + (1 - easeOut(p)) * 0.5 }; };
+  const shake = (t, a, d = 0.3, amp = 14) => { const p = seg(t, a, a + d); return p > 0 && p < 1 ? Math.sin(p * 44) * amp * (1 - p) : 0; };
+  const show = (id, t, a, b, from = 'left center') => {
+    const s = stamp(t, a), on = t >= a && (b === undefined || t < b);
+    $(id).style.opacity = on ? s.o * (b === undefined ? 1 : 1 - seg(t, b - 0.15, b)) : 0;
+    $(id).style.transform = `scale(${s.s})`; $(id).style.transformOrigin = from;
+  };
+  window.DURATION = 10.0;
+  // Beats (kept in sync with scripts/mix_matin_soir.py).
+  window.BEATS = { R1: 1.5, R2: 2.6, ASK: 4.0, PRIZE: 5.4, BARS: 7.4 };
+  const B = window.BEATS;
+
+  window.render = (t) => {
+    let sh = 0;
+    // The two teams are there from the very first frame (no blank intro).
+    $('tm').style.transform = `scale(${1 + Math.sin(t * 3) * 0.01})`;
+    $('ts').style.transform = `scale(${1 + Math.sin(t * 3 + 1.5) * 0.01})`;
+    $('vs').style.transform = `scale(${1 + Math.abs(Math.sin(t * 4)) * 0.06}) rotate(${Math.sin(t * 2) * 6}deg)`;
+    show('hook', t, 0.0, B.ASK); if (t < 0.05) { $('hook').style.opacity = 1; $('hook').style.transform = 'none'; }
+    show('r1', t, B.R1, B.BARS); sh += shake(t, B.R1, 0.25, 8);
+    show('r2', t, B.R2, B.PRIZE); sh += shake(t, B.R2, 0.25, 8);
+    show('ask', t, B.ASK); sh += shake(t, B.ASK, 0.3, 16);
+    show('prize', t, B.PRIZE); sh += shake(t, B.PRIZE, 0.3, 14);
+    // The score bars: neck and neck, they keep swapping the lead.
+    const g = easeOut(seg(t, B.BARS, B.BARS + 0.8));
+    const wob = Math.sin((t - B.BARS) * 5) * 0.06;
+    $('b1').style.opacity = g; $('b2').style.opacity = g;
+    $('b1').firstElementChild.style.width = `${(0.5 + wob) * 100 * g}%`;
+    $('b2').firstElementChild.style.width = `${(0.5 - wob) * 100 * g}%`;
+    $('cam').style.transform = `translate(${sh}px, ${sh * 0.4}px)`;
+  };
+  window.render(0);
+</script>
+</body>
+</html>
