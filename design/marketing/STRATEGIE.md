@@ -292,3 +292,8 @@ Sources : `video-groupe-code/index.html`, sons `python3 mix_groupe.py ../audio -
 ## Carrousel 2 — « Le groupe de la salle » (`carrousel-groupe/`, 7 images, TikTok 1080×1920 et Instagram 1080×1350)
 Les captures de la conversation de groupe (vidéos 21-22), une date par image : 6 janvier (motivés) → 13 janvier (courbatures, « piscine ») → 27 janvier (« il pleut » / « la salle est À L'INTÉRIEUR ») → 10 février (l'app qui balance ceux qui skip : « trop dangereux ») → « Brunch du dimanche 🥞 » → Aujourd'hui (« ils offrent 20 accès… faut juste commenter JE REPRENDS », tout le groupe commente) → note façon app Notes : « 20 accès offerts à NOXCUSE 🎁 1. Commente JE REPRENDS 2. Tag ton groupe 3. On choisit 20 personnes et on te répond avec ton code ».
 Rendu : `node shots.cjs carrousel-groupe carrousel-groupe/out` (Playwright, une page par `#f=tiktok|insta&n=1..7`). Zips : `noxcuse-carrousel-groupe-{tiktok,insta}.zip`.
+
+## Post 3 — « Bingo des excuses pour skip la salle de sport » (`bingo/`, 2 images, TikTok 1080×1920 et Instagram 1080×1350)
+Changement complet de style (fond orange, carte papier, grille de bingo) : 24 excuses + case offerte « LUNDI JE REPRENDS ». Image 2 : « T'AS EU COMBIEN ? » (0-3 Machine, 4-9 Ça tangue, 10-17 Membre VIP du canap', 18+ T'ES le canap') + l'offre : « Plus de 10 ? On offre 20 accès d'1 mois à NOXCUSE. Commente ton score + JE REPRENDS, tag ton pote qui fait pareil. »
+Pourquoi : le bingo fait commenter par nature (chacun donne son score, tague le pote « qui les a toutes »), se sauvegarde et se partage. L'offre arrive après, sur l'image 2.
+Rendu : `node bingo/render.cjs bingo bingo/out`. Zips : `bingo/noxcuse-bingo-{tiktok,insta}.zip`.

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>NOXCUSE · « Bingo des excuses pour skip la salle de sport »</title>
+<style>
+  /* #f=tiktok|insta&n=1|2. Insta 1080x1350; TikTok 1080x1920 with the card kept clear of the bottom 380 px and right 150 px. */
+  @font-face { font-family: Black; src: url(Archivo-Black.ttf); }
+  @font-face { font-family: Wide; src: url(Archivo-ExpandedExtraBold.ttf); }
+  @font-face { font-family: Semi; src: url(Archivo-SemiBold.ttf); }
+  html, body { margin: 0; }
+  #s { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #FF6A3D; color: #0E0E0F; font-family: Semi, sans-serif; }
+  #s.tiktok { height: 1920px; }
+  .abs { position: absolute; }
+  #card { left: 40px; right: 40px; top: 40px; bottom: 40px; background: #F5F2EA; border: 6px solid #0E0E0F; border-radius: 36px; padding: 40px 40px 0; box-sizing: border-box; }
+  .tiktok #card { right: 150px; left: 30px; top: 300px; bottom: 380px; padding: 34px 30px 0; }
+  h1 { margin: 0; font-family: Black; font-size: 92px; line-height: .9; letter-spacing: -3px; }
+  .tiktok h1 { font-size: 78px; }
+  h2 { margin: 10px 0 0; font-family: Black; font-size: 40px; line-height: 1.05; letter-spacing: -1px; }
+  .tiktok h2 { font-size: 34px; }
+  .sub { font-size: 30px; margin: 12px 0 22px; color: #444; }
+  .tiktok .sub { font-size: 27px; margin: 10px 0 18px; }
+  #grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 4px solid #0E0E0F; border-radius: 18px; overflow: hidden; }
+  .c { height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px; box-sizing: border-box; font-family: Semi; font-size: 29px; line-height: 1.1; border-right: 3px solid #0E0E0F; border-bottom: 3px solid #0E0E0F; background: #F5F2EA; }
+  .tiktok .c { height: 196px; font-size: 26px; }
+  .c:nth-child(5n) { border-right: 0; }
+  .c:nth-last-child(-n+5) { border-bottom: 0; }
+  .c.free { background: #0E0E0F; color: #F5F2EA; font-family: Black; font-size: 24px; line-height: 1.05; }
+  .c.free small { display: block; font-family: Semi; font-size: 20px; color: #FF6A3D; margin-top: 6px; }
+  .tiktok .c.free { font-size: 22px; }
+  .n2 #card { display: flex; flex-direction: column; padding-bottom: 40px; }
+  #res { display: none; flex: 1; flex-direction: column; justify-content: space-between; }
+  .n2 #res { display: flex; }
+  #canap { width: 150px; right: 40px; top: 36px; transform: rotate(6deg); }
+  .tiktok #canap { width: 120px; right: 26px; top: 26px; }
+  /* Slide 2: the scores and the offer */
+  .n2 #bingo { display: none; }
+  .row { display: flex; align-items: center; gap: 26px; padding: 22px 0; border-bottom: 3px solid #0E0E0F; }
+  .row .sc { flex: none; width: 210px; font-family: Wide; font-size: 50px; letter-spacing: -1px; }
+  .row .lb { font-family: Black; font-size: 44px; line-height: 1.05; letter-spacing: -1px; }
+  .row .lb small { display: block; font-family: Semi; font-size: 28px; letter-spacing: 0; color: #444; margin-top: 6px; }
+  .tiktok .row { padding: 16px 0; }
+  .tiktok .row .sc { width: 180px; font-size: 44px; }
+  .tiktok .row .lb { font-size: 40px; }
+  .tiktok .row .lb small { font-size: 27px; }
+  #offer { margin-top: 34px; background: #0E0E0F; color: #F5F2EA; border-radius: 26px; padding: 30px 34px; }
+  #offer b { font-family: Black; font-size: 46px; line-height: 1.08; letter-spacing: -1px; display: block; }
+  #offer p { font-size: 32px; line-height: 1.3; margin: 14px 0 0; }
+  #offer .o { color: #FF6A3D; }
+  .tiktok #offer { margin-top: 26px; padding: 24px 28px; }
+  .tiktok #offer b { font-size: 42px; }
+  .tiktok #offer p { font-size: 30px; }
+</style>
+</head>
+<body>
+<div id="s">
+  <div class="abs" id="card">
+    <div id="bingo">
+      <img class="abs" id="canap" src="canap-smug.svg">
+      <h1>BINGO</h1>
+      <h2>des excuses pour skip<br>la salle de sport</h2>
+      <div class="sub">Compte les tiennes. Honnêtement. Ton score en com 👇</div>
+      <div id="grid"></div>
+    </div>
+    <div id="res">
+      <h1 style="font-size:84px">T’AS EU<br>COMBIEN ?</h1>
+      <div class="sub" style="margin-bottom:6px">Le verdict du Canap’ :</div>
+      <div class="row"><div class="sc">0 – 3</div><div class="lb">Machine<small>T’existes vraiment ?</small></div></div>
+      <div class="row"><div class="sc">4 – 9</div><div class="lb">Ça tangue<small>Encore un mois et c’est le canap’.</small></div></div>
+      <div class="row"><div class="sc">10 – 17</div><div class="lb">Membre VIP du canap’<small>Ton abonnement pleure en silence.</small></div></div>
+      <div class="row" style="border-bottom:0"><div class="sc">18 +</div><div class="lb">T’ES le canap’<small>Même tes courbatures sont parties.</small></div></div>
+      <div id="offer">
+        <b>Plus de 10 ? On offre <span class="o">20 accès d’1 mois</span> à NOXCUSE.</b>
+        <p>Commente ton score + <span class="o">JE REPRENDS</span>, tag ton pote qui fait pareil. On choisit les 20 dans les commentaires.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const P = new URLSearchParams(location.hash.slice(1));
+  document.getElementById('s').className = (P.get('f') || 'insta') + (P.get('n') === '2' ? ' n2' : '');
+  // 24 excuses + the free square in the middle. Mock the excuse, never the body; no gendered agreement.
+  const X = [
+    'Il pleut', 'Mangé il y a moins de 2&nbsp;h', 'Courbatures d’il y a 3 semaines', 'Trop de monde à cette heure', 'Sac resté dans la voiture',
+    'Oublié mes écouteurs', 'Mon pote vient pas, moi non plus', 'Demain j’y vais 2 fois', 'Plus de tenue propre', 'Y a un match ce soir',
+    'Trop froid', 'Trop chaud', null, 'Playlist pas prête', '« 5 min » sur le canap’ (3&nbsp;h)',
+    'J’ai beaucoup marché', 'Le leg day peut attendre', 'Je vais courir à la place (non)', 'L’été c’est dans 6 mois', 'Journée chargée (j’ai scrollé)',
+    'Mon programme dit repos (j’en ai pas)', 'Trop tard, ça vaut plus le coup', 'Pas mangé, je vais tomber', '« Pause active »', 'J’ai un truc ce soir (je sais plus quoi)',
+  ];
+  document.getElementById('grid').innerHTML = X.map((x) => x === null
+    ? '<div class="c free"><span>LUNDI<br>JE<br>REPRENDS</span><small>case offerte</small></div>'
+    : `<div class="c">${x}</div>`).join('');
+</script>
+</body>
+</html>
