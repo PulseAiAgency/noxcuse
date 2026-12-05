@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Canap' · vidéo de présentation « Salut, c'est ton canapé »</title>
+<style>
+  /* The Canap' talks to you, first person. Safe area: below 380, above the bottom 380, left of the right 150. */
+  @font-face { font-family: Black; src: url(Archivo-Black.ttf); }
+  @font-face { font-family: Semi; src: url(Archivo-SemiBold.ttf); }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #ECECE8; font-family: Semi, sans-serif; color: #0E0E0F; }
+  .abs { position: absolute; }
+  #cn { left: 110px; top: 880px; width: 820px; transform-origin: 50% 90%; }
+  #cn img { position: absolute; left: 0; top: 0; width: 820px; }
+  #floor { left: 0; right: 0; top: 1530px; bottom: 0; background: #DEDED8; }
+  .bub { left: 70px; right: 170px; top: 470px; text-align: left; }
+  .bub span { display: inline-block; background: #fff; border: 5px solid #0E0E0F; border-radius: 40px; padding: 26px 36px; font-family: Black; font-size: 64px; line-height: 1.1; letter-spacing: -1px; box-shadow: 10px 10px 0 #0E0E0F; }
+  .bub span.o { background: #FF6A3D; }
+  .bub:after { content: ''; position: absolute; left: 330px; bottom: -44px; border: 26px solid transparent; border-top: 30px solid #0E0E0F; }
+  #tag { left: 70px; top: 400px; font-family: Semi; font-size: 34px; color: #55565B; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="abs" id="floor"></div>
+  <div class="abs" id="tag">le Canap’ · ton canapé</div>
+  <div class="abs" id="cn"><img id="smug" src="canap-smug.svg"><img id="crushed" src="canap-crushed.svg"></div>
+  <div id="bubs"></div>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const back = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  // [start, end, text, mood, orange]. The Canap' speaks; shocked when the app shows up.
+  const LINES = [
+    [0.0, 2.0, 'Salut. C’est moi, ton canapé.', 'smug'],
+    [2.0, 4.3, 'Tu me vois tous les soirs depuis le 1er janvier 🥰', 'smug'],
+    [4.3, 6.7, 'Mais y’a une app qui veut nous séparer.', 'crushed'],
+    [6.7, 9.6, 'NOXCUSE. Elle prévient tes potes quand tu restes avec moi.', 'crushed', true],
+    [9.6, 12.4, 'Alors désinstalle-la. Je t’attends ce soir 🛋️', 'smug'],
+  ];
+  window.LINES = LINES.map((l) => l[0]);
+  window.DURATION = 12.4;
+  $('bubs').innerHTML = LINES.map(([, , txt, , o], i) => `<div class="abs bub" id="b${i}"><span class="${o ? 'o' : ''}">${txt}</span></div>`).join('');
+  window.render = (t) => {
+    let mood = 'smug';
+    LINES.forEach(([a, b, , m], i) => {
+      const on = t >= a && t < b;
+      if (on) mood = m;
+      const p = seg(t, a, a + 0.28);
+      $('b' + i).style.opacity = on ? clamp(p * 3) : 0;
+      $('b' + i).style.transform = `scale(${on ? Math.max(0.01, back(p)) : 1})`;
+      $('b' + i).style.transformOrigin = '30% 100%';
+    });
+    $('smug').style.opacity = mood === 'smug' ? 1 : 0;
+    $('crushed').style.opacity = mood === 'crushed' ? 1 : 0;
+    // Talking: a little bounce while he speaks; a shake when the app is named.
+    const talk = Math.abs(Math.sin(t * 9)) * 0.03;
+    const shock = mood === 'crushed' ? Math.sin(t * 40) * 4 : 0;
+    $('cn').style.transform = `translateX(${shock}px) scale(${1 + talk}, ${1 - talk * 0.6})`;
+  };
+  window.render(0);
+</script>
+</body>
+</html>

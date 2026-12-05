@@ -303,3 +303,6 @@ Rendu : `node bingo/render.cjs bingo bingo/out`. Zips : `bingo/noxcuse-bingo-{ti
 Le « hack » : un commentaire d'un seul mot (zéro effort), deux camps qui se battent (chaque commentaire en appelle un autre : on tague ses potes pour faire gagner sa team), un lot pour la team gagnante, et 10 s qui bouclent (vidéo revue plusieurs fois = poussée par TikTok). Répondre aux commentaires avec des vidéos (« score à mi-temps : MATIN 31, SOIR 28 ») relance la bataille.
 Tirage : compter les MATIN / SOIR après 72 h, puis choisir 20 personnes de la team gagnante (code + réponse). Annoncer le résultat dans une vidéo de réponse.
 Sources : `video-matin-soir/index.html`, sons `python3 mix_matin_soir.py ../audio` (depuis `scripts/`).
+
+## Le compte du Canap' (05/12/2026) — `canap-compte/`
+La mascotte devient le visage des réseaux (à la manière de Duolingo) : photo de profil, bio, voix du personnage, commentaires types à poster chez les gros comptes fitness (le levier gratuit n°1 pour un compte neuf), formats quotidiens et défi de janvier. Tout est dans `canap-compte/GUIDE.md`. Première vidéo : `canap-compte/canap-salut.mp4` (« Salut. C'est moi, ton canapé… Mais y'a une app qui veut nous séparer. NOXCUSE… Alors désinstalle-la. Je t'attends ce soir 🛋️ »).
