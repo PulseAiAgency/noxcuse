@@ -578,6 +578,6 @@ Commence maintenant par la phase 1. Avant d'écrire du code, résume-moi en 10 l
 6. **SMTP** (Resend…) avant d'inviter des potes.
 7. **Domaine** pour les liens d'invitation universels (facultatif, conseillé).
 8. **PostHog** : clé à fournir, intégration pas encore faite (aucune mesure envoyée).
-9. **Sons** définitifs (`assets/sounds/`), validation de l'icône.
+9. **Sons** définitifs (`assets/sounds/`) : ricanement du Canap' remplacé le 05/12/2026 par un vrai rire (« evil-laugh-89423 », freesound_community, licence Pixabay, coupé à 1,8 s ; arrive avec le prochain build) ; restent le clang de disque et le clap de craie. Validation de l'icône.
 10. **Tests sur téléphone** des phases 1 à 11 (magic link, recherche de salles, teams, pointage réel, barre, spot, push, achats) et contrôle visuel sur simulateur iOS / émulateur Android.
 11. Non fait volontairement : « PR live » en cours de semaine (le PR est annoncé à la clôture du dimanche) ; mode hardcore en V1.1 (autorisation Family Controls d'Apple).
