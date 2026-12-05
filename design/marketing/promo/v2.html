@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>NOXCUSE · image promo, version affiche</title>
+<style>
+  /* Poster version (paper of the SKIP card). #f=insta (1080x1350) | story (1080x1920, clear of TikTok's top 380 / bottom 380 / right 150). */
+  @font-face { font-family: Black; src: url(Archivo-Black.ttf); }
+  @font-face { font-family: Wide; src: url(Archivo-ExpandedExtraBold.ttf); }
+  @font-face { font-family: Semi; src: url(Archivo-SemiBold.ttf); }
+  html, body { margin: 0; }
+  #s { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #ECECE8; color: #0E0E0F; font-family: Semi, sans-serif; }
+  #s.story { height: 1920px; }
+  .abs { position: absolute; }
+  #sk { left: -30px; top: 760px; font-family: Black; font-size: 560px; line-height: .8; letter-spacing: -40px; color: #DCDCD6; white-space: nowrap; }
+  .story #sk { top: 1120px; }
+  h1 { position: absolute; left: 70px; top: 70px; margin: 0; font-family: Black; font-size: 120px; line-height: .9; letter-spacing: -5px; }
+  .story h1 { top: 400px; font-size: 116px; }
+  h1 .o { color: #FF6A3D; }
+  .sub { left: 74px; top: 300px; width: 560px; font-size: 36px; line-height: 1.25; color: #3A3B40; }
+  .story .sub { top: 640px; }
+  .phone { border-radius: 74px; background: #0E0E0F; padding: 16px; box-shadow: 0 40px 100px rgba(0,0,0,.28); }
+  .phone img { display: block; width: 100%; border-radius: 60px; }
+  #p1 { width: 440px; left: 580px; top: 400px; transform: rotate(5deg); z-index: 2; }
+  .story #p1 { width: 420px; left: 560px; top: 800px; }
+  #canap { width: 470px; left: 60px; top: 650px; z-index: 3; transform: rotate(-4deg); }
+  .story #canap { width: 420px; left: 50px; top: 1000px; }
+  #notif { left: 50px; top: 480px; width: 640px; z-index: 4; border-radius: 34px; background: rgba(28,29,33,.95); color: #F5F5F0; display: flex; gap: 20px; align-items: center; padding: 22px 26px; box-sizing: border-box; box-shadow: 0 24px 60px rgba(0,0,0,.3); transform: rotate(-3deg); }
+  .story #notif { top: 840px; }
+  #notif img { width: 74px; height: 74px; border-radius: 17px; }
+  #notif .h { font-size: 25px; color: rgba(245,245,240,.6); }
+  #notif .b { font-size: 31px; line-height: 1.2; margin-top: 2px; white-space: nowrap; }
+  #foot { left: 0; right: 0; bottom: 0; height: 260px; background: linear-gradient(to top, #ECECE8 50%, rgba(236,236,232,0)); z-index: 5; }
+  .story #foot { bottom: 340px; }
+  #foot2 { display: none; }
+  .story #foot2 { display: block; left: 0; right: 0; bottom: 0; height: 340px; background: #ECECE8; z-index: 5; }
+  #brand { left: 70px; bottom: 60px; display: flex; align-items: center; gap: 24px; z-index: 6; }
+  .story #brand { bottom: 400px; }
+  #brand img { width: 104px; height: 104px; border-radius: 24px; }
+  #brand .n { font-family: Black; font-size: 54px; letter-spacing: -2px; }
+  #brand .t { font-size: 28px; color: #55565B; margin-top: 2px; }
+  #store { right: 70px; bottom: 76px; z-index: 6; background: #0E0E0F; color: #F5F5F0; border-radius: 18px; padding: 14px 26px; font-size: 26px; line-height: 1.1; }
+  #store b { display: block; font-family: Black; font-size: 36px; letter-spacing: -1px; }
+  .story #store { right: 170px; bottom: 416px; }
+</style>
+</head>
+<body>
+<div id="s">
+  <div class="abs" id="sk">SKIP</div>
+  <h1>LE CANAP’<br>OU LA <span class="o">SALLE</span> ?</h1>
+  <div class="abs sub">Si tu skip ta séance de la semaine, toute ta team reçoit ta carte SKIP. Signée par le Canap’.</div>
+  <div class="abs phone" id="p1"><img src="team.png"></div>
+  <img class="abs" id="canap" src="canap-smug.svg">
+  <div class="abs" id="notif"><img src="icon.png"><div><div class="h">NOXCUSE · dimanche 20:00</div><div class="b">SKIP. Lou a choisi le canap’.</div></div></div>
+  <div class="abs" id="foot"></div><div class="abs" id="foot2"></div>
+  <div class="abs" id="brand"><img src="icon.png"><div><div class="n">NOXCUSE<span style="color:#FF6A3D">.</span></div><div class="t">Défi musculation entre potes</div></div></div>
+  <div class="abs" id="store">Disponible sur<b>l’App Store</b></div>
+</div>
+<script>
+  document.getElementById('s').className = new URLSearchParams(location.hash.slice(1)).get('f') || 'insta';
+</script>
+</body>
+</html>
