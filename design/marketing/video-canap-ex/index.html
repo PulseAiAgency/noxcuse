@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Canap' · vidéo « Ton canapé quand tu pars à la salle »</title>
+<style>
+  /* Native look on purpose: a screen recording of a 1:1 chat with a jealous ex... who is your couch. System font, no brand until the very end. */
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0E0E10; color: #F2F2F4; font-family: Inter, sans-serif; }
+  .abs { position: absolute; }
+  #status { left: 0; right: 0; top: 0; height: 120px; display: flex; justify-content: space-between; align-items: center; padding: 30px 80px 0; box-sizing: border-box; font-weight: 600; font-size: 40px; }
+  #head { left: 0; right: 0; top: 120px; height: 190px; background: #17171A; border-bottom: 1px solid #26262B; display: flex; align-items: center; gap: 26px; padding: 0 40px; box-sizing: border-box; }
+  #head .back { font-size: 64px; color: #FF6A3D; }
+  #head img { width: 110px; height: 110px; border-radius: 55px; }
+  #head .gname { font-weight: 700; font-size: 46px; }
+  #head .gsub { font-size: 32px; color: #8E8E96; margin-top: 4px; }
+  #feed { left: 0; right: 0; top: 310px; bottom: 0; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 290px, #000 360px); }
+  #col { position: absolute; left: 0; right: 0; top: 0; padding-top: 330px; }
+  .r { position: relative; padding: 0 40px; margin-top: 14px; }
+  .d { text-align: center; margin: 34px 0 10px; }
+  .d span { display: inline-block; color: #8E8E96; font-size: 30px; font-weight: 600; }
+  .b { display: inline-block; max-width: 760px; padding: 20px 30px 22px; border-radius: 36px; font-size: 50px; line-height: 1.22; background: #26262B; }
+  .typing .b { padding: 26px 30px; }
+  .typing i { display: inline-block; width: 18px; height: 18px; border-radius: 9px; background: #8E8E96; margin: 0 5px; }
+  .vu { text-align: right; padding: 0 50px; margin-top: 10px; font-size: 30px; color: #8E8E96; font-weight: 600; }
+  #cap { left: 40px; right: 120px; top: 400px; text-align: center; z-index: 5; }
+  #cap span { display: inline; background: #fff; color: #111; font-weight: 700; font-size: 52px; line-height: 1.5; padding: 6px 16px; border-radius: 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  /* the twist: a real NOXCUSE notification drops in */
+  #banner { left: 30px; right: 30px; top: 24px; height: 150px; background: rgba(44,44,48,0.97); border-radius: 40px; display: flex; align-items: center; gap: 26px; padding: 0 30px; box-sizing: border-box; z-index: 10; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+  #banner .ic { width: 90px; height: 90px; border-radius: 22px; background: #111214; border: 2px solid #2A2A2E; display: flex; align-items: center; justify-content: center; color: #FF6A3D; font-weight: 900; font-size: 56px; flex: none; }
+  #banner .a { font-weight: 700; font-size: 34px; display: flex; justify-content: space-between; width: 820px; }
+  #banner .a span { font-weight: 500; color: #9A9AA2; font-size: 30px; }
+  #banner .b2 { font-size: 38px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="abs" id="status"><span>18:42</span><span>●●●● 5G 64%</span></div>
+  <div class="abs" id="head"><span class="back">‹</span><img src="canap-avatar-orange.png"><div><div class="gname">Canap 🛋️❤️</div><div class="gsub" id="sub">en ligne</div></div></div>
+  <div class="abs" id="feed"><div id="col"></div></div>
+  <div class="abs" id="cap"><span>ton canapé quand tu pars à la salle de sport</span></div>
+  <div class="abs" id="banner"><div class="ic">X</div><div><div class="a">NOXCUSE<span>maintenant</span></div><div class="b2">Karim te spot : bouge à la salle ! 💪</div></div></div>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  // [time, kind, text]. kind: d = time stamp, m = message from the couch. A typing bubble shows TYPE seconds before each message.
+  const MSGS = [
+    [0.3, 'd', 'Aujourd’hui 18:42'],
+    [0.9, 'm', 'tu vas où avec ton sac là'],
+    [2.2, 'm', 'la salle ??'],
+    [3.4, 'm', 'elle a quoi de plus que moi'],
+    [5.0, 'm', 'y’a des MACHINES là-bas. des machines.'],
+    [6.9, 'm', 'tu vas transpirer devant des inconnus mais avec moi t’enlèves même pas tes chaussettes'],
+    [9.6, 'm', 'ok vas-y. je bouge pas. comme d’hab'],
+    [11.2, 'd', '18:51'],
+    [12.3, 'm', '…t’es encore dans l’entrée ?'],
+    [13.9, 'm', 'je savais 🛋️'],
+    [17.4, 'm', 'c’est qui Karim'],
+    [18.4, 'm', 'bloque-le'],
+  ];
+  const TYPE = 0.55, BANNER = 15.3;
+  window.MSGS = MSGS.map((m) => [m[0], m[1]]);
+  window.BANNER = BANNER;
+  window.DURATION = 20.5;
+  $('col').innerHTML = MSGS.map(([, k, txt], i) => k === 'd'
+    ? `<div class="r d" id="m${i}"><span>${txt}</span></div>`
+    : `<div class="r" id="m${i}"><div class="b">${txt}</div></div>`).join('')
+    + `<div class="r typing" id="ty"><div class="b"><i></i><i></i><i></i></div></div>`;
+  const rows = MSGS.map((_, i) => $('m' + i));
+  const tops = rows.map((r) => r.offsetTop), hs = rows.map((r) => r.offsetHeight);
+  const ty = $('ty'), tyH = ty.offsetHeight + 14;
+  const VIEW = 1920 - 310 - 380;
+
+  window.render = (t) => {
+    let last = -1, typing = false;
+    MSGS.forEach(([a, k], i) => {
+      const p = easeOut(seg(t, a, a + 0.22));
+      const r = rows[i];
+      r.style.opacity = t >= a ? seg(t, a, a + 0.12) : 0;
+      r.style.transform = `translateY(${(1 - p) * 24}px) scale(${0.92 + 0.08 * p})`;
+      r.style.transformOrigin = '0 100%';
+      if (t >= a) last = i;
+      if (k === 'm' && t >= a - TYPE && t < a) typing = true;
+    });
+    // The typing bubble sits right under the last visible row.
+    const lastBottom = last >= 0 ? tops[last] + hs[last] : 330;
+    ty.style.position = 'absolute'; ty.style.left = '0'; ty.style.top = `${lastBottom}px`;
+    ty.style.opacity = typing ? 1 : 0;
+    ty.querySelectorAll('i').forEach((d, j) => { d.style.transform = `translateY(${-Math.max(0, Math.sin(t * 9 - j * 0.9)) * 8}px)`; d.style.opacity = 0.5 + 0.5 * Math.max(0, Math.sin(t * 9 - j * 0.9)); });
+    // Scroll so the newest content (row or typing bubble) sits above TikTok's caption zone.
+    let off = 0;
+    MSGS.forEach(([a], i) => {
+      if (t < a) return;
+      const p = easeOut(seg(t, a, a + 0.25));
+      const prev = i > 0 ? Math.max(0, tops[i - 1] + hs[i - 1] + 20 - VIEW) : 0;
+      const cur = Math.max(0, tops[i] + hs[i] + 20 - VIEW);
+      off = prev + (cur - prev) * p;
+    });
+    if (typing) off = Math.max(off, lastBottom + tyH + 20 - VIEW);
+    $('col').style.transform = `translateY(${-off}px)`;
+    $('sub').textContent = typing ? 'écrit…' : 'en ligne';
+    // The twist: a NOXCUSE banner from a friend, then the couch gets jealous of Karim too.
+    const bIn = easeOut(seg(t, BANNER, BANNER + 0.35)), bOut = easeOut(seg(t, BANNER + 1.9, BANNER + 2.2));
+    $('banner').style.transform = `translateY(${(1 - bIn) * -220 - bOut * 220}px)`;
+    $('banner').style.opacity = t >= BANNER && bOut < 1 ? 1 : 0;
+  };
+  window.render(0);
+</script>
+</body>
+</html>
