@@ -4,40 +4,58 @@
 <meta charset="utf-8">
 <title>Le Canap' · « Le journal du Canap' »</title>
 <style>
-  /* The Canap' keeps a diary about "son humain". Safe area: below 380, above the bottom 380, left of the right 150. */
+  /* The Canap' keeps a diary about "son humain". Safe area: below 380, above the bottom 380, left of the right 150.
+     The Canap' is drawn inline (not as images) so every part can move: eyes, pupils, mouth, chips, remote, the bar. */
   @font-face { font-family: Black; src: url(Archivo-Black.ttf); }
   @font-face { font-family: Wide; src: url(Archivo-ExpandedExtraBold.ttf); }
   @font-face { font-family: Semi; src: url(Archivo-SemiBold.ttf); }
   html, body { margin: 0; background: #000; }
   #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #ECECE8; font-family: Semi, sans-serif; color: #0E0E0F; }
+  #world { position: absolute; inset: 0; }
   .abs { position: absolute; }
+  svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
   #title { left: 70px; top: 400px; font-family: Black; font-size: 54px; letter-spacing: -1px; }
-  #title span { color: #FF6A3D; }
   .page { left: 60px; right: 160px; top: 490px; height: 560px; background: #FFFFFF; border: 5px solid #0E0E0F; border-radius: 30px; box-shadow: 12px 12px 0 #0E0E0F; padding: 40px 44px 0 84px; box-sizing: border-box;
     background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 77px, #E3E3DD 77px, #E3E3DD 80px); background-position: 0 128px; transform-origin: 0 0; }
   .page:before { content: ''; position: absolute; left: 56px; top: 0; bottom: 0; width: 4px; background: #FF6A3D; opacity: .7; }
   .day { font-family: Wide; font-size: 40px; color: #FF6A3D; letter-spacing: -1px; margin-bottom: 18px; }
   .txt { font-family: Black; font-size: 58px; line-height: 80px; letter-spacing: -1px; }
-  #cn { left: 150px; top: 1120px; width: 760px; height: 640px; transform-origin: 50% 85%; }
-  #cn img { position: absolute; left: 0; top: 0; width: 760px; opacity: 0; }
   #floor { left: 0; right: 0; top: 1690px; bottom: 0; background: #DEDED8; }
+  /* iOS-like banner for day 12 */
+  #banner { left: 40px; right: 150px; top: 384px; height: 96px; background: #FFFFFF; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,.18); display: flex; align-items: center; gap: 20px; padding: 0 24px; box-sizing: border-box; z-index: 40; }
+  #banner .ic { width: 62px; height: 62px; border-radius: 15px; background: #111214; display: flex; align-items: center; justify-content: center; color: #FF6A3D; font-family: Black; font-size: 40px; flex: none; }
+  #banner .a { font-family: Black; font-size: 26px; }
+  #banner .a span { font-family: Semi; color: #8A8B90; margin-left: 10px; }
+  #banner .b { font-family: Semi; font-size: 32px; margin-top: 2px; }
+  /* "bouge" messages from the human's friends on day 13 */
+  .bub { z-index: 30; font-family: Black; font-size: 56px; background: #FFFFFF; border: 5px solid #0E0E0F; border-radius: 34px; padding: 14px 30px; box-shadow: 8px 8px 0 #0E0E0F; white-space: nowrap; transform-origin: 50% 100%; }
+  .bub.o { background: #FF6A3D; }
 </style>
 </head>
 <body>
 <div id="stage">
-  <div class="abs" id="floor"></div>
-  <div class="abs" id="title">Le journal du Canap’ <span>🛋️</span></div>
-  <div id="pages"></div>
-  <div class="abs" id="cn">
-    <img id="m-idle" src="canap-idle.svg"><img id="m-sad" src="canap-sad.svg"><img id="m-smug" src="canap-smug.svg"><img id="m-crushed" src="canap-crushed.svg">
+  <div id="world">
+    <div class="abs" id="floor"></div>
+    <svg class="layer" id="bg" viewBox="0 0 1080 1920"></svg>
+    <div class="abs" id="title">Le journal du Canap’ 🛋️</div>
+    <div id="pages"></div>
+    <svg class="layer" id="fg" viewBox="0 0 1080 1920" style="z-index:20"></svg>
+    <div class="abs bub" id="u0" style="left:40px;top:1090px">bouge 💪</div>
+    <div class="abs bub o" id="u1" style="left:560px;top:1150px">BOUGE</div>
+    <div class="abs bub" id="u2" style="left:70px;top:1420px">allez bouge 🔥</div>
   </div>
+  <div class="abs" id="banner"><div class="ic">X</div><div><div class="a">NOXCUSE<span>maintenant</span></div><div class="b">Sam vient de charger 20 kg 💪</div></div></div>
 </div>
 <script>
   const $ = (id) => document.getElementById(id);
   const clamp = (x) => Math.max(0, Math.min(1, x));
   const seg = (t, a, b) => clamp((t - a) / (b - a));
   const easeOut = (x) => 1 - Math.pow(1 - x, 3);
-  // [start, day, text, mood]. No gendered agreement on "son humain" beyond the noun itself.
+  const easeIn = (x) => x * x * x;
+  const back = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const R = Math.round;
+
+  // [start, day, text, mood]. Gender-neutral about "son humain" beyond the noun itself.
   const PAGES = [
     [0.0, 'Jour 1', 'Mon humain a pris un abonnement à la salle de sport. Je suis pas inquiet.', 'idle'],
     [3.0, 'Jour 4', 'Salle 2 fois cette semaine. Je commence à m’inquiéter.', 'sad'],
@@ -47,17 +65,79 @@
     [14.4, 'Jour 30', 'Pas de nouvelles depuis 2 semaines. Il paraît que sa team a fait un PR.', 'crushed'],
     [17.4, 'Jour 31', 'Je cherche quelqu’un de nouveau. Toi, peut-être ? 🛋️', 'smug'],
   ];
+  // Key beats, mirrored in scripts/mix_canap_journal.py.
+  const BEATS = { BANNER: 9.0, BUB: [11.5, 11.9, 12.3], BAR_DROP: 12.75, IMPACT: 13.05, BAR_OFF: 17.5, WINK: 18.7 };
   window.PAGES = PAGES.map((p) => [p[0], p[3]]);
+  window.BEATS = BEATS;
   window.DURATION = 21.0;
   $('pages').innerHTML = PAGES.map(([, d, txt], i) => `<div class="abs page" id="p${i}"><div class="day">${d}</div><div class="txt" id="x${i}" data-t="${txt}"></div></div>`).join('');
 
+  // Canap' coordinates: viewBox 240×200 units, placed at (150, 1120), 1 unit = 3.1667 px.
+  const K = 760 / 240, OX = 150, OY = 1120;
+
+  const eye = (cx, cy, lid, dx, dy, closed, bodyCol) => {
+    const sy = closed ? 0.12 : 1;
+    return `<g transform="translate(${cx} ${cy}) scale(1 ${sy}) translate(${-cx} ${-cy})">
+      <ellipse cx="${cx}" cy="${cy}" rx="14" ry="12" fill="#F4F4EF"/>
+      <circle cx="${cx + dx}" cy="${cy + dy}" r="5" fill="#111214"/>
+      <rect x="${cx - 15}" y="${cy - 13}" width="30" height="${lid + 1}" fill="${bodyCol}"/>
+      <line x1="${cx - 14}" y1="${cy - 12 + lid}" x2="${cx + 14}" y2="${cy - 12 + lid}" stroke="#F5F5F0" stroke-width="2.5"/></g>`;
+  };
+
+  // face: {mood, lid, dx, dy, blinkL, blinkR, mouth}
+  const canap = (f, remoteRot, chipsRot, chipsDown) => {
+    const sad = f.mood === 'sad';
+    const back = sad ? '#262626' : '#2B2B2B', seat = sad ? '#1C1C1C' : '#1F1F1F', arm = sad ? '#333333' : '#3A3A3A';
+    let face = '';
+    const cy = sad ? 80 : 78;
+    if (f.mood === 'crushed') {
+      face = `<path d="M88 70 L108 88 M108 70 L88 88 M132 70 L152 88 M152 70 L132 88" stroke="#F4F4EF" stroke-width="5" stroke-linecap="round"/>
+        <path d="M104 106 Q120 100 136 106" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M122 106 Q126 ${118 + f.tongue} 132 107" fill="#E57373"/>`;
+    } else {
+      const brows = {
+        idle: '',
+        smug: '<path d="M84 60 Q98 52 112 60" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M128 64 Q142 64 156 60" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+        sad: '<path d="M86 58 Q100 62 112 66" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M128 66 Q140 62 154 58" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+        scared: '<path d="M86 56 Q98 48 112 54" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M128 54 Q142 48 154 56" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+      }[f.brows || f.mood];
+      const m = f.mouth;
+      const mouth = {
+        idle: '<path d="M108 104 Q120 109 134 104" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+        smug: `<path d="M100 98 Q120 ${118 + m} 144 96 Q122 ${108 + m * 0.5} 100 98 Z" fill="#F5F5F0"/>`,
+        sad: `<path d="M106 ${110 + m} Q120 100 136 ${110 + m}" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+        scared: `<ellipse cx="120" cy="106" rx="${6 + m}" ry="${7 + m * 1.4}" fill="#0E0E0F" stroke="#F5F5F0" stroke-width="3"/>`,
+      }[f.mouthKind || f.mood];
+      face = brows + eye(98, cy, f.lid, f.dx, f.dy, f.blinkL, back) + eye(142, cy, f.lid, f.dx, f.dy, f.blinkR, back) + mouth;
+    }
+    const remote = f.mood === 'crushed' ? '' : `<g transform="rotate(${remoteRot} 27 110)"><rect x="20" y="80" width="14" height="32" rx="5" fill="#26282D"/><circle cx="27" cy="88" r="3" fill="#FF6A3D"/></g>`;
+    const chips = f.mood === 'crushed' ? ''
+      : chipsDown ? '<rect x="198" y="132" width="28" height="36" rx="5" fill="#B84A28" transform="rotate(80 212 150)"/>'
+      : `<g transform="rotate(${chipsRot} 210 90)"><rect x="196" y="54" width="28" height="36" rx="5" fill="#FF6A3D" transform="rotate(12 210 72)"/><rect x="198" y="64" width="24" height="7" fill="#0E0F11" transform="rotate(12 210 72)"/></g>`;
+    return `<rect x="44" y="160" width="14" height="22" rx="3" fill="#111111"/><rect x="182" y="160" width="14" height="22" rx="3" fill="#111111"/>
+      <rect x="40" y="28" width="160" height="104" rx="36" fill="${back}"/>
+      ${f.mood === 'crushed' ? '' : `<circle cx="70" cy="52" r="4" fill="${seat}"/><circle cx="170" cy="52" r="4" fill="${seat}"/>`}
+      <rect x="30" y="112" width="180" height="52" rx="20" fill="${seat}"/>
+      <line x1="120" y1="116" x2="120" y2="160" stroke="#141414" stroke-width="2"/>
+      <rect x="12" y="88" width="42" height="80" rx="20" fill="${arm}"/><rect x="186" y="88" width="42" height="80" rx="20" fill="${arm}"/>
+      ${face}${remote}${chips}`;
+  };
+
+  const BAR = `<rect x="-10" y="14" width="260" height="10" rx="5" fill="#8A9099"/>
+    <rect x="6" y="-12" width="14" height="62" rx="4" fill="#F5F5F0" stroke="#0E0E0F" stroke-width="1.5"/>
+    <rect x="22" y="-12" width="14" height="62" rx="4" fill="#FF6A3D"/>
+    <rect x="204" y="-12" width="14" height="62" rx="4" fill="#FF6A3D"/>
+    <rect x="220" y="-12" width="14" height="62" rx="4" fill="#F5F5F0" stroke="#0E0E0F" stroke-width="1.5"/>`;
+  const star = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#FF6A3D"/>`;
+  const blinkAt = (t, period, off) => ((t + off) % period) < 0.13;
+
   window.render = (t) => {
+    // --- diary pages
     let cur = 0;
     PAGES.forEach(([a], i) => { if (t >= a) cur = i; });
-    PAGES.forEach(([a, , , mood], i) => {
+    PAGES.forEach(([a], i) => {
       const el = $('p' + i);
       const next = PAGES[i + 1] ? PAGES[i + 1][0] : 1e9;
-      // A page slides in, its text writes itself, then it flies off to the left when the next one comes.
       const pin = easeOut(seg(t, a, a + 0.3)), pout = easeOut(seg(t, next, next + 0.3));
       el.style.opacity = t >= a && t < next + 0.3 ? 1 : 0;
       el.style.zIndex = String(10 + i);
@@ -66,16 +146,156 @@
       const n = Math.floor(full.length * seg(t, a + 0.25, a + 0.25 + Math.min(1.6, full.length * 0.028)));
       x.textContent = full.slice(0, n);
     });
-    const mood = PAGES[cur][3];
-    ['idle', 'sad', 'smug', 'crushed'].forEach((m) => { $('m-' + m).style.opacity = m === mood ? 1 : 0; });
-    // Mood body language: breathe, sulk, laugh, squashed.
-    const k = t - PAGES[cur][0];
-    let tr = '';
-    if (mood === 'idle') tr = `scale(1, ${1 + Math.sin(t * 2) * 0.02})`;
-    if (mood === 'sad') tr = `scale(1, ${0.97 + Math.sin(t * 2.4) * 0.015}) translateX(${Math.sin(t * 2.4) * -4}px)`;
-    if (mood === 'smug') tr = `translateY(${-Math.abs(Math.sin(t * 9)) * 16}px) rotate(${Math.sin(t * 9) * 2.5}deg)`;
-    if (mood === 'crushed') { const p = seg(k, 0, 0.4); tr = `translateX(${Math.sin(t * 30) * 3 * (1 - p)}px)`; }
-    $('cn').style.transform = tr;
+    const a0 = PAGES[cur][0], k = t - a0;
+    let mood = PAGES[cur][3];
+
+    // --- defaults
+    const f = { mood, lid: mood === 'sad' ? 13 : mood === 'smug' ? 12 : 11, dx: 2, dy: 2, blinkL: false, blinkR: false, mouth: 0, tongue: 0 };
+    let sx = 1, sy = 1, tx = 0, ty = 0, rot = 0, remoteRot = 0, chipsRot = 0, chipsDown = false;
+    let bg = '', fg = '', props = '', bar = '', zoom = 1, shake = 0;
+
+    // Pop on every new page: squash, then a springy stretch.
+    const sp = Math.exp(-6 * k) * Math.cos(22 * k);
+    sy -= 0.16 * sp; sx += 0.1 * sp;
+
+    if (cur === 0) {
+      // Day 1: chill. Breathing, blinking, zapping, humming.
+      sy *= 1 + Math.sin(t * 2.2) * 0.03;
+      f.blinkL = f.blinkR = blinkAt(t, 1.4, 0.6);
+      f.dx = 2 + Math.sin(t * 1.3) * 3;
+      remoteRot = Math.sin(t * 7) > 0.6 ? -14 : 0;
+      for (let j = 0; j < 3; j++) {
+        const q = ((k + j * 0.8) % 2.4) / 2.4;
+        props += `<text x="${150 + j * 22 + Math.sin(q * 9) * 8}" y="${20 - q * 90}" font-family="Black" font-size="${22 - j * 3}" fill="#0E0E0F" opacity="${Math.sin(q * Math.PI)}">♪</text>`;
+      }
+    }
+    if (cur === 1) {
+      // Day 4: worried. Sagging, darting pupils, a sweat drop.
+      sy *= 0.97 + Math.sin(t * 2.4) * 0.015;
+      f.dx = Math.sin(k * 6) > 0 ? -5 : 4; f.dy = 5;
+      f.blinkL = f.blinkR = blinkAt(t, 1.7, 0.2);
+      tx = Math.sin(k * 6) * 1.5;
+      const d = seg(k, 0.5, 2.2);
+      props += `<path transform="translate(${176} ${40 + easeIn(d) * 60}) scale(1.3)" d="M0 -9 Q6 0 4 4 A4.5 4.5 0 1 1 -4 4 Q-6 0 0 -9 Z" fill="#9FC4E8" stroke="#0E0E0F" stroke-width="1.2" opacity="${d < 1 ? 1 : 0}"/>`;
+      // a sigh: three dots in a thought bubble
+      [0, 1, 2].forEach((j) => { const o = seg(k, 1.4 + j * 0.25, 1.6 + j * 0.25); props += `<circle cx="${200 + j * 14}" cy="${8 - j * 6}" r="5" fill="#0E0E0F" opacity="${o}"/>`; });
+    }
+    if (cur === 2) {
+      // Day 9: rain outside, the Canap' laughs, shakes the chips, crumbs everywhere.
+      for (let j = 0; j < 46; j++) {
+        const x = (j * 97) % 1080, sp2 = 1700 + (j % 5) * 180;
+        const y = ((k * sp2 + j * 311) % 2100) - 100;
+        bg += `<line x1="${x}" y1="${y}" x2="${x - 12}" y2="${y + 60}" stroke="#A9B4C2" stroke-width="5" stroke-linecap="round" opacity="${0.55 * seg(k, 0, 0.3)}"/>`;
+      }
+      const laugh = k > 0.6;
+      if (laugh) { ty = -Math.abs(Math.sin(t * 11)) * 9; rot = Math.sin(t * 11) * 3; f.mouth = Math.abs(Math.sin(t * 11)) * 5; }
+      f.dx = 5; f.dy = 3; f.lid = laugh ? 14 : 12;
+      chipsRot = laugh ? Math.sin(t * 22) * 10 : 0;
+      for (let j = 0; j < 8; j++) {
+        const q = ((k * 1.4 + j * 0.13) % 1);
+        props += `<circle cx="${206 + (j % 4) * 5 + q * (j % 2 ? 10 : -6)}" cy="${96 + q * q * 86}" r="${2 + (j % 2)}" fill="#FF6A3D" opacity="${laugh ? 1 : 0}"/>`;
+      }
+      ['HÉ', 'HÉ', 'HÉ'].forEach((w, j) => {
+        const p = seg(k, 0.7 + j * 0.3, 0.95 + j * 0.3);
+        const s = p > 0 ? back(p) : 0;
+        props += `<text transform="translate(${150 + j * 18} ${4 - j * 24}) rotate(${10 - j * 6}) scale(${s})" font-family="Black" font-size="26" fill="#0E0E0F">${w}</text>`;
+      });
+    }
+    if (cur === 3) {
+      // Day 12: the notification. Eyes wide open on the banner, then trembling.
+      const seen = k > 0.35;
+      f.brows = seen ? 'scared' : 'sad';
+      f.mouthKind = seen ? 'scared' : 'sad';
+      f.mouth = seen ? Math.abs(Math.sin(t * 14)) * 1.5 : 0;
+      f.lid = seen ? 3 : 13; f.dx = seen ? 0 : -1; f.dy = seen ? -6 : 6;
+      tx = seen ? Math.sin(t * 50) * (1 + seg(k, 0.4, 2) * 2) : 0;
+      sy *= seen ? 1.04 : 1;
+      remoteRot = seen ? -40 : 0;
+      chipsDown = seen;
+      props += `<g opacity="${seen ? 1 : 0}"><path d="M60 22 L52 4 M120 16 L120 -4 M180 22 L188 4" stroke="#0E0E0F" stroke-width="4" stroke-linecap="round"/></g>`;
+    }
+    if (cur === 4) {
+      // Day 13: friends write "bouge", then the team's bar lands on him.
+      const landed = t >= BEATS.IMPACT;
+      if (!landed) {
+        f.mood = 'sad'; f.brows = 'scared'; f.mouthKind = 'scared'; f.lid = 2;
+        f.dx = Math.sin(k * 9) * 5; f.dy = -2; f.mouth = 1;
+        if (t > BEATS.BAR_DROP - 0.3) { f.dx = 0; f.dy = -7; f.mouth = 3; }
+        tx = Math.sin(t * 45) * 1.5;
+        chipsDown = true;
+      } else {
+        f.mood = 'crushed';
+        const q = t - BEATS.IMPACT;
+        const sq = Math.exp(-5 * q) * Math.cos(18 * q);
+        sy = 1 - 0.22 * Math.max(sq, -0.6) ; sx = 1 + 0.12 * sq;
+        shake = Math.exp(-7 * q) * 26;
+        f.tongue = Math.sin(t * 6) * 2;
+      }
+      // bar: falls from above the screen, lands on the backrest
+      const df = seg(t, BEATS.BAR_DROP, BEATS.IMPACT);
+      const barY = landed ? 28 * (1 - sy) / 1 : -460 * (1 - easeIn(df));
+      bar = `<g transform="translate(0 ${barY}) rotate(${landed ? 0 : (1 - df) * -8} 120 18)">${BAR}</g>`;
+      if (landed) {
+        const q = t - BEATS.IMPACT;
+        for (let j = 0; j < 9; j++) {
+          const ang = (j / 9) * Math.PI - Math.PI, r = 30 + q * 90;
+          props += `<circle cx="${120 + Math.cos(ang) * r * 1.6}" cy="${176 + Math.sin(ang) * r * 0.25}" r="${8 + q * 10}" fill="#9A9A94" opacity="${Math.max(0, 0.75 - q * 0.6)}"/>`;
+        }
+        if (q > 0.25) for (let j = 0; j < 3; j++) { const ang = t * 4 + (j * 2 * Math.PI) / 3; props += star(120 + Math.cos(ang) * 70, -26 + Math.sin(ang) * 12, 1.4); }
+      }
+    }
+    if (cur === 5) {
+      // Day 30: still under the bar. Stars, dust settling, a tumbleweed rolls by.
+      f.mood = 'crushed'; f.tongue = Math.sin(t * 5) * 2;
+      sy = 0.95 + Math.sin(t * 3) * 0.01;
+      bar = `<g transform="translate(0 1.5)">${BAR}</g>`;
+      for (let j = 0; j < 3; j++) { const ang = t * 3.4 + (j * 2 * Math.PI) / 3; props += star(120 + Math.cos(ang) * 70, -26 + Math.sin(ang) * 12, 1.3); }
+      const r = seg(k, 0.4, 2.8);
+      const x = 340 - r * 460;
+      props += `<g transform="translate(${x} ${168 - Math.abs(Math.sin(r * 14)) * 14}) rotate(${-r * 900})"><circle r="13" fill="none" stroke="#7C7E84" stroke-width="2.5"/><path d="M-10 -4 Q0 8 10 -3 M-8 6 Q2 -8 9 7 M-3 -12 Q4 0 -2 12" stroke="#7C7E84" stroke-width="2" fill="none"/></g>`;
+      // a single web strand from the bar, nobody has sat here for a while
+      props += `<path d="M40 24 Q36 ${44 + Math.sin(t * 2) * 3} 30 64" stroke="#7C7E84" stroke-width="1" fill="none"/><circle cx="30" cy="${66 + Math.sin(t * 2) * 3}" r="3" fill="#0E0E0F"/>`;
+    }
+    if (cur === 6) {
+      // Day 31: shrugs the bar off, laughs, winks at you and leans toward the camera.
+      const off = seg(t, BEATS.BAR_OFF, BEATS.BAR_OFF + 0.7);
+      if (off < 1) bar = `<g transform="translate(${easeIn(off) * 420} ${-easeIn(off) * 620 - (off > 0 ? 10 : 0)}) rotate(${off * 140} 120 18)">${BAR}</g>`;
+      const push = seg(k, 0, 0.25);
+      sy = 1 + Math.sin(push * Math.PI) * 0.12 - 0.12 * Math.exp(-6 * k) * Math.cos(22 * k);
+      const laugh = t > 18.55;
+      if (laugh) { ty = -Math.abs(Math.sin(t * 11)) * 8; rot = Math.sin(t * 11) * 2.5; f.mouth = Math.abs(Math.sin(t * 11)) * 5; chipsRot = Math.sin(t * 22) * 8; }
+      f.dx = 3; f.dy = 3;
+      f.blinkR = t > BEATS.WINK && t < BEATS.WINK + 0.5;
+      zoom = 1 + easeOut(seg(t, 19.0, 20.6)) * 0.14;
+      if (laugh) ['HÉ', 'HÉ', 'HÉ'].forEach((w, j) => {
+        const p = seg(t, 18.6 + j * 0.28, 18.85 + j * 0.28);
+        const s = p > 0 ? back(p) : 0;
+        props += `<text transform="translate(${170 + j * 20} ${-10 - j * 22}) rotate(${10 - j * 6}) scale(${s})" font-family="Black" font-size="26" fill="#FF6A3D">${w}</text>`;
+      });
+    }
+
+    // --- assemble the Canap'
+    const body = `<g transform="translate(${tx} ${ty}) rotate(${rot} 120 182) translate(120 182) scale(${sx} ${sy}) translate(-120 -182)">${canap(f, remoteRot, chipsRot, chipsDown)}${bar}</g>`;
+    const shadow = `<ellipse cx="120" cy="186" rx="${100 * sx}" ry="8" fill="#000" opacity="0.18"/>`;
+    const zc = `translate(120 120) scale(${zoom}) translate(-120 -120)`;
+    $('fg').innerHTML = `<g transform="translate(${OX} ${OY}) scale(${K}) ${zc}">${shadow}${body}${props}</g>`;
+    $('bg').innerHTML = bg;
+
+    // --- day 12 banner
+    const bIn = easeOut(seg(t, BEATS.BANNER, BEATS.BANNER + 0.35)), bOut = seg(t, 11.0, 11.3);
+    $('banner').style.transform = `translateY(${(1 - bIn) * -260 - bOut * 260}px)`;
+    $('banner').style.opacity = t >= BEATS.BANNER && bOut < 1 ? 1 : 0;
+    $('title').style.opacity = t >= BEATS.BANNER + 0.2 && t < 11.2 ? 0 : 1;
+
+    // --- day 13 "bouge" bubbles: pop in, fly off when the bar lands
+    BEATS.BUB.forEach((a, j) => {
+      const el = $('u' + j), p = seg(t, a, a + 0.28), out = seg(t, BEATS.IMPACT, BEATS.IMPACT + 0.4);
+      el.style.opacity = t >= a && out < 1 ? 1 : 0;
+      el.style.transform = `translate(${out * (j === 1 ? 500 : -500)}px, ${-out * 200}px) rotate(${(j - 1) * 5 + out * 30}deg) scale(${p > 0 ? back(p) : 0})`;
+    });
+
+    // --- screen shake on impact
+    $('world').style.transform = shake > 0.3 ? `translate(${Math.sin(t * 90) * shake}px, ${Math.cos(t * 70) * shake * 0.6}px)` : '';
   };
   window.render(0);
 </script>
