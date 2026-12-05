@@ -76,7 +76,7 @@ function page(title: string, heading: string, body: string, depth: number): stri
 <h1>${esc(heading)}</h1>
 <nav>${NAV.map(([label, url]) => `<a href="${url}"${label === title ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('')}</nav>
 ${body}
-<footer>${esc(APP_NAME)} · le jeu de muscu entre potes.</footer>
+<footer>${esc(APP_NAME)} · l’app pour ne plus lâcher la salle avec tes potes.</footer>
 </main>
 </body>
 </html>
@@ -98,7 +98,7 @@ const support: LegalSection[] = [
   {
     title: 'C’est quoi ?',
     body: [
-      `${APP_NAME} est un jeu de motivation entre potes : chaque séance de muscu validée charge un disque sur la barre de ta team, et chaque semaine ratée vaut une carte SKIP signée le Canap’.`,
+      `${APP_NAME} est une app pour ne plus lâcher la salle de sport : avec tes potes, chacun se fixe un nombre de séances par semaine, l’app voit toute seule quand tu es à ta salle, et si tu sèches, ta team le sait.`,
     ],
   },
   {
@@ -136,9 +136,9 @@ function joinPage(): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ta team t’attend · ${esc(APP_NAME)}</title>
-<meta name="description" content="Un pote t’invite dans sa team sur ${esc(APP_NAME)}, le jeu de muscu entre potes.">
+<meta name="description" content="Un pote t’invite dans sa team sur ${esc(APP_NAME)}, l’app pour ne plus lâcher la salle avec tes potes.">
 <meta property="og:title" content="Ta team t’attend sur ${esc(APP_NAME)}">
-<meta property="og:description" content="Chaque séance charge la barre de la team. Chaque skip finit en carte pour le Canap’.">
+<meta property="og:description" content="L’app pour ne plus lâcher la salle : si tu sèches, tes potes le savent.">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
@@ -172,7 +172,7 @@ function joinPage(): string {
 <div class="brand">${esc(APP_WORDMARK)}<span>.</span></div>
 <p class="eyebrow">Invitation</p>
 <h1>TA TEAM T’ATTEND<span class="dot">.</span></h1>
-<p class="lead">Un pote t’invite dans sa team. Chaque séance charge la barre de la team, chaque skip finit en carte pour le Canap’.</p>
+<p class="lead">Un pote t’invite dans sa team pour ne plus lâcher la salle : chacun choisit son nombre de séances par semaine, et si quelqu’un sèche, toute la team le sait.</p>
 <div class="code" id="codebox">
   <small>Ton code d’invitation</small>
   <strong id="code">····-····</strong>

@@ -569,6 +569,11 @@ Commence maintenant par la phase 1. Avant d'écrire du code, résume-moi en 10 l
 - Vidéo IA (`design/marketing/video-ia/`) : plans Kling en HDR (HLG) → convertis en SDR BT.709 par `scripts/edit_ia.sh`, sinon l'iPhone affiche l'orange en rouge. Textes placés sous la barre de recherche TikTok (zone du haut à éviter, comme le bas et la droite).
 - Toutes les vidéos et légendes : `design/marketing/STRATEGIE.md`.
 
+### Message recentré (05/12/2026)
+- Une seule phrase partout : **« l'app pour ne plus lâcher la salle : si tu sèches, tes potes le savent »** (référence : `design/marketing/MESSAGE.md`). On explique d'abord à quoi ça sert, puis comment, et le jeu (barre, disques, Canap') en dernier. « Skip » et « spot » ne servent plus à expliquer (« sécher », « relancer »).
+- App (prochain build) : pages d'accueil réécrites (`src/domain/welcome.ts`). Site public régénéré (accueil, page d'invitation). Captures App Store v3 : `design/marketing/store-screens/v3/jpg-1206/`. Textes App Store (sous-titre, texte promo, description) à coller depuis `MESSAGE.md`.
+- Pas encore changé (demande un build + redéploiement) : le bouton « Spot » et la notif « {pseudo} te spot » dans l'app.
+
 ### Reste à faire de ton côté
 1. **Expo / EAS** : ✅ projet `@noskip-app/noskip` créé (id dans `app.config.ts`) ; recopier les variables de `.env` dans les environnements EAS ; premier `eas build --profile development`.
 2. **Apple** : ✅ compte Developer actif, Team ID `6PFWK3G845`, identifiant d'app `com.noskipapp.app`, clé APNs créée par EAS (13/11/2026), premier build envoyé sur TestFlight.

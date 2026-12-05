@@ -31,6 +31,13 @@
 <script>
   // [kicker, title, raw capture, sub line, floating notification]
   const SHOTS = {
+    // v3 (05/12/2026): one message everywhere, « l'app pour ne plus lâcher la salle : si tu sèches, tes potes le savent ».
+    v3team: ['POUR NE PLUS LÂCHER LA SALLE', 'Si tu sèches, <span class="o">tes potes le savent.</span>', 'dev_store_screen_team.png', 'Chacun choisit ses séances de la semaine. La team voit qui tient.', 'Sam a fait sa séance ✅ Plus que toi.'],
+    v3session: ['RIEN À FAIRE', 'L’app voit quand <span class="o">t’es à la salle.</span>', 'dev_store_screen_session.png', '40 min sur place = séance comptée. Ta position reste sur ton téléphone.', 'Séance comptée ✅ Ta team est prévenue.'],
+    v3skip: ['DIMANCHE, 20 H', 'Objectif raté&nbsp;? <span class="o">Toute ta team le sait.</span>', 'dev_poster.png', 'Ta carte part chez tes potes. Ils peuvent te relancer avant.', 'Lou a séché la salle cette semaine 👀'],
+    v3chat: ['ENTRE POTES', 'On se relance. <span class="o">On se chambre.</span>', 'dev_store_screen_chat.png'],
+    v3lifter: ['TA PROGRESSION', 'Tu tiens.<br><span class="o">Ça se voit.</span>', 'dev_lifter.png'],
+    v3shop: ['LA BOUTIQUE', 'Des cartes <span class="o">qui piquent.</span>', 'dev_shop.png'],
     skipfirst: ['DIMANCHE, 20 H', 'Tu skip la salle ? <span class="o">Toute ta team le sait.</span>', 'dev_poster.png', 'Objectif raté = ta carte SKIP envoyée à tes potes.', 'SKIP. Lou a choisi le canap’.'],
     teamfirst: ['VA À LA SALLE EN TEAM', 'Chaque séance <span class="o">charge la barre.</span>', 'dev_store_screen_team.png', 'Toi et tes potes, une barre commune. Personne ne lâche.', 'Sam vient de charger 20 kg 💪'],
     sessionfirst: ['ZÉRO BOUTON', 'T’es à la salle ? <span class="o">L’app le voit.</span>', 'dev_store_screen_session.png', '40 min sur place = séance validée. Ta position reste privée.', 'Séance validée · +20 kg pour la team'],

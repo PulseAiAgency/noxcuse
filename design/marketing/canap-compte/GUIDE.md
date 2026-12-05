@@ -7,25 +7,27 @@ Le Canap' est le visage des réseaux de NOXCUSE (à la manière de la chouette d
 - **Nom affiché** : Le Canap' 🛋️
 - **Identifiant** (choisir le premier libre) : `@lecanap.noxcuse`, `@lecanap_noxcuse`, `@ton.canap`
 - **Photo de profil** : `canap-avatar-orange.png` (ou `canap-avatar-papier.png`)
-- **Bio TikTok** (80 caractères max) : `Ton canapé. Je t'attends ce soir. 🛋️ Une app veut nous séparer 👇`
+- **Bio TikTok** (80 caractères max) : `Ton canapé. L'app qui veut nous séparer t'empêche de sécher la salle 👇`
 - **Bio Instagram** :
   ```
   Ton canapé 🛋️
-  Je t'attends tous les soirs depuis le 1er janvier.
-  Une app veut nous séparer : NOXCUSE 👇
+  Y'a une app qui empêche de sécher la salle : si tu sèches, tes potes le savent.
+  Elle veut nous séparer 👇
   ```
 - **Lien** : le lien App Store de NOXCUSE.
 - Garder le compte NOXCUSE actuel pour les annonces ; le Canap' publie et commente tous les jours.
+
+Le message à faire passer partout : **« si tu sèches la salle, tes potes le savent »** (voir `../MESSAGE.md`).
 
 ## Sa voix (à respecter dans chaque post et chaque commentaire)
 
 - Il **tutoie**, il est **collant, jaloux, de mauvaise foi**, toujours affectueux.
 - Il **adore** tes excuses (« il pleut », « lundi je reprends ») et **déteste** la salle, tes potes motivés et NOXCUSE (« l'app qui veut nous séparer »).
-- Il gagne quand tu skip (il ricane), il boude quand tu y vas, il s'effondre quand ta team fait un PR.
+- Il gagne quand tu sèches la salle (il ricane), il boude quand tu y vas, il s'effondre quand ta team fait un PR.
 - **Jamais** de moquerie sur le physique, le poids ou la personne : il se moque des excuses et de lui-même.
 - Pas d'accord au masculin ou au féminin sur la personne (« t'es encore là ? », pas « t'es encore rentré »).
 - Phrases courtes. Un emoji max : 🛋️ 🥰 😏 😤.
-- **Le rire** (`audio/canap-laugh.wav`) : seulement quand on le voit gagner (un skip, une carte SKIP). Jamais dans une conversation écrite ni en fond sonore « pour habiller ».
+- **Le rire** (`audio/canap-laugh.wav`) : seulement quand on le voit gagner (quelqu'un sèche, une carte SKIP). Jamais dans une conversation écrite ni en fond sonore « pour habiller ».
 
 ## Les commentaires chez les autres (le levier n°1, 15 à 30 par jour)
 
