@@ -306,3 +306,8 @@ Sources : `video-matin-soir/index.html`, sons `python3 mix_matin_soir.py ../audi
 
 ## Le compte du Canap' (05/12/2026) — `canap-compte/`
 La mascotte devient le visage des réseaux (à la manière de Duolingo) : photo de profil, bio, voix du personnage, commentaires types à poster chez les gros comptes fitness (le levier gratuit n°1 pour un compte neuf), formats quotidiens et défi de janvier. Tout est dans `canap-compte/GUIDE.md`. Première vidéo : `canap-compte/canap-salut.mp4` (« Salut. C'est moi, ton canapé… Mais y'a une app qui veut nous séparer. NOXCUSE… Alors désinstalle-la. Je t'attends ce soir 🛋️ »).
+
+## Vidéo 24 — « Le journal du Canap' » (compte du Canap', 05/12/2026)
+- `canap-journal/canap-journal.mp4` (21 s) : pages de journal intime qui se tournent, le Canap' change d'humeur en bas. Jour 1 « Mon humain a pris un abonnement à la salle de sport. Je suis pas inquiet. » → jour 9 « Il pleut. Soirée avec moi. » (il ricane) → jour 12 « Une app sur son téléphone : NOXCUSE. » → jour 13 la barre lui tombe dessus → jour 31 « Je cherche quelqu'un de nouveau. Toi, peut-être ? 🛋️ » + vrai rire.
+- Légende : « Le journal intime de ton canapé. Il est à quel jour, le tien ? 🛋️ #salledesport #muscu #motivation #gymtok »
+- Commentaire épinglé du Canap' : « Dis-moi à quel jour t'en es. Je t'attends. 😏 »

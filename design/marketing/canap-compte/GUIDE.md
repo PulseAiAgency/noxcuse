@@ -46,7 +46,7 @@ Réponses types (à adapter à la vidéo) :
 
 1. **« Salut, c'est ton canapé »** : `canap-salut.mp4` (première vidéo à publier).
 2. **Le Canap' réagit** : il « réagit » (bulle + humeur) à une vidéo motivation en duo/stitch. « Non. Non. NON. Retourne t'asseoir. »
-3. **Le journal du Canap'** : « Jour 34 : il est parti à la salle. J'ai froid. » / « Jour 35 : il est revenu. Je fais la tête. »
+3. **Le journal du Canap'** : `../canap-journal/canap-journal.mp4` (21 s, du jour 1 au jour 31). Suite possible : « Jour 34 : il est parti à la salle. J'ai froid. » / « Jour 35 : il est revenu. Je fais la tête. »
 4. **Le Canap' lit tes excuses** : il lit les commentaires « ma pire excuse » et les note sur 10.
 5. **Le Canap' contre NOXCUSE** : il découvre une notif « Alex vient de charger 20 kg » et s'effondre.
 6. **Dimanche 20 h** : il ricane en montrant une carte SKIP (avec l'accord du joueur) : « Une de plus pour moi. »
@@ -60,4 +60,5 @@ Le Canap' lance le défi : « Je vous parie que vous tenez pas janvier. Prouvez-
 
 - `canap-avatar-orange.png`, `canap-avatar-papier.png` : photos de profil 1080×1080 (lisibles dans le cercle).
 - `canap-salut.mp4` : vidéo de présentation (12 s).
+- `../canap-journal/canap-journal.mp4` : « Le journal du Canap' » (21 s) ; sons `python3 mix_canap_journal.py ../audio`.
 - Sources : `index.html` (vidéo), `avatar.html` + `render.cjs` (photos), sons `python3 mix_canap_intro.py ../audio` depuis `scripts/`.
