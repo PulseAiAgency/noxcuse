@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Canap' · vidéo « Ce que ton canapé entend tous les soirs »</title>
+<style>
+  /* The couch, close up, hears your excuses and answers each one deadpan. Safe area: below 380, above the bottom 380, left of the right 150.
+     The first frame already shows an excuse (hook). Neutral wording: no gendered agreement on the viewer. */
+  @font-face { font-family: Black; src: url(Archivo-Black.ttf); }
+  @font-face { font-family: Wide; src: url(Archivo-ExpandedExtraBold.ttf); }
+  @font-face { font-family: Semi; src: url(Archivo-SemiBold.ttf); }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #ECECE8; color: #0E0E0F; font-family: Semi, sans-serif; }
+  .abs { position: absolute; }
+  svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #floor { left: 0; right: 0; top: 1760px; bottom: 0; background: #DEDED8; }
+  #cap { left: 40px; right: 150px; top: 400px; text-align: center; z-index: 5; font-family: Inter, sans-serif; }
+  #cap span { display: inline; background: #fff; color: #111; font-weight: 700; font-size: 42px; line-height: 1.5; padding: 6px 16px; border-radius: 12px; white-space: nowrap; }
+  #count { left: 0; right: 150px; top: 486px; text-align: center; font-family: Wide; font-size: 30px; color: #8A8B90; letter-spacing: 1px; }
+  .ex { left: 50px; right: 160px; top: 550px; text-align: center; z-index: 6; }
+  .ex span { display: inline-block; background: #FFFFFF; border: 5px solid #0E0E0F; border-radius: 30px; padding: 18px 34px; font-family: Black; font-size: 70px; line-height: 1.12; letter-spacing: -1px; box-shadow: 8px 8px 0 #0E0E0F; }
+  .ex b { display: block; font-family: Wide; font-size: 26px; color: #8A8B90; margin-bottom: 6px; letter-spacing: 2px; font-weight: normal; }
+  .rep { left: 40px; right: 160px; top: 850px; text-align: center; z-index: 7; transform-origin: 50% 50%; }
+  .rep span { display: inline-block; background: #0E0E0F; color: #F5F5F0; border-radius: 30px; padding: 22px 36px; font-family: Black; font-size: 84px; line-height: 1.08; letter-spacing: -1.5px; }
+  .rep span em { font-style: normal; color: #FF6A3D; }
+  #end { left: 50px; right: 160px; top: 640px; text-align: center; z-index: 8; }
+  #end span { display: inline-block; background: #FF6A3D; color: #0E0E0F; border: 5px solid #0E0E0F; border-radius: 34px; padding: 26px 36px; font-family: Black; font-size: 76px; line-height: 1.08; letter-spacing: -1.5px; box-shadow: 10px 10px 0 #0E0E0F; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="abs" id="floor"></div>
+  <svg class="layer" id="fg" viewBox="0 0 1080 1920"></svg>
+  <div class="abs" id="cap"><span>ce que ton canapé entend tous les soirs</span></div>
+  <div class="abs" id="count"></div>
+  <div id="rounds"></div>
+  <div class="abs" id="end"><span>C’est quoi la tienne ?<br>Je la note sur 10.</span></div>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const back = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+
+  // [start, excuse, reply]. The reply lands REPLY seconds after the excuse. Round 1 is on screen from frame 0.
+  const ROUNDS = [
+    [0.0, 'J’ai zéro énergie ce soir.', 'T’as fait <em>3 000</em> pas.'],
+    [2.7, 'J’irai demain matin.', 'T’as jamais vu ton réveil avant <em>8 h</em>.'],
+    [5.6, 'Il pleut.', 'La salle a un <em>toit</em>.'],
+    [8.1, 'J’ai mangé trop tard.', 'Il est <em>18 h</em>.'],
+    [10.8, 'Lundi je reprends.', 'On est <em>mardi</em>.'],
+  ];
+  const REPLY = 0.9, END = 13.9;
+  window.ROUNDS = ROUNDS.map((r) => r[0]);
+  window.REPLY = REPLY; window.END = END;
+  window.DURATION = 17.0;
+  $('rounds').innerHTML = ROUNDS.map(([, e, r], i) =>
+    `<div class="abs ex" id="e${i}"><span><b>TOI</b>«&nbsp;${e.replace(/ ([.?!])/g, '&nbsp;$1').replace(/ (\S+)$/, '&nbsp;$1')}&nbsp;»</span></div><div class="abs rep" id="r${i}"><span>${r}</span></div>`).join('');
+
+  // Canap' coordinates: viewBox 240×200 units. Close-up: big, low, arms partly out of frame.
+  const K = 1180 / 240, OX = (1080 - 1180) / 2 - 40, OY = 1000;
+
+  const eye = (cx, cy, lid, dx, dy, closed, bodyCol) => {
+    const sy = closed ? 0.12 : 1;
+    return `<g transform="translate(${cx} ${cy}) scale(1 ${sy}) translate(${-cx} ${-cy})">
+      <ellipse cx="${cx}" cy="${cy}" rx="14" ry="12" fill="#F4F4EF"/>
+      <circle cx="${cx + dx}" cy="${cy + dy}" r="5" fill="#111214"/>
+      <rect x="${cx - 15}" y="${cy - 13}" width="30" height="${lid + 1}" fill="${bodyCol}"/>
+      <line x1="${cx - 14}" y1="${cy - 12 + lid}" x2="${cx + 14}" y2="${cy - 12 + lid}" stroke="#F5F5F0" stroke-width="2.5"/></g>`;
+  };
+
+  // face: {mood, lid, dx, dy, blinkL, blinkR, mouth}
+  const canap = (f, remoteRot, chipsRot, chipsDown) => {
+    const sad = f.mood === 'sad';
+    const back = sad ? '#262626' : '#2B2B2B', seat = sad ? '#1C1C1C' : '#1F1F1F', arm = sad ? '#333333' : '#3A3A3A';
+    let face = '';
+    const cy = sad ? 80 : 78;
+    if (f.mood === 'crushed') {
+      face = `<path d="M88 70 L108 88 M108 70 L88 88 M132 70 L152 88 M152 70 L132 88" stroke="#F4F4EF" stroke-width="5" stroke-linecap="round"/>
+        <path d="M104 106 Q120 100 136 106" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M122 106 Q126 ${118 + f.tongue} 132 107" fill="#E57373"/>`;
+    } else {
+      const brows = {
+        idle: '',
+        smug: '<path d="M84 60 Q98 52 112 60" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M128 64 Q142 64 156 60" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+        sad: '<path d="M86 58 Q100 62 112 66" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M128 66 Q140 62 154 58" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+        deadpan: '<path d="M84 62 L112 62" stroke="#F5F5F0" stroke-width="3.5" stroke-linecap="round"/><path d="M128 62 L156 60" stroke="#F5F5F0" stroke-width="3.5" stroke-linecap="round"/>',
+        scared: '<path d="M86 56 Q98 48 112 54" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M128 54 Q142 48 154 56" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+      }[f.brows || f.mood];
+      const m = f.mouth;
+      const mouth = {
+        idle: '<path d="M108 104 Q120 109 134 104" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+        smug: `<path d="M100 98 Q120 ${118 + m} 144 96 Q122 ${108 + m * 0.5} 100 98 Z" fill="#F5F5F0"/>`,
+        sad: `<path d="M106 ${110 + m} Q120 100 136 ${110 + m}" stroke="#F5F5F0" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+        flat: '<path d="M108 106 L134 104" stroke="#F5F5F0" stroke-width="3.5" stroke-linecap="round"/>',
+        scared: `<ellipse cx="120" cy="106" rx="${6 + m}" ry="${7 + m * 1.4}" fill="#0E0E0F" stroke="#F5F5F0" stroke-width="3"/>`,
+      }[f.mouthKind || f.mood];
+      face = brows + eye(98, cy, f.lid, f.dx, f.dy, f.blinkL, back) + eye(142, cy, f.lid, f.dx, f.dy, f.blinkR, back) + mouth;
+    }
+    const remote = f.mood === 'crushed' ? '' : `<g transform="rotate(${remoteRot} 27 110)"><rect x="20" y="80" width="14" height="32" rx="5" fill="#26282D"/><circle cx="27" cy="88" r="3" fill="#FF6A3D"/></g>`;
+    const chips = f.mood === 'crushed' ? ''
+      : chipsDown ? '<rect x="198" y="132" width="28" height="36" rx="5" fill="#B84A28" transform="rotate(80 212 150)"/>'
+      : `<g transform="rotate(${chipsRot} 210 90)"><rect x="196" y="54" width="28" height="36" rx="5" fill="#FF6A3D" transform="rotate(12 210 72)"/><rect x="198" y="64" width="24" height="7" fill="#0E0F11" transform="rotate(12 210 72)"/></g>`;
+    return `<rect x="44" y="160" width="14" height="22" rx="3" fill="#111111"/><rect x="182" y="160" width="14" height="22" rx="3" fill="#111111"/>
+      <rect x="40" y="28" width="160" height="104" rx="36" fill="${back}"/>
+      ${f.mood === 'crushed' ? '' : `<circle cx="70" cy="52" r="4" fill="${seat}"/><circle cx="170" cy="52" r="4" fill="${seat}"/>`}
+      <rect x="30" y="112" width="180" height="52" rx="20" fill="${seat}"/>
+      <line x1="120" y1="116" x2="120" y2="160" stroke="#141414" stroke-width="2"/>
+      <rect x="12" y="88" width="42" height="80" rx="20" fill="${arm}"/><rect x="186" y="88" width="42" height="80" rx="20" fill="${arm}"/>
+      ${face}${remote}${chips}`;
+  };
+
+
+
+  window.render = (t) => {
+    let cur = -1;
+    ROUNDS.forEach(([a], i) => { if (t >= a) cur = i; });
+    const ended = t >= END;
+    ROUNDS.forEach(([a], i) => {
+      const next = ROUNDS[i + 1] ? ROUNDS[i + 1][0] : END;
+      const on = t >= a && t < next;
+      const pe = a === 0 ? 1 : easeOut(seg(t, a, a + 0.2));
+      const e = $('e' + i), r = $('r' + i);
+      e.style.opacity = on ? 1 : 0;
+      e.style.transform = `translateY(${(1 - pe) * -30}px) scale(${0.9 + 0.1 * pe})`;
+      const pr = seg(t, a + REPLY, a + REPLY + 0.22);
+      r.style.opacity = on && pr > 0 ? 1 : 0;
+      r.style.transform = `scale(${pr > 0 ? back(pr) : 0}) rotate(${-2 + (i % 2) * 4}deg)`;
+    });
+    $('count').textContent = ended ? '' : `EXCUSE ${cur + 1} / ${ROUNDS.length}`;
+    const pEnd = seg(t, END, END + 0.3);
+    $('end').style.opacity = ended ? 1 : 0;
+    $('end').style.transform = `scale(${pEnd > 0 ? back(pEnd) : 0})`;
+
+    // --- the Canap': listens (looks up at the excuse), then answers deadpan (half-closed eyes, flat mouth, a little lean).
+    const a = ended ? END : ROUNDS[cur][0], k = t - a;
+    const replied = !ended && k >= REPLY;
+    const f = { mood: 'idle', lid: 11, dx: 2, dy: 2, blinkL: false, blinkR: false, mouth: 0, tongue: 0 };
+    let sx = 1, sy = 1 + Math.sin(t * 2.2) * 0.015, tx = 0, rot = 0, remoteRot = 0, chipsRot = 0;
+    if (ended) {
+      f.mood = 'smug'; f.dx = 4; f.dy = 4; f.lid = 12;
+      f.blinkR = t > END + 0.9 && t < END + 1.3;   // a wink to the viewer
+      rot = Math.sin(seg(t, END, END + 0.5) * Math.PI) * -3;
+    } else if (!replied) {
+      // listening: eyes up toward the excuse, one slow blink
+      f.dx = 0; f.dy = -5; f.lid = 6;
+      f.blinkL = f.blinkR = k > 0.45 && k < 0.57;
+    } else {
+      const q = k - REPLY;
+      f.mood = 'smug'; f.brows = 'deadpan'; f.mouthKind = 'flat'; f.lid = 15; f.dx = 4; f.dy = 4;
+      if (cur === 4) { f.brows = undefined; f.mouthKind = undefined; f.lid = 13; }   // the last one: full smug
+      const sp = Math.exp(-6 * q) * Math.cos(20 * q);
+      sy -= 0.08 * sp; sx += 0.05 * sp;
+      tx = Math.sin(seg(q, 0, 0.3) * Math.PI) * -8;
+      remoteRot = q < 0.25 ? -16 : 0;   // he zaps: excuse dismissed
+    }
+    const body = `<g transform="translate(${tx} 0) rotate(${rot} 120 182) translate(120 182) scale(${sx} ${sy}) translate(-120 -182)">${canap(f, remoteRot, chipsRot, false)}</g>`;
+    $('fg').innerHTML = `<g transform="translate(${OX} ${OY}) scale(${K})"><ellipse cx="120" cy="186" rx="100" ry="8" fill="#000" opacity="0.18"/>${body}</g>`;
+  };
+  window.render(0);
+</script>
+</body>
+</html>

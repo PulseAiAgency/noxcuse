@@ -315,3 +315,8 @@ La mascotte devient le visage des réseaux (à la manière de Duolingo) : photo 
 ## Vidéo 25 — « Ton canapé quand tu pars à la salle » (05/12/2026)
 - `video-canap-ex/canap-ex.mp4` (18,5 s) : texte « POV : ton canapé a ton numéro 😭 », dès la 1re image un message est là puis le canapé spamme (« tu vas où » / « avec ton sac » / « LA SALLE ?? » / « ??? » en 1 s, téléphone qui vibre). Capture de conversation, le canapé écrit comme un ex jaloux (« elle a quoi de plus que moi », « y'a des MACHINES là-bas »… « …t'es encore dans l'entrée ? », « je savais 🛋️ »). Chute : une notif NOXCUSE « Karim te spot : bouge à la salle ! » arrive, le canapé : « c'est qui Karim » / « bloque-le ». L'app n'apparaît que dans cette notif.
 - Légende : « tague celui dont le canap gagne à chaque fois 🛋️ #salledesport #muscu #gymtok #motivation »
+
+## Vidéo 26 — « Ce que ton canapé entend tous les soirs » (05/12/2026)
+- `video-canap-excuses/canap-excuses.mp4` (17 s) : le Canap' en gros plan écoute 5 excuses (« J'ai zéro énergie ce soir. » → « T'as fait 3 000 pas. », « J'irai demain matin. » → « T'as jamais vu ton réveil avant 8 h. », « Il pleut. » → « La salle a un toit. », « J'ai mangé trop tard. » → « Il est 18 h. », « Lundi je reprends. » → « On est mardi. ») et répond, blasé, avec un buzzer de jeu télé. Fin : « C'est quoi la tienne ? Je la note sur 10. » Hook : la 1re excuse est à l'écran dès la 1re image. Pas de rire.
+- Légende : « dis-moi la tienne, je la note sur 10 🛋️ #salledesport #muscu #gymtok #motivation »
+- Répondre à chaque commentaire avec une note (« 3/10, déjà entendue mardi 🛋️ ») ; les meilleures → vidéo réponse.
