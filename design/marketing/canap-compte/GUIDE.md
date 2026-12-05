@@ -25,6 +25,7 @@ Le Canap' est le visage des réseaux de NOXCUSE (à la manière de la chouette d
 - **Jamais** de moquerie sur le physique, le poids ou la personne : il se moque des excuses et de lui-même.
 - Pas d'accord au masculin ou au féminin sur la personne (« t'es encore là ? », pas « t'es encore rentré »).
 - Phrases courtes. Un emoji max : 🛋️ 🥰 😏 😤.
+- **Le rire** (`audio/canap-laugh.wav`) : seulement quand on le voit gagner (un skip, une carte SKIP). Jamais dans une conversation écrite ni en fond sonore « pour habiller ».
 
 ## Les commentaires chez les autres (le levier n°1, 15 à 30 par jour)
 

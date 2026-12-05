@@ -10,8 +10,5 @@ MSGS = (0.9, 2.2, 3.4, 5.0, 6.9, 9.6, 12.3, 13.9, 17.4, 18.4)
 m = Mix(20.5, sys.argv[1])
 for t in MSGS:
     m.at(t, pop(760), 0.45)
-clip = laugh[: int(len(laugh) * 0.6)].copy()
-clip[-8000:] *= np.linspace(1, 0, 8000)
-m.at(14.1, clip, 0.5)  # « je savais »
 m.notif(15.3, 0.9)
 m.write("sfx-canap-ex.wav")
