@@ -313,5 +313,5 @@ La mascotte devient le visage des réseaux (à la manière de Duolingo) : photo 
 - Commentaire épinglé du Canap' : « Dis-moi à quel jour t'en es. Je t'attends. 😏 »
 
 ## Vidéo 25 — « Ton canapé quand tu pars à la salle » (05/12/2026)
-- `video-canap-ex/canap-ex.mp4` (20 s) : capture de conversation, le canapé écrit comme un ex jaloux (« elle a quoi de plus que moi », « y'a des MACHINES là-bas »… « …t'es encore dans l'entrée ? », « je savais 🛋️ »). Chute : une notif NOXCUSE « Karim te spot : bouge à la salle ! » arrive, le canapé : « c'est qui Karim » / « bloque-le ». L'app n'apparaît que dans cette notif.
+- `video-canap-ex/canap-ex.mp4` (18,5 s) : texte « POV : ton canapé a ton numéro 😭 », dès la 1re image un message est là puis le canapé spamme (« tu vas où » / « avec ton sac » / « LA SALLE ?? » / « ??? » en 1 s, téléphone qui vibre). Capture de conversation, le canapé écrit comme un ex jaloux (« elle a quoi de plus que moi », « y'a des MACHINES là-bas »… « …t'es encore dans l'entrée ? », « je savais 🛋️ »). Chute : une notif NOXCUSE « Karim te spot : bouge à la salle ! » arrive, le canapé : « c'est qui Karim » / « bloque-le ». L'app n'apparaît que dans cette notif.
 - Légende : « tague celui dont le canap gagne à chaque fois 🛋️ #salledesport #muscu #gymtok #motivation »
