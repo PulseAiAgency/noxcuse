@@ -151,3 +151,42 @@ def click():
     """Finger tap on glass."""
     t = np.arange(int(SR * 0.04)) / SR
     return np.sin(2 * np.pi * 2400 * t) * np.exp(-t * 260) * 0.45
+
+
+def _formant_gain(freqs, formants):
+    g = np.zeros_like(freqs, dtype=float)
+    for f, bw, a in formants:
+        g += a * np.exp(-((freqs - f) / bw) ** 2)
+    return g
+
+
+def snicker(bursts=5, f0=235.0, seed=4):
+    """The Canap's sly « hé hé hé »: breathy h + voiced « è » bursts, pitch going down
+    (additive formant synthesis, no sample)."""
+    rng = np.random.default_rng(seed)
+    vowel = ((560, 110, 1.0), (1850, 160, 0.55), (2650, 220, 0.3), (3500, 300, 0.12))
+    gap, dur = 0.155, 0.12
+    out = np.zeros(int(SR * (gap * bursts + 0.4)))
+    for k in range(bursts):
+        s0 = int(SR * (k * gap + rng.uniform(-0.008, 0.008)))
+        n = int(SR * dur)
+        t = np.arange(n) / SR
+        base = f0 * (1 - 0.05 * k) * (1 - 0.12 * t / dur)      # each « hé » a bit lower, gliding down
+        base *= 1 + 0.01 * np.sin(2 * np.pi * 6 * t)            # tiny vibrato
+        phase = 2 * np.pi * np.cumsum(base) / SR
+        voice = np.zeros(n)
+        for h in range(1, 40):
+            fh = base * h
+            amp = _formant_gain(fh, vowel) / h ** 0.35
+            voice += amp * np.sin(h * phase)
+        venv = np.clip((t - 0.018) / 0.012, 0, 1) * np.exp(-np.clip(t - 0.03, 0, None) * 22)
+        # Breathy « h »: noise shaped by the same vowel, before and under the voice.
+        noise = rng.normal(0, 1, n)
+        spec = np.fft.rfft(noise)
+        spec *= _formant_gain(np.fft.rfftfreq(n, 1 / SR), vowel) + 0.05
+        breath = np.fft.irfft(spec, n)
+        breath /= np.max(np.abs(breath)) + 1e-9
+        benv = np.exp(-t * 30) * 0.5
+        burst = voice / (np.max(np.abs(voice)) + 1e-9) * venv + breath * benv
+        out[s0:s0 + n] += burst * (1 - 0.1 * k)
+    return room(out, 0.12) * 0.6
