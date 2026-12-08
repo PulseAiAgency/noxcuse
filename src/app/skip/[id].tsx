@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { skipLineText } from '../../../content/skip-lines';
+import { DareCard } from '@/components/DareCard';
 import { StyledPoster } from '@/components/posters/StyledPoster';
 import { Button } from '@/components/ui/Button';
 import { ErrorNote } from '@/components/ui/ErrorNote';
@@ -17,7 +18,7 @@ import { weekShortLabel } from '@/domain/weekClose';
 import { feedback } from '@/features/feedback/feedback';
 import { useProfile } from '@/features/profile/api';
 import { shareSkipPoster } from '@/features/weeks/shareSkip';
-import { useCountSkipShare, useSkipCard } from '@/features/weeks/api';
+import { useCompleteDare, useCountSkipShare, useSkipCard } from '@/features/weeks/api';
 import { env } from '@/lib/env';
 import { toUserMessage } from '@/lib/errors';
 import { colors, minTouch, spacing } from '@/theme/tokens';
@@ -28,6 +29,7 @@ export default function SkipCardScreen() {
   const card = useSkipCard(id);
   const profile = useProfile();
   const countShare = useCountSkipShare();
+  const completeDare = useCompleteDare(id);
   const poster = useRef<ComponentRef<typeof View>>(null);
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
   // Height actually left for the poster between the header and the footer (measured).
@@ -110,17 +112,31 @@ export default function SkipCardScreen() {
 
       {data ? (
         <View style={styles.footer}>
+          {data.dare ? (
+            <DareCard
+              text={data.dare.text}
+              pseudo={data.player.pseudo}
+              isMine={isMine}
+              doneAt={data.dare.doneAt}
+              busy={completeDare.isPending}
+              onDone={() =>
+                completeDare.mutate(undefined, { onError: (err) => setError(toUserMessage(err)) })
+              }
+            />
+          ) : null}
           <Button
             label={sharing ? 'Préparation…' : 'PARTAGER EN STORY'}
             onPress={onShare}
             disabled={sharing}
             accessibilityHint="Crée une image 1080 × 1920 et ouvre le partage"
           />
-          <Text variant="caption" color={colors.muted} style={styles.hint}>
-            {isMine
-              ? "Assume. La semaine prochaine, c'est toi qui charges la barre."
-              : `Fais tourner. ${data.player.pseudo} s'en souviendra lundi.`}
-          </Text>
+          {data.dare ? null : (
+            <Text variant="caption" color={colors.muted} style={styles.hint}>
+              {isMine
+                ? "Assume. La semaine prochaine, c'est toi qui charges la barre."
+                : `Fais tourner. ${data.player.pseudo} s'en souviendra lundi.`}
+            </Text>
+          )}
           <PressableScale
             onPress={() => router.navigate('/boutique')}
             accessibilityRole="link"

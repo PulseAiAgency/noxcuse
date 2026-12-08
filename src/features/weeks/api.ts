@@ -1,4 +1,6 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+
+import { dareText } from '../../../content/dares';
 
 import { isPosterStyle } from '@/domain/shop';
 import { db } from '@/lib/supabase';
@@ -105,7 +107,7 @@ export function useSkipCard(cardId: string | undefined) {
         fetchRecap(weekId),
         db()
           .from('skip_cards')
-          .select('poster_style')
+          .select('poster_style, dare_id, dare_done_at')
           .eq('id', cardId as string)
           .maybeSingle(),
       ]);
@@ -113,7 +115,10 @@ export function useSkipCard(cardId: string | undefined) {
       const player = recap.players.find((p) => p.cardId === cardId);
       if (!player) throw new Error('not_found');
       const style = card.data?.poster_style;
-      return { recap, player, style: isPosterStyle(style) ? style : ('classic' as const) };
+      const dare = dareText(card.data?.dare_id)
+        ? { text: dareText(card.data?.dare_id) as string, doneAt: card.data?.dare_done_at ?? null }
+        : null;
+      return { recap, player, dare, style: isPosterStyle(style) ? style : ('classic' as const) };
     },
   });
 }
@@ -161,5 +166,17 @@ export function useCountSkipShare() {
       const { error } = await db().rpc('increment_skip_share', { p_card: cardId });
       if (error) throw error;
     },
+  });
+}
+
+/** The skipper marks their dare as done (the Canap' tells the team in the chat). */
+export function useCompleteDare(cardId: string | undefined) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const { error } = await db().rpc('complete_skip_dare', { p_card: cardId as string });
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['skip-card', cardId ?? 'none'] }),
   });
 }

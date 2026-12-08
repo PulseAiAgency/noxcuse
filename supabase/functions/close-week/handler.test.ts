@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 
 import { cronAuthorizer, formatKg } from '../_shared/cron.ts';
+import { DARE_IDS, DARE_TEXTS } from '../_shared/generated/dares.ts';
 import { SKIP_LINE_IDS, SKIP_LINE_PACKS } from '../_shared/generated/skipLineIds.ts';
 import type { PushMessage } from '../_shared/push.ts';
 import {
@@ -15,9 +16,10 @@ import {
 const SECRET = 's'.repeat(40);
 
 /** In-memory store with the same semantics as the SQL (idempotent close, one-shot claims). */
-function fakeStore(opts: { failTeam?: string } = {}) {
+function fakeStore(opts: { failTeam?: string; failDares?: boolean } = {}) {
   const state = {
     closed: new Map<string, Record<string, string>>(),
+    dares: new Map<string, { id: string; text: string }>(),
     claims: new Set<string>(),
     deleted: [] as string[][],
     closeCalls: 0,
@@ -62,6 +64,18 @@ function fakeStore(opts: { failTeam?: string } = {}) {
       if (newly) state.closed.set(team, lines);
       return Promise.resolve({ week_id: `week-${team}`, newly_closed: newly });
     },
+    recentDares: (team) => Promise.resolve(team === 't1' ? DARE_IDS.slice(0, 20) : []),
+    assignDares: (team, _week, dares) => {
+      if (opts.failDares) return Promise.reject(new Error('dares down'));
+      let n = 0;
+      for (const [user, dare] of Object.entries(dares)) {
+        const key = `${team}:${user}`;
+        if (state.dares.has(key)) continue;
+        state.dares.set(key, dare);
+        n += 1;
+      }
+      return Promise.resolve(n);
+    },
     pending: (step) =>
       Promise.resolve(
         [...state.closed.keys()]
@@ -85,7 +99,7 @@ function fakeStore(opts: { failTeam?: string } = {}) {
   return { store, state };
 }
 
-function setup(opts: { failTeam?: string } = {}) {
+function setup(opts: { failTeam?: string; failDares?: boolean } = {}) {
   const { store, state } = fakeStore(opts);
   const pushed: PushMessage[][] = [];
   const handler = createHandler({
@@ -141,7 +155,7 @@ Deno.test('closes every team with fresh, distinct lines, then pushes SKIP and PR
   assert.deepEqual(Object.keys(state.closed.get('t1')!), ['karim', 'maxime', 'sofiane']);
 
   const bodies = pushed.flat().map((m) => m.body);
-  assert.ok(bodies.includes("SKIP. Maxime a choisi le canap'."));
+  assert.ok(bodies.includes("SKIP. Maxime a choisi le canap'. Gage à la clé 🎯"));
   assert.ok(bodies.includes('PR DE LA TEAM ! 100 kg soulevés cette semaine 🏆'));
   const skip = pushed.flat().find((m) => m.data?.type === 'skip')!;
   assert.deepEqual(skip.data, { type: 'skip', card_id: 'c1', week_id: 'week-t1', team_id: 't1' });
@@ -182,7 +196,7 @@ Deno.test('recap at 20:05, once', async () => {
 });
 
 Deno.test('French copy', () => {
-  assert.equal(skipMessage(null), "SKIP. Un pote a choisi le canap'.");
+  assert.equal(skipMessage(null), "SKIP. Un pote a choisi le canap'. Gage à la clé 🎯");
   assert.equal(prMessage(12000), 'PR DE LA TEAM ! 12 000 kg soulevés cette semaine 🏆');
   assert.equal(
     recapMessage(0, null),
@@ -195,4 +209,33 @@ Deno.test('a team draws its members shop packs on top of the base lines', () => 
   const foot = SKIP_LINE_PACKS.foot;
   assert.ok(foot.length >= 10);
   for (const id of foot) assert.ok(!SKIP_LINE_IDS.includes(id), 'pack lines are not in the base');
+});
+
+Deno.test('gives each member a fresh dare with its text, once', async () => {
+  const { handler, state } = setup();
+  await handler(post({ step: 'close' }));
+  const t1 = ['karim', 'maxime', 'sofiane'].map((u) => state.dares.get(`t1:${u}`)!);
+  assert.equal(new Set(t1.map((d) => d.id)).size, 3);
+  for (const d of t1) {
+    assert.ok(!DARE_IDS.slice(0, 20).includes(d.id), 'recent dares are avoided');
+    assert.equal(d.text, DARE_TEXTS[d.id]);
+    assert.ok(d.text.length > 0);
+  }
+  const before = JSON.stringify([...state.dares]);
+  await handler(post({ step: 'close' }));
+  assert.equal(JSON.stringify([...state.dares]), before, 'replaying keeps the same dares');
+});
+
+Deno.test('a dare failure never blocks the closing nor the SKIP push', async () => {
+  const { handler, state, pushed } = setup({ failDares: true });
+  const body = await (await handler(post({ step: 'close' }))).json();
+  assert.equal(body.failed, 0);
+  assert.equal(body.closed, 3);
+  assert.equal(state.dares.size, 0);
+  assert.ok(pushed.flat().some((m) => m.data?.type === 'skip'));
+});
+
+Deno.test('the dare bank is big enough and every dare has a text', () => {
+  assert.ok(DARE_IDS.length >= 40);
+  for (const id of DARE_IDS) assert.ok(DARE_TEXTS[id].length > 10);
 });

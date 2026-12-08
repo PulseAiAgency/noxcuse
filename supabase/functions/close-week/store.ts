@@ -30,6 +30,15 @@ export function supabaseWeekStore(db: SupabaseClient): WeekStore {
       ),
     closeTeamWeek: (team, week, lines) =>
       call(db, 'svc_close_team_week', { p_team: team, p_week: week, p_lines: lines }),
+    recentDares: async (team, limit) =>
+      (
+        await call<{ dare_id: string }[]>(db, 'svc_recent_skip_dares', {
+          p_team: team,
+          p_limit: limit,
+        })
+      ).map((r) => r.dare_id),
+    assignDares: (team, week, dares) =>
+      call<number>(db, 'svc_assign_skip_dares', { p_team: team, p_week: week, p_dares: dares }),
     pending: async (step) =>
       (
         await call<{ week_id: string }[]>(db, 'svc_weeks_pending_notification', { p_step: step })

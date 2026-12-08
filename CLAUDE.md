@@ -574,6 +574,12 @@ Commence maintenant par la phase 1. Avant d'écrire du code, résume-moi en 10 l
 - App (prochain build) : pages d'accueil réécrites (`src/domain/welcome.ts`). Site public régénéré (accueil, page d'invitation). Captures App Store v3 : `design/marketing/store-screens/v3/jpg-1206/`. Textes App Store (sous-titre, texte promo, description) à coller depuis `MESSAGE.md`.
 - Pas encore changé (demande un build + redéploiement) : le bouton « Spot » et la notif « {pseudo} te spot » dans l'app.
 
+### Gage de la carte SKIP (08/12/2026, serveur déployé ; écran avec la 1.0.2)
+- À la clôture du dimanche, le Canap' tire un **gage** pour chaque carte SKIP (banque gratuite de 40 gages dans `content/dares.ts` : infinitif, neutres, sans danger ni humiliation physique ; pas de répétition des 20 derniers de la team). Il l'annonce dans le chat (« 🎯 Gage de X : … ») ; la notif devient « SKIP. X a choisi le canap'. Gage à la clé 🎯 ».
+- Carte SKIP : panneau « TON GAGE » / « GAGE DE X » sous l'affiche ; le joueur touche « GAGE FAIT ✅ » → ligne du Canap' dans le chat (« ✅ X a fait son gage. Dette réglée, le Canap' est déçu. »). Pas de preuve demandée : la team juge dans le chat.
+- Serveur : migration `…002300_skip_dares.sql` (`skip_cards.dare_id`, `dare_done_at`, `svc_recent_skip_dares`, `svc_assign_skip_dares`, `complete_skip_dare`), `close-week` v5 (un échec du tirage n'empêche jamais la clôture). 15 tests SQL, 3 tests Deno, vérifié par la simulation.
+- Plus tard possible : rappel du mercredi « X doit toujours un gage », gage sur l'image de la story, packs de gages en boutique.
+
 ### Reste à faire de ton côté
 1. **Expo / EAS** : ✅ projet `@noskip-app/noskip` créé (id dans `app.config.ts`) ; recopier les variables de `.env` dans les environnements EAS ; premier `eas build --profile development`.
 2. **Apple** : ✅ compte Developer actif, Team ID `6PFWK3G845`, identifiant d'app `com.noskipapp.app`, clé APNs créée par EAS (13/11/2026), premier build envoyé sur TestFlight.

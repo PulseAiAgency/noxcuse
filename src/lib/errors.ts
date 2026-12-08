@@ -53,6 +53,7 @@ const MESSAGES: Record<string, string> = {
   offline: 'Pas de réseau. Vérifie ta connexion et réessaie.',
   joker_already_used: 'Ton joker du mois est déjà grillé. Le prochain arrive le 1er.',
   goal_already_reached: 'Objectif déjà bouclé cette semaine : pas besoin de joker.',
+  no_dare: 'Pas de gage sur cette carte. Le Canap’ a été clément.',
   not_found: 'Introuvable. Ça a peut-être été supprimé.',
   skin_not_owned:
     'Ce skin n’est pas encore à toi. Si tu viens de l’acheter, patiente quelques secondes.',

@@ -524,6 +524,8 @@ export type Database = {
           created_at: string;
           shared_count: number;
           poster_style: string;
+          dare_id: string | null;
+          dare_done_at: string | null;
         };
         Insert: {
           id?: string;
@@ -534,6 +536,8 @@ export type Database = {
           created_at?: string;
           shared_count?: number;
           poster_style?: string;
+          dare_id?: string | null;
+          dare_done_at?: string | null;
         };
         Update: {
           id?: string;
@@ -544,6 +548,8 @@ export type Database = {
           created_at?: string;
           shared_count?: number;
           poster_style?: string;
+          dare_id?: string | null;
+          dare_done_at?: string | null;
         };
         Relationships: [
           {
@@ -1056,6 +1062,12 @@ export type Database = {
         };
         Returns: Database['public']['Tables']['user_gyms']['Row'][];
         SetofOptions: { from: '*'; to: 'user_gyms'; isOneToOne: false; isSetofReturn: true };
+      };
+      complete_skip_dare: {
+        Args: {
+          p_card: string;
+        };
+        Returns: string;
       };
       create_team: {
         Args: {

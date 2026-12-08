@@ -11,6 +11,7 @@
  * `SIM_DB_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres npm run simulate:week`
  * against `supabase start`. Never point it at production.
  */
+import { DARES } from '../content/dares.ts';
 import { SKIP_LINES } from '../content/skip-lines.ts';
 import {
   createHandler,
@@ -70,6 +71,15 @@ const store: WeekStore = {
   recentLines: async (team, limit) =>
     (await rows<{ line_id: string }>('svc_recent_skip_lines', `${lit(team)}, ${limit}`)).map(
       (r) => r.line_id,
+    ),
+  recentDares: async (team, limit) =>
+    (await rows<{ dare_id: string }>('svc_recent_skip_dares', `${lit(team)}, ${limit}`)).map(
+      (r) => r.dare_id,
+    ),
+  assignDares: (team, week, dares) =>
+    scalar<number>(
+      'svc_assign_skip_dares',
+      `${lit(team)}, ${lit(week)}, ${lit(JSON.stringify(dares))}::jsonb`,
     ),
   memberIds: async (team) =>
     (await rows<{ user_id: string }>('svc_team_member_ids', lit(team))).map((r) => r.user_id),
@@ -276,7 +286,7 @@ async function main() {
         await sql(
           `select coalesce(json_agg(c order by c.user_id), '[]') from public.skip_cards c where team_id = ${lit(team)};`,
         ),
-      ) as { user_id: string; line_id: string }[];
+      ) as { user_id: string; line_id: string; dare_id: string | null }[];
       console.log(`  — ${teamKey === 'main' ? 'team de 4' : 'duo'}`);
       check(w.closed_at !== null, 'semaine close');
       check(w.total_kg === model.totalKg, `kilos = ${model.totalKg}`, w.total_kg);
@@ -291,6 +301,10 @@ async function main() {
         'vannes tirées dans la banque',
       );
       check(new Set(cards.map((c) => c.line_id)).size === cards.length, 'vannes distinctes');
+      check(
+        cards.every((c) => DARES.some((d) => d.id === c.dare_id)),
+        'un gage tiré dans la banque par carte',
+      );
       check(w.machine_user_id === model.machine, 'Machine de la semaine');
       check(w.skipper_user_id === model.skipper, 'Skippeur de la semaine');
       check(w.is_team_pr === model.teamPr, `PR de la team : ${model.teamPr ? 'oui' : 'non'}`);
@@ -307,8 +321,8 @@ async function main() {
     const prPushes = pushed.filter((m) => m.data?.type === 'team_pr');
     check(skipPushes.length === MAIN.length, 'push SKIP à toute la team (4)', skipPushes.length);
     check(
-      skipPushes.every((m) => m.body === "SKIP. Maxime a choisi le canap'."),
-      "« SKIP. Maxime a choisi le canap'. »",
+      skipPushes.every((m) => m.body === "SKIP. Maxime a choisi le canap'. Gage à la clé 🎯"),
+      "« SKIP. Maxime a choisi le canap'. Gage à la clé 🎯 »",
     );
     check(prPushes.length === DUO.length, 'push PR au duo (2)', prPushes.length);
     check(

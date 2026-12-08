@@ -4,6 +4,7 @@ import type { CronAuthorizer } from '../_shared/cron.ts';
 import { formatKg } from '../_shared/cron.ts';
 import { pickSkipLines, RECENT_LINES_AVOIDED } from '../_shared/generated/skipDraw.ts';
 import { SKIP_LINE_IDS, SKIP_LINE_PACKS } from '../_shared/generated/skipLineIds.ts';
+import { DARE_IDS, DARE_TEXTS } from '../_shared/generated/dares.ts';
 import { corsHeaders, errorResponse, HttpError, json, log, readJson } from '../_shared/http.ts';
 import type { PushMessage } from '../_shared/push.ts';
 
@@ -34,6 +35,14 @@ export interface WeekStore {
     week: string,
     lines: Record<string, string>,
   ): Promise<{ week_id: string; newly_closed: boolean }>;
+  /** Dares given to the team's latest SKIP cards (most recent first). */
+  recentDares(team: string, limit: number): Promise<string[]>;
+  /** Gives a dare to the week's cards that have none; returns how many were given. */
+  assignDares(
+    team: string,
+    week: string,
+    dares: Record<string, { id: string; text: string }>,
+  ): Promise<number>;
   pending(step: 'skip' | 'recap'): Promise<string[]>;
   claim(weekId: string, step: 'skip' | 'recap'): Promise<boolean>;
   summary(weekId: string): Promise<WeekSummary | null>;
@@ -56,7 +65,7 @@ export const inputSchema = z
   .strict();
 
 export const skipMessage = (pseudo: string | null) =>
-  `SKIP. ${pseudo ?? 'Un pote'} a choisi le canap'.`;
+  `SKIP. ${pseudo ?? 'Un pote'} a choisi le canap'. Gage à la clé 🎯`;
 export const prMessage = (kg: number) =>
   `PR DE LA TEAM ! ${formatKg(kg)} kg soulevés cette semaine 🏆`;
 export function recapMessage(kg: number, machine: string | null): string {
@@ -118,6 +127,26 @@ export function createHandler(deps: Deps) {
     }));
   }
 
+  /**
+   * One dare per new SKIP card (the SQL only fills cards without one, so replaying is safe).
+   * A failure here never blocks the week's closing: the cards simply have no dare.
+   */
+  async function assignDares(team: string, week: string, members: string[]) {
+    try {
+      const recent = await store.recentDares(team, RECENT_LINES_AVOIDED);
+      const drawn = pickSkipLines(DARE_IDS, recent, members.length, deps.random);
+      const dares = Object.fromEntries(
+        members.map((id, i) => [id, { id: drawn[i], text: DARE_TEXTS[drawn[i]] ?? '' }]),
+      );
+      await store.assignDares(team, week, dares);
+    } catch (err) {
+      log('warn', 'close-week', 'dares_failed', {
+        team,
+        message: err instanceof Error ? err.message : 'unknown',
+      });
+    }
+  }
+
   /** Each team is closed and notified on its own: one failure never blocks the others. */
   async function runClose(week: string) {
     const teams = await store.teamsToClose(week);
@@ -135,6 +164,7 @@ export function createHandler(deps: Deps) {
         const lines = Object.fromEntries(members.map((id, i) => [id, drawn[i]]));
         const res = await store.closeTeamWeek(team, week, lines);
         if (res.newly_closed) closed += 1;
+        await assignDares(team, week, members);
       } catch (err) {
         failed += 1;
         log('error', 'close-week', 'team_close_failed', {
