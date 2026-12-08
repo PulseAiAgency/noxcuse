@@ -14,6 +14,7 @@ import { Text } from '@/components/ui/Text';
 import { formatKg, personalBarKg, plateLoadedLine } from '@/domain/bar';
 import { feedback } from '@/features/feedback/feedback';
 import { useProfile } from '@/features/profile/api';
+import { maybeAskReview } from '@/features/review/askReview';
 import { useDuoStreak, useMyTeams, useTeamBoard } from '@/features/teams/api';
 import { useBarState } from '@/features/teams/useBarState';
 import { useTeamSkins } from '@/features/shop/api';
@@ -52,6 +53,12 @@ export default function PlateLoadedScreen() {
       haptics: profile.data.haptics_enabled,
     });
   }, [profile.data]);
+
+  // Happy moment: once the plate has landed, Apple may show its rating prompt.
+  useEffect(() => {
+    const timer = setTimeout(() => void maybeAskReview(lifetime), 2500);
+    return () => clearTimeout(timer);
+  }, [lifetime]);
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/team'));
 

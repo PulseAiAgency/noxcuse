@@ -580,6 +580,10 @@ Commence maintenant par la phase 1. Avant d'écrire du code, résume-moi en 10 l
 - Serveur : migration `…002300_skip_dares.sql` (`skip_cards.dare_id`, `dare_done_at`, `svc_recent_skip_dares`, `svc_assign_skip_dares`, `complete_skip_dare`), `close-week` v5 (un échec du tirage n'empêche jamais la clôture). 15 tests SQL, 3 tests Deno, vérifié par la simulation.
 - Plus tard possible : rappel du mercredi « X doit toujours un gage », gage sur l'image de la story, packs de gages en boutique.
 
+### Note App Store et plan marketing (08/12/2026)
+- Demande de note (`expo-store-review`, module natif → arrive avec la 1.0.2) : sur l'écran « Disque chargé », 2,5 s après l'animation, à partir de la 3e séance validée, au plus une fois tous les 120 jours (`src/domain/review.ts`, testé). Apple décide d'afficher ou non (3 fois par an maximum).
+- Plan marketing des 8 prochaines semaines : `design/marketing/PLAN-DECOLLAGE.md` (diagnostic, 15 vraies teams à recruter à la main, compte du Canap' quotidien en 3 formats, Défi de janvier, micro-influenceurs, App Store et Search Ads, chiffres à suivre).
+
 ### Reste à faire de ton côté
 1. **Expo / EAS** : ✅ projet `@noskip-app/noskip` créé (id dans `app.config.ts`) ; recopier les variables de `.env` dans les environnements EAS ; premier `eas build --profile development`.
 2. **Apple** : ✅ compte Developer actif, Team ID `6PFWK3G845`, identifiant d'app `com.noskipapp.app`, clé APNs créée par EAS (13/11/2026), premier build envoyé sur TestFlight.
